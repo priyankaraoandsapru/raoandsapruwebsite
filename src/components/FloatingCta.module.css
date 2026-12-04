@@ -1,0 +1,19 @@
+.fab {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 40;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+  pointer-events: none;
+}
+.show {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.btn {
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.6);
+  border-radius: 999px;
+}

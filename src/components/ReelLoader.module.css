@@ -1,0 +1,35 @@
+.wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+.reel {
+  animation: reel-spin 2.4s linear infinite, reel-sway 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgb(179 159 121 / 0.35));
+}
+.orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  border-top-color: var(--gold);
+  border-right-color: rgb(179 159 121 / 0.3);
+  animation: reel-spin 1.2s linear infinite reverse;
+}
+@keyframes reel-spin {
+  to {
+    rotate: -360deg;
+  }
+}
+/* the 3D reel's gentle side-to-side tilt */
+@keyframes reel-sway {
+  50% {
+    transform: perspective(400px) rotateY(20deg);
+  }
+}
+/* reduced motion: a still reel (the global 0.01ms rule would otherwise make it flicker) */
+@media (prefers-reduced-motion: reduce) {
+  .reel,
+  .orbit {
+    animation: none !important;
+  }
+}

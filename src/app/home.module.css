@@ -1,0 +1,113 @@
+.intro {
+  display: grid;
+  gap: var(--space-4);
+}
+@media (min-width: 1024px) {
+  .intro {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+}
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.services {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0;
+  display: grid;
+}
+.services li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  column-gap: var(--space-2);
+  padding-block: var(--space-3);
+  border-top: 1px solid rgb(18 16 13 / 0.15);
+}
+.services li p {
+  grid-column: 2;
+  margin: 0;
+}
+.services h3 {
+  margin: 0 0 0.25rem;
+}
+@media (min-width: 1024px) {
+  .services li {
+    grid-template-columns: 4rem 1fr 1fr;
+    align-items: baseline;
+  }
+  .services li p {
+    grid-column: 3;
+  }
+}
+.num {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: #6e5f43;
+  font-size: var(--step-1);
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.cta {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse 60% 80% at 50% 100%, rgb(179 159 121 / 0.14), transparent 70%);
+}
+.cta h2 {
+  margin-inline: auto;
+  margin-bottom: var(--space-4);
+}
+
+
+/* ===== Motion: scroll-driven entrances (pure CSS; browsers without support just show the content) ===== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .services li {
+      animation: slide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    .stats > * {
+      animation: pop-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+  }
+  .services li {
+    transition: padding-left 0.5s var(--ease), background-color 0.5s var(--ease);
+  }
+  .services li:hover {
+    padding-left: var(--space-2);
+    background: linear-gradient(90deg, rgb(179 159 121 / 0.18), transparent);
+  }
+  .statValue {
+    transition: transform 0.5s var(--ease), text-shadow 0.5s;
+  }
+  .stats > :hover .statValue {
+    transform: translateY(-6px);
+    text-shadow: 0 12px 40px rgb(179 159 121 / 0.45);
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateX(-48px) rotateY(12deg);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(40px) rotateX(35deg) scale(0.9);
+  }
+}

@@ -1,0 +1,6 @@
+.empty {
+  padding-block: var(--space-5);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+}
