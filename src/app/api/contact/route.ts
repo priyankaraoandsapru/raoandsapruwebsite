@@ -1,23 +1,13 @@
 import { validateEnquiry } from "@/lib/enquiry";
+import { clientIp, rateLimited } from "@/lib/rateLimit";
 
-// shortcut: in-memory per-instance rate limit, swap for a shared store (Upstash/Redis) on multi-instance or serverless hosting
-const hits = new Map<string, number[]>();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
-
-function rateLimited(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > MAX_PER_WINDOW;
-}
 
 const json = (body: object, status: number) => Response.json(body, { status });
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-  if (rateLimited(ip)) return json({ error: "Too many requests. Please try again later." }, 429);
+  if (rateLimited(`contact:${clientIp(request)}`, MAX_PER_WINDOW, WINDOW_MS)) return json({ error: "Too many requests. Please try again later." }, 429);
 
   let body: Record<string, unknown>;
   try {

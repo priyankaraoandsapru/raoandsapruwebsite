@@ -1,0 +1,40 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+.inner {
+  /* centre the reel on the pointer's hotspot */
+  translate: -50% -50%;
+  display: grid;
+  opacity: 0;
+  transition: opacity 0.25s, scale 0.4s var(--ease);
+}
+.cursor[data-state="on"] .inner {
+  opacity: 1;
+}
+.cursor[data-state="link"] .inner {
+  opacity: 1;
+  scale: 1.7;
+}
+/* darker gold plus a thin dark outline, so the reel reads on black and on the ivory sections */
+.inner :global(svg) {
+  filter: brightness(0.72) saturate(1.6) drop-shadow(0 0 1px rgb(0 0 0 / 0.95)) drop-shadow(0 0 3px rgb(0 0 0 / 0.45));
+}
+.cursor[data-state="link"] .inner {
+  scale: 1.45;
+}
+/* soft gold halo with a dark rim behind the reel, so the cursor stands out on any background */
+.inner::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(179 159 121 / 0.5), rgb(179 159 121 / 0.22) 60%, transparent 72%);
+  box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.6), 0 0 18px 2px rgb(179 159 121 / 0.5);
+}
+.inner {
+  position: relative;
+}

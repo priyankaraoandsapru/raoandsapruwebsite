@@ -19,7 +19,10 @@ const legacy: [string, string][] = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  images: { formats: ["image/avif", "image/webp"], qualities: [75] },
+  images: { formats: ["image/avif", "image/webp"], qualities: [75],
+    // YouTube poster frames for the home page release video
+    remotePatterns: [new URL("https://i.ytimg.com/vi/**")],
+  },
   async redirects() {
     return legacy.map(([source, destination]) => ({ source, destination, permanent: true }));
   },

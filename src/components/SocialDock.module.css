@@ -1,0 +1,99 @@
+.dock {
+  position: fixed;
+  left: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 40;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+/* closed: icons tucked into the toggle; open: they fan out upward one after another */
+.list li {
+  opacity: 0;
+  transform: translateY(calc(var(--i) * 12px)) scale(0.6);
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.45s var(--ease);
+  transition-delay: calc((7 - var(--i)) * 30ms);
+}
+.dock[data-open] .list li {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i) * 40ms);
+}
+.link {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s;
+}
+.link:hover,
+.link:focus-visible {
+  transform: scale(1.12);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.6);
+}
+/* official brand colours */
+.instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.facebook {
+  background: #1877f2;
+}
+.youtube {
+  background: #ff0000;
+}
+.imdb {
+  background: #f5c518;
+  color: #000;
+}
+.linkedin {
+  background: #0a66c2;
+}
+.x {
+  background: #000;
+  border: 1px solid rgb(255 255 255 / 0.35);
+}
+.imdbText {
+  font: 800 0.6rem/1 var(--font-body);
+  letter-spacing: 0.02em;
+}
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.75);
+  color: var(--gold);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  transition: background 0.3s, color 0.3s, transform 0.4s var(--ease);
+}
+.toggle:hover,
+.dock[data-open] .toggle {
+  background: var(--gold);
+  color: var(--black);
+}
+.dock[data-open] .toggle {
+  transform: rotate(90deg);
+}
+@media (max-width: 639px) {
+  .link {
+    width: 38px;
+    height: 38px;
+  }
+}

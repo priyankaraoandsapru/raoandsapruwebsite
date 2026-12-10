@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
-import { SnakeTimeline } from "@/components/SnakeTimeline";
+import { JourneyList } from "@/components/JourneyList";
 import { site } from "@/config/site";
-import { journey, journeyIntro } from "@/data/journey";
+import { journey, journeyIntro, stories } from "@/data/journey";
 
 export const metadata: Metadata = {
   title: "Our Journey: Stories Behind the Songs",
@@ -25,19 +25,7 @@ export default function JourneyPage() {
       <p className="lead">{journeyIntro}</p>
       <hr className="rule" />
 
-      <SnakeTimeline
-        label="Our journey, story by story"
-        headingLevel="h2"
-        clamp={5}
-        items={journey.map((j, i) => ({
-          id: `story-${i + 1}`,
-          label: String(i + 1).padStart(2, "0"),
-          title: j.title,
-          image: j.image,
-          long: j.body.join(" ").length > 260,
-          text: j.body.map((para) => <p key={para}>{para}</p>),
-        }))}
-      />
+      <JourneyList stories={stories} label="Our journey, story by story" />
 
       <JsonLd
         data={{
@@ -52,7 +40,7 @@ export default function JourneyPage() {
               headline: j.title,
               articleBody: j.body.join(" "),
               image: new URL(j.image.src, site.url).toString(),
-              url: `${site.url}/journey#story-${i + 1}`,
+              url: `${site.url}/journey/${stories[i].slug}`,
               author: directors,
               publisher: { "@type": "Organization", name: site.legalName },
             },

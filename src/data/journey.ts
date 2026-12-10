@@ -411,3 +411,30 @@ export const journey: { title: string; body: string[]; image: Img }[] = [
     }
   }
 ];
+
+// ---- Stories by division, with URLs ----
+// Story numbers follow the page order (1 = first). Only these three are about the feature films;
+// every story except 5 Years of Sanam Teri Kasam (27) is about songs.
+const FILM_STORIES = new Set([1, 14, 27]);
+const FILMS_ONLY = new Set([27]);
+
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 70)
+    .replace(/-$/, "");
+
+export type StoryDivision = "films" | "music";
+export const stories = journey.map((j, i) => {
+  const n = i + 1;
+  const divisions: StoryDivision[] = [];
+  if (FILM_STORIES.has(n)) divisions.push("films");
+  if (!FILMS_ONLY.has(n)) divisions.push("music");
+  return { ...j, n, slug: slugify(j.title), divisions };
+});
+export type Story = (typeof stories)[number];
+export const getStory = (slug: string) => stories.find((s) => s.slug === slug);
+export const storiesFor = (d: StoryDivision) => stories.filter((s) => s.divisions.includes(d));

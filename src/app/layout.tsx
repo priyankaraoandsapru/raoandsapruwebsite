@@ -2,10 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { ChakraProvider } from "@/components/ChakraProvider";
 import { EnquiryDialog } from "@/components/Enquiry";
+import { ChatWidget } from "@/components/ChatWidget";
 import { FloatingCta } from "@/components/FloatingCta";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { ReelCursor } from "@/components/ReelCursor";
+import { SocialDock } from "@/components/SocialDock";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Splash } from "@/components/Splash";
 import { site, socials } from "@/config/site";
@@ -30,8 +33,10 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_IN",
     url: "/",
+    // default share picture; detail pages override it with their own key art
+    images: [{ url: "/work/posters-collage.webp", width: 1000, height: 772, alt: "Posters of films and songs directed by Radhika Rao & Vinay Sapru" }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/work/posters-collage.webp"] },
 };
 
 export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
@@ -85,10 +90,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main">{children}</main>
           <Footer />
           <FloatingCta />
+          <SocialDock />
+          <ChatWidget />
           <EnquiryDialog />
         </ChakraProvider>
         <Splash />
         <SmoothScroll />
+        <ReelCursor />
         <JsonLd data={orgJsonLd} />
       </body>
     </html>

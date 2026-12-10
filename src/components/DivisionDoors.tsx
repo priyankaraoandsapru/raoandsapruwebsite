@@ -1,0 +1,65 @@
+import Image from "next/image";
+import Link from "next/link";
+import { divisionProjects } from "@/data/projects";
+import { Reveal } from "./Reveal";
+import { Tilt } from "./Tilt";
+import s from "./DivisionDoors.module.css";
+
+const doors = [
+  {
+    href: "/films",
+    kicker: "Feature films",
+    name: "Rao & Sapru Films",
+    line: "Films written and directed by Radhika Rao & Vinay Sapru.",
+    image: { src: "/work/sanam-teri-kasam.webp", alt: "" },
+    count: divisionProjects("films").length,
+    unit: "films",
+  },
+  {
+    href: "/music",
+    kicker: "Music videos & live",
+    name: "RSF Music",
+    line: "Chart-topping music videos, film songs, live events and promos.",
+    image: { src: "/work/lut-gaye.webp", alt: "" },
+    count: divisionProjects("music").length,
+    unit: "music projects",
+  },
+];
+
+// The two buttons under the release video: one door into films, one into music.
+export function DivisionDoors() {
+  return (
+    <section id="divisions" className={s.section} aria-labelledby="doors-title">
+      <div className="container">
+        <h2 id="doors-title" className="sr-only">
+          Choose a division
+        </h2>
+        <div className={s.grid}>
+          {doors.map((d, i) => (
+            <Reveal key={d.href} delay={i * 0.12}>
+              <Tilt max={6}>
+                <Link href={d.href} className={s.door}>
+                  <Image src={d.image.src} alt={d.image.alt} fill sizes="(min-width: 768px) 46vw, 92vw" className={s.img} />
+                  <span className={s.shade} aria-hidden="true" />
+                  <span className={s.body} data-depth>
+                    <span className="eyebrow">{d.kicker}</span>
+                    <span className={s.name}>{d.name}</span>
+                    <span className={s.line}>{d.line}</span>
+                    <span className={s.meta}>
+                      <span>
+                        {d.count} {d.unit}
+                      </span>
+                      <span className={s.arrow} aria-hidden="true">
+                        →
+                      </span>
+                    </span>
+                  </span>
+                </Link>
+              </Tilt>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

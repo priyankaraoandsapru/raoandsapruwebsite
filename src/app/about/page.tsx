@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AwardsTimeline } from "@/components/AwardsTimeline";
+import { Faq } from "@/components/Faq";
 import { FounderCards } from "@/components/FounderCards";
 import { SnakeTimeline } from "@/components/SnakeTimeline";
 import { awards, intro, timeline } from "@/data/content";
@@ -54,6 +55,14 @@ export default function AboutPage() {
           <AwardsTimeline />
         </section>
       )}
+
+      <section className="container section" aria-labelledby="faq">
+        <p className="eyebrow">Good to know</p>
+        <h2 id="faq" className="h2">
+          Frequently asked questions
+        </h2>
+        <Faq />
+      </section>
     </>
   );
 }

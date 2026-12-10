@@ -2,6 +2,7 @@
 
 import { ChakraProvider as Provider, createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
 import type { ReactNode } from "react";
+import { EmotionRegistry } from "./EmotionRegistry";
 
 const gold = "#b39f79";
 
@@ -47,5 +48,9 @@ const system = createSystem(
 );
 
 export function ChakraProvider({ children }: { children: ReactNode }) {
-  return <Provider value={system}>{children}</Provider>;
+  return (
+    <EmotionRegistry>
+      <Provider value={system}>{children}</Provider>
+    </EmotionRegistry>
+  );
 }

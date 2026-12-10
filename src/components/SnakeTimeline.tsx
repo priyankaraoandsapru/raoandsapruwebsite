@@ -2,6 +2,7 @@
 
 import { Badge, Box, Button, Card, Heading, Text } from "@chakra-ui/react";
 import Image from "next/image";
+import NextLink from "next/link";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import type { Img } from "@/data/projects";
 import { Reveal } from "./Reveal";
@@ -17,6 +18,7 @@ export type SnakeItem = {
   image?: Img;
   id?: string; // anchor target, e.g. "story-3"
   long?: boolean; // only long items get clamped + Read more
+  href?: string; // makes the whole card a link to a detail page (replaces Read more)
 };
 
 const PER_ROW = 3;
@@ -62,7 +64,7 @@ export function SnakeTimeline({
 function SnakeCard({ item: it, clamp, headingLevel }: { item: SnakeItem; clamp?: number; headingLevel: "h2" | "h3" }) {
   const [open, setOpen] = useState(false);
   const marker = it.label ?? it.year;
-  const clamped = clamp && it.long;
+  const clamped = clamp && (it.long || it.href);
   return (
     <Card.Root
       className={`${s.card} group`}
@@ -91,7 +93,14 @@ function SnakeCard({ item: it, clamp, headingLevel }: { item: SnakeItem; clamp?:
         </Text>
         {it.title && (
           <Heading as={headingLevel} fontSize="2xl" fontWeight="400" lineHeight="1.2" m="0">
-            {it.title}
+            {it.href ? (
+              // stretched link: the ::after covers the whole card, so the card is one click target
+              <NextLink href={it.href} className={s.stretched}>
+                {it.title}
+              </NextLink>
+            ) : (
+              it.title
+            )}
           </Heading>
         )}
         {it.badge && (
@@ -102,7 +111,12 @@ function SnakeCard({ item: it, clamp, headingLevel }: { item: SnakeItem; clamp?:
         <Text as="div" color="ivoryMuted" m="0" lineClamp={clamped && !open ? clamp : undefined} css={{ "& p": { margin: "0 0 0.75em" } }}>
           {it.text}
         </Text>
-        {clamped && (
+        {it.href && (
+          <Text as="span" color="gold" fontSize="xs" letterSpacing="0.16em" textTransform="uppercase" aria-hidden="true" transition="transform 0.4s var(--ease)" _groupHover={{ transform: "translateX(6px)" }}>
+            Read the story →
+          </Text>
+        )}
+        {clamped && !it.href && (
           <Button
             variant="plain"
             alignSelf="start"

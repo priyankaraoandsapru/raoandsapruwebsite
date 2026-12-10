@@ -95,6 +95,15 @@ p {
   }
 }
 
+/* ===== Film-reel cursor (set by ReelCursor only for mouse users without reduced motion) ===== */
+html.reel-cursor,
+html.reel-cursor * {
+  cursor: none !important;
+}
+html.reel-cursor :is(input, textarea, select, [contenteditable]) {
+  cursor: auto !important;
+}
+
 /* ===== Layout helpers ===== */
 .container {
   width: 100%;
@@ -150,8 +159,12 @@ p {
 }
 
 /* ===== Type ===== */
+/* page titles (h1): one size site-wide; --detail for long titles on story, project and talent pages */
 .display {
-  font-size: var(--step-4);
+  font-size: clamp(2.6rem, 1.6rem + 3.6vw, 5rem);
+}
+.display--detail {
+  font-size: clamp(2.1rem, 1.4rem + 2.2vw, 3.5rem);
 }
 .h2 {
   font-size: var(--step-3);
@@ -291,5 +304,29 @@ p {
     background: transparent;
     font: inherit;
     color: inherit;
+  }
+}
+
+/* ===== Page transitions (template.tsx): old page lifts and blurs out, new page rises into focus ===== */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.page-exit) {
+    animation: vt-out 240ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  ::view-transition-new(.page-enter) {
+    animation: vt-in 520ms var(--ease) 80ms both;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.99);
+    filter: blur(6px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(8px);
   }
 }

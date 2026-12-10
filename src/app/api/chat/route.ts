@@ -1,0 +1,60 @@
+import { convertToModelMessages, createUIMessageStreamResponse, streamText, toUIMessageStream, type UIMessage } from "ai";
+import { site } from "@/config/site";
+import { awards, founders, services } from "@/data/content";
+import { categoryLabel, projects } from "@/data/projects";
+import { clientIp, rateLimited } from "@/lib/rateLimit";
+
+const MODEL = "anthropic/claude-haiku-5.5";
+const MAX_MESSAGES = 20;
+const MAX_CHARS = 12_000; // whole conversation, so one request can't run up a large bill
+
+// Everything the assistant may say comes from the site's own data.
+const SYSTEM = `You are "Rao & Sapru AI", the assistant on the website of ${site.legalName}.
+${site.description}
+
+Rules:
+- Answer only about Rao & Sapru Films, RSF Music, their work, founders, services and how to work with them.
+- Use only the facts below. If something isn't covered, say you don't know and suggest the enquiry form at /contact. Never invent credits, prices, dates or contact details.
+- Reply in the visitor's language (English, Hindi or Hinglish). Keep answers short: 2–5 sentences or a short list.
+- To start a project or book talent, point people to /contact. Pages they can visit: /films, /music, /about, /films/journey, /music/journey, /films/talent, /music/talent, /commercials, /work/<project>.
+
+Founders:
+${founders.map((f) => `- ${f.name}, ${f.role}: ${f.bio}`).join("\n")}
+
+Services:
+${services.map((s) => `- ${s.title}: ${s.detail}`).join("\n")}
+
+Awards:
+${awards.map((a) => `- ${a.award}, ${a.body} ${a.year} (${a.work})`).join("\n")}
+
+Work (title · category · year · summary · page):
+${projects.map((p) => `- ${p.title} · ${categoryLabel(p.category)} · ${p.year ?? "year n/a"} · ${p.logline} · /work/${p.slug}`).join("\n")}`;
+
+const json = (body: object, status: number) => Response.json(body, { status });
+
+export async function POST(request: Request) {
+  if (rateLimited(`chat:${clientIp(request)}`, 30, 10 * 60 * 1000)) return json({ error: "Too many messages. Please try again in a few minutes." }, 429);
+
+  let messages: UIMessage[];
+  try {
+    ({ messages } = await request.json());
+  } catch {
+    return json({ error: "Invalid request." }, 400);
+  }
+  if (!Array.isArray(messages) || !messages.length || messages.length > MAX_MESSAGES || JSON.stringify(messages).length > MAX_CHARS) {
+    return json({ error: "That conversation is too long. Please start a new chat." }, 413);
+  }
+  if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) return json({ error: "Chat is not set up yet." }, 503);
+  // only plain user/assistant text reaches the model: no client-supplied system prompts or tool parts
+  const clean = messages
+    .filter((m) => m.role === "user" || m.role === "assistant")
+    .map((m) => ({ ...m, parts: (m.parts ?? []).filter((p) => p.type === "text") }));
+
+  const result = streamText({
+    model: MODEL,
+    system: SYSTEM,
+    messages: await convertToModelMessages(clean),
+    maxOutputTokens: 600,
+  });
+  return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) });
+}

@@ -1,10 +1,10 @@
 import s from "./ReelLoader.module.css";
 
-// The hero's film reel (outer ring, hub, six spool holes) redrawn as a light SVG so it can show instantly.
-// Geometry mirrors Emblem3D: ring r=1.6, hub r=0.32, holes r=0.36 at 0.98 from centre (scaled ×30).
-export function ReelLoader({ size = 120, label = "Loading" }: { size?: number; label?: string }) {
+// The brand's film reel (ring r=48, hub, six spool holes r=10.8 at 29.4 from centre) as a light SVG.
+// label = null makes it purely decorative (e.g. the cursor).
+export function ReelLoader({ size = 120, label = "Loading" }: { size?: number; label?: string | null }) {
   return (
-    <div className={s.wrap} role="status" aria-label={label}>
+    <div className={s.wrap} {...(label === null ? { "aria-hidden": true } : { role: "status", "aria-label": label })}>
       <svg className={s.reel} width={size} height={size} viewBox="-52 -52 104 104" aria-hidden="true">
         <defs>
           <linearGradient id="reel-gold" x1="0" y1="0" x2="1" y2="1">

@@ -1,110 +1,64 @@
-import { SimpleGrid, StatLabel, StatRoot, StatValueText } from "@chakra-ui/react";
 import Link from "next/link";
-import { EnquiryButton } from "@/components/Enquiry";
-import { CountUp } from "@/components/CountUp";
-import { ClientsMarquee } from "@/components/ClientsMarquee";
-import { AwardsTimeline } from "@/components/AwardsTimeline";
+import { ContactPanel } from "@/components/ContactPanel";
+import { DivisionDoors } from "@/components/DivisionDoors";
 import { FounderCards } from "@/components/FounderCards";
-import { Hero } from "@/components/Hero";
-import { MarqueeGrid } from "@/components/MarqueeGrid";
+import { ProjectMarquee } from "@/components/ProjectMarquee";
+import { ReleaseHero } from "@/components/ReleaseHero";
 import { Reveal } from "@/components/Reveal";
-import { awards, clients, impact, intro, services } from "@/data/content";
-import { projects } from "@/data/projects";
+import { TextZoom } from "@/components/TextZoom";
+import { WorkTabs } from "@/components/WorkTabs";
+import { divisionProjects, projects } from "@/data/projects";
 import s from "./home.module.css";
 
+// Landing page: new release → Films / Music doors → promos → zoom into Films & Music tabs → team → contact.
 export default function Home() {
-  const featured = projects.filter((p) => p.featured);
+  const promos = projects.filter((p) => p.category === "promo");
   return (
     <>
-      <Hero />
+      <ReleaseHero />
+      <DivisionDoors />
 
-      <section className="section" aria-labelledby="intro-title">
-        <div className={`container ${s.intro}`}>
+      <section className="section" aria-labelledby="promo-title">
+        <div className={`container ${s.sectionHead}`}>
           <Reveal>
-            <p className="eyebrow">Who we are</p>
-            <h2 id="intro-title" className="h2">
-              {intro.heading}
+            <p className="eyebrow">On screen</p>
+            <h2 id="promo-title" className="h2">
+              Promo Videos
             </h2>
           </Reveal>
-          <Reveal delay={0.1}>
-            <p className="lead">{intro.body}</p>
-            <Link href="/about" className="text-link">
-              Our story
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="work-title">
-        <div className="container">
-          <div className={s.sectionHead}>
-            <div>
-              <p className="eyebrow">Selected work</p>
-              <h2 id="work-title" className="h2">
-                Films, songs &amp; promos
-              </h2>
-            </div>
-            <Link href="/work" className="btn btn--ghost">
-              All work
-            </Link>
-          </div>
-          <MarqueeGrid projects={featured} />
-        </div>
-      </section>
-
-      <section className="section section--ivory" aria-labelledby="services-title">
-        <div className="container">
-          <p className="eyebrow">Capabilities</p>
-          <h2 id="services-title" className="h2">
-            What we make
-          </h2>
-          <ol className={s.services}>
-            {services.map((sv, i) => (
-              <li key={sv.id}>
-                <span className={s.num}>{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="h3">{sv.title}</h3>
-                <p>{sv.body}</p>
-              </li>
-            ))}
-          </ol>
-          <Link href="/services" className="btn btn--ghost" style={{ color: "var(--ink)" }}>
-            Explore services
+          <Link href="/music#promo" className="btn btn--ghost">
+            All promos
           </Link>
         </div>
+        <ProjectMarquee projects={promos} label="Promo videos" />
       </section>
 
-      {impact.approved && (
-        <section className="section" aria-label="Our impact">
-          <SimpleGrid className={`container ${s.stats}`} columns={{ base: 1, sm: 2, lg: 4 }} gap="6">
-            {impact.stats.map((st) => (
-              <StatRoot
-                key={st.label}
-                p="7"
-                bg="linear-gradient(160deg, rgb(179 159 121 / 0.12), transparent 70%)"
-                border="1px solid"
-                borderColor="border"
-                rounded="md"
-                transition="border-color 0.5s, transform 0.6s var(--ease)"
-                _hover={{ borderColor: "gold", transform: "translateY(-6px)" }}
-              >
-                <StatValueText className={s.statValue}>
-                  <CountUp value={st.value} />
-                </StatValueText>
-                <StatLabel color="ivoryMuted" fontSize="sm">
-                  {st.label}
-                </StatLabel>
-              </StatRoot>
-            ))}
-          </SimpleGrid>
-        </section>
-      )}
+      {/* Dark → ivory hand-off: fly through the "I" of MUSIC into the ivory tabs section below. */}
+      <TextZoom lines={["Our", "Films &", "Mus[i]c"]} color="#f5f1e9" />
 
-      <section className="section" aria-labelledby="founders-title">
+      <section className="section section--ivory" aria-labelledby="work-title">
         <div className="container">
-          <p className="eyebrow">The directors</p>
-          <h2 id="founders-title" className="h2">
-            Founded by Radhika Rao &amp; Vinay Sapru
+          <p className="eyebrow">Our work</p>
+          <h2 id="work-title" className="h2">
+            Films &amp; Music
           </h2>
+          <WorkTabs
+            tabs={[
+              { value: "films", label: "Films", projects: divisionProjects("films") },
+              { value: "music", label: "Music", projects: divisionProjects("music") },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="team-title">
+        <div className="container">
+          <Reveal>
+            <p className="eyebrow">The directors</p>
+            <h2 id="team-title" className="h2">
+              Meet the Team
+            </h2>
+          </Reveal>
           <FounderCards />
           <Link href="/about" className="text-link">
             Read their story
@@ -112,35 +66,15 @@ export default function Home() {
         </div>
       </section>
 
-      {awards.length > 0 && (
-        <section className="section" aria-labelledby="awards-title">
-          <div className="container">
-            <p className="eyebrow">Recognition</p>
-            <h2 id="awards-title" className="h2">
-              Awards
-            </h2>
-            <AwardsTimeline />
-          </div>
-        </section>
-      )}
-
-      {clients.length > 0 && (
-        <section className="section" aria-labelledby="clients-title">
-          <div className="container">
-            <p id="clients-title" className="eyebrow">Clients &amp; collaborators</p>
-          </div>
-          <ClientsMarquee />
-        </section>
-      )}
-
-      <section className={`section ${s.cta}`} aria-labelledby="cta-title">
+      <section className="section" aria-labelledby="contact-title">
         <div className="container">
           <Reveal>
-            <h2 id="cta-title" className="display">
+            <p className="eyebrow">Contact us</p>
+            <h2 id="contact-title" className="h2">
               Have a story to tell?
             </h2>
-            <EnquiryButton className="btn btn--gold" />
           </Reveal>
+          <ContactPanel />
         </div>
       </section>
     </>

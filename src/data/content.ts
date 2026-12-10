@@ -37,6 +37,9 @@ export const founders = [
     bio: "Radhika Rao co-founded Rao & Sapru Films and directs alongside Vinay Sapru. Together they launched with Nusrat Fateh Ali Khan's 'Kinna Sohna' and went on to direct over 200 songs, among them Kaanta Laga, Yaad Piya Ki Aane Lagi, Vaaste and Lut Gaye, Salman Khan's 'Naina' songs for the Dabangg films, and the feature films Lucky: No Time for Love, I Love NY, Sanam Teri Kasam (which she co-wrote) and Yaariyan 2.",
     portrait: { src: "/team/radhika-rao.webp", alt: "Portrait of Radhika Rao", width: 700, height: 700 },
     imdb: "https://www.imdb.com/name/nm1840921/",
+    // shortcut: the duo's shared Instagram and the company LinkedIn; swap in personal profiles when supplied
+    instagram: "https://www.instagram.com/sapruandrao/",
+    linkedin: "https://www.linkedin.com/company/rao-sapru-films-pvt-ltd/",
   },
   {
     name: "Vinay Sapru",
@@ -47,6 +50,9 @@ export const founders = [
     bio: "Vinay Sapru co-founded Rao & Sapru Films and directs alongside Radhika Rao. The duo are among the few directors to have worked with Lata Mangeshkar, Asha Bhosle and Jagjit Singh, directed international promos for Bon Jovi & Demi Moore, Boyzone and All Saints, and won Best Director honours from MTV, Zee Cinema, Screen Videocon and Channel V.",
     portrait: { src: "/team/vinay-sapru.png", alt: "Portrait of Vinay Sapru", width: 509, height: 509 },
     imdb: "https://www.imdb.com/name/nm1066482/",
+    // shortcut: the duo's shared Instagram and the company LinkedIn; swap in personal profiles when supplied
+    instagram: "https://www.instagram.com/sapruandrao/",
+    linkedin: "https://www.linkedin.com/company/rao-sapru-films-pvt-ltd/",
   },
 ];
 

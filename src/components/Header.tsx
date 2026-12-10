@@ -4,14 +4,34 @@ import { Box, CloseButton, Drawer, Flex, HStack, IconButton, Portal, Stack, Text
 import Image from "next/image";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { nav, site } from "@/config/site";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { divisionNav, site, type Division } from "@/config/site";
 import { EnquiryButton } from "./Enquiry";
+
+const KEY = "rsf-division";
+const noop = () => () => {};
+
+// Which menu to show: Films or Music inside those sections; on shared pages (About, Journey…) the one the
+// visitor last came from, remembered for the tab's session.
+function useDivision(pathname: string): Division | null {
+  const fromRoute: Division | null = pathname.startsWith("/films") ? "films" : pathname.startsWith("/music") ? "music" : null;
+  const stored = useSyncExternalStore(noop, () => sessionStorage.getItem(KEY) as Division | null, () => null);
+  useEffect(() => {
+    if (fromRoute) sessionStorage.setItem(KEY, fromRoute);
+  }, [fromRoute]);
+  if (pathname === "/") return null;
+  return fromRoute ?? stored;
+}
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [pastLanding, setPastLanding] = useState(false);
+  const division = useDivision(pathname);
+  const nav = divisionNav[division ?? "home"];
+  // The home page opens as a full-screen landing with no header; it slides in once the visitor scrolls on.
+  const hidden = pathname === "/" && !pastLanding;
 
   // Close the menu after navigation.
   const [lastPath, setLastPath] = useState(pathname);
@@ -21,13 +41,21 @@ export function Header() {
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      setPastLanding(window.scrollY > window.innerHeight * 0.85);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  // the most specific matching item wins, so /films/talent lights up Talent, not Films
+  const activeHref = nav
+    .map((i) => i.href)
+    .filter((h) => pathname === h || pathname.startsWith(h + "/"))
+    .sort((a, b) => b.length - a.length)[0];
+  const isActive = (href: string) => href === activeHref;
 
   return (
     <Box
@@ -36,11 +64,13 @@ export function Header() {
       insetX="0"
       top="0"
       zIndex="50"
+      transform={hidden ? "translateY(-100%)" : "none"}
+      inert={hidden}
       borderBottom="1px solid"
       borderColor={scrolled ? "border" : "transparent"}
       bg={scrolled ? "rgb(0 0 0 / 0.82)" : "linear-gradient(rgb(0 0 0 / 0.7), transparent)"}
       backdropFilter={scrolled ? "blur(14px) saturate(1.2)" : "none"}
-      transition="background 0.4s var(--ease), border-color 0.4s, backdrop-filter 0.4s"
+      transition="transform 0.6s var(--ease), background 0.4s var(--ease), border-color 0.4s, backdrop-filter 0.4s"
     >
       <Flex className="container" h="var(--header-h)" align="center" justify="space-between" gap="4">
         <Flex asChild align="center" gap="3" minW="0" textDecoration="none" className="group">
@@ -55,7 +85,7 @@ export function Header() {
               <Image src={site.logo.src} alt="" fill sizes="48px" style={{ objectFit: "contain" }} preload />
             </Box>
             <Text as="span" fontFamily="heading" fontSize={{ base: "md", sm: "lg", xl: "xl" }} letterSpacing={{ base: "0.1em", sm: "0.18em" }} whiteSpace="nowrap" color="ivory">
-              RAO &amp; SAPRU FILMS
+              {division === "music" ? "RSF MUSIC" : "RAO & SAPRU FILMS"}
             </Text>
           </NextLink>
         </Flex>

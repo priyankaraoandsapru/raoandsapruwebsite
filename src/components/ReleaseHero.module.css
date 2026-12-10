@@ -1,0 +1,104 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding-block: var(--space-4);
+  overflow-x: clip; /* vertical stays open so the screen's glow isn't cut off */
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 62%, rgb(179 159 121 / 0.16), transparent 70%),
+    var(--black);
+}
+.inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.28em;
+  font-size: var(--step-4);
+  line-height: 0.95;
+  margin-bottom: var(--space-4);
+  perspective: 800px;
+}
+.mask {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.08em; /* keeps descenders inside the mask */
+}
+.word {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+.word:last-child {
+  font-style: italic;
+  color: var(--gold);
+}
+.stage {
+  /* breaks out of the 1320px page column: up to 94% of the screen width, but never taller than 90% of the
+     window height, so the whole video stays in view */
+  --w: min(94vw, 1800px, calc(90svh * 16 / 9));
+  width: var(--w);
+  margin-inline: calc((100% - var(--w)) / 2);
+}
+.screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--gold-soft);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+  transform-origin: 50% 100%;
+  box-shadow:
+    0 40px 120px -30px rgb(179 159 121 / 0.35),
+    0 0 0 1px rgb(0 0 0 / 0.6);
+}
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: var(--space-3);
+  text-decoration: none;
+  font-size: var(--step--1);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.dot {
+  color: var(--ivory-muted);
+}
+.cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: var(--space-4);
+  padding: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ivory-muted);
+}
+.cueLine {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(var(--gold), transparent);
+  transform-origin: top;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cueLine {
+    animation: cue 2s var(--ease) infinite;
+  }
+}
+@keyframes cue {
+  0% { transform: scaleY(0); }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}

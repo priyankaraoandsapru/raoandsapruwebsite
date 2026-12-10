@@ -1,0 +1,144 @@
+.intro {
+  display: grid;
+  gap: var(--space-4);
+  align-items: end;
+}
+@media (min-width: 1024px) {
+  .intro {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+.facts {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+}
+.facts dt {
+  order: 2;
+  font-size: var(--step--1);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivory-muted);
+}
+.facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 1;
+  color: var(--gold);
+  font-variant-numeric: lining-nums;
+}
+.facts div {
+  display: flex;
+  flex-direction: column;
+}
+.group + .group {
+  margin-top: var(--space-6);
+}
+
+/* ===== Films: editorial rows ===== */
+.films {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-6);
+}
+.film {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .film {
+    grid-template-columns: 5fr 6fr;
+  }
+  .film:nth-child(even) > :first-child {
+    order: 2;
+  }
+}
+.poster {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border: 1px solid var(--gold-soft);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.poster img {
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.poster:hover img {
+  transform: scale(1.05);
+}
+.year {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-2);
+  color: var(--gold);
+  margin-bottom: var(--space-1);
+}
+.credits {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem var(--space-3);
+  margin: var(--space-3) 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  font-size: var(--step--1);
+}
+.credits dt {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ivory-muted);
+}
+.credits dd {
+  margin: 0;
+}
+
+/* ===== Music: song wall ===== */
+.songs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.song {
+  display: grid;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+.thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  transition: border-color 0.4s;
+}
+.thumb img {
+  object-fit: cover;
+  filter: brightness(0.8);
+  transition: transform 1s var(--ease), filter 0.5s;
+}
+.song:hover .thumb,
+.song:focus-visible .thumb {
+  border-color: var(--gold);
+}
+.song:hover .thumb img,
+.song:focus-visible .thumb img {
+  transform: scale(1.06);
+  filter: brightness(1);
+}
+.songTitle {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.15;
+}
+.songFrom {
+  font-size: var(--step--1);
+  color: var(--ivory-muted);
+}

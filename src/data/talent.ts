@@ -4,7 +4,19 @@ import type { Img } from "./projects";
 export const talentIntro =
   "At Rao & Sapru Films, we represent a carefully curated roster of male and female actors and singers across devotional, pop, and cinematic formats. From powerful screen performers with commanding presence to versatile vocalists and multi-hyphenate artists who act, sing, and perform live, our talent pool reflects both emerging promise and established excellence. Through a 360° development approach—spanning content creation, music production, visual storytelling, and brand positioning—we don’t just manage artists; we build enduring, scalable artistic identities.";
 
-export const talent: { name: string; group: "male" | "female"; instagram: string; image: Img }[] = [
+// Optional fields, to be supplied by the company (the detail page shows "pending" until they are):
+// bio, since (first year as a professional artist) and videos shot with Rao & Sapru (YouTube URLs).
+export type Talent = {
+  name: string;
+  group: "male" | "female";
+  instagram: string;
+  image: Img;
+  bio?: string;
+  since?: number;
+  videos?: { title: string; url: string }[];
+};
+
+export const talent: Talent[] = [
   {
     "name": "Rameez Sabri",
     "group": "male",

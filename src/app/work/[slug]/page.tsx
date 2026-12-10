@@ -1,12 +1,18 @@
-import { DataListItem, DataListItemLabel, DataListItemValue, DataListRoot } from "@chakra-ui/react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Frame } from "@/components/Frame";
+import { CastGrid } from "@/components/CastGrid";
 import { JsonLd } from "@/components/JsonLd";
+import { ProjectMarquee } from "@/components/ProjectMarquee";
+import { Reveal } from "@/components/Reveal";
+import { ShotsGallery, type Shot } from "@/components/ShotsGallery";
+import { TextZoom } from "@/components/TextZoom";
+import { Tilt } from "@/components/Tilt";
+import { VideoReel } from "@/components/VideoReel";
 import { site } from "@/config/site";
-import { ProjectCard } from "@/components/ProjectCard";
-import { categoryLabel, getProject, projects, relatedProjects } from "@/data/projects";
+import { projectWiki } from "@/data/wiki";
+import { castOf, categoryLabel, divisions, getProject, projectVideos, projects, relatedProjects, videoStills } from "@/data/projects";
 import s from "./project.module.css";
 
 export function generateStaticParams() {
@@ -30,106 +36,163 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const p = getProject((await params).slug);
   if (!p) notFound();
   const related = relatedProjects(p);
+  const isFilm = (divisions.films as readonly string[]).includes(p.category);
+  const division = isFilm ? { href: "/films", label: "Films" } : { href: "/music", label: "RSF Music" };
+  const videos = projectVideos(p);
+  const cast = castOf(p);
+  const crew = p.credits.filter((c) => c.role !== "Cast");
+  const wiki = projectWiki[p.slug];
+  // Poster, approved stills, then three HD frames YouTube publishes for each video.
+  const shots: Shot[] = [
+    ...(p.image ? [{ src: p.image.src, alt: p.image.alt }] : []),
+    ...p.gallery.map((g) => ({ src: g.src, alt: g.alt })),
+    ...videoStills(videos),
+  ].slice(0, 13);
 
   return (
     <article>
-      <header className={`container page-top ${s.head}`}>
-        <nav aria-label="Breadcrumb" className={s.crumbs}>
-          <Link href="/work">Work</Link> <span aria-hidden="true">/</span>{" "}
-          <Link href={`/work?category=${p.category}`}>{categoryLabel(p.category)}</Link>
-        </nav>
-        <h1 className="display">{p.title}</h1>
-        <DataListRoot orientation="horizontal" size="lg" gap="3" mt="6">
-          {[
-            ["Category", categoryLabel(p.category)],
-            ["Year", p.year],
-            ["Our role", p.role],
-          ].map(([label, value]) => (
-            <DataListItem key={String(label)}>
-              <DataListItemLabel color="gold" textTransform="uppercase" letterSpacing="0.16em" fontSize="xs" minW="8rem">
-                {label}
-              </DataListItemLabel>
-              <DataListItemValue color="ivory">{value ?? <span className="pending">To confirm</span>}</DataListItemValue>
-            </DataListItem>
-          ))}
-        </DataListRoot>
+      <header className={s.hero}>
+        {/* soft, blurred wash of the key art behind the hero; decorative only */}
+        {p.image && (
+          <div className={s.wash} aria-hidden="true">
+            <Image src={p.image.src} alt="" fill sizes="50vw" />
+          </div>
+        )}
+        <div className={`container ${s.heroGrid}`}>
+          <Reveal className={s.posterCol}>
+            <Tilt max={6}>
+              {/* the whole image, in its own proportions: never cropped, nothing laid over it */}
+              <div className={s.poster} style={p.image ? { aspectRatio: `${p.image.width} / ${p.image.height}` } : undefined}>
+                {p.image ? (
+                  <Image src={p.image.src} alt={p.image.alt} fill sizes="(min-width: 1024px) 40vw, 92vw" preload />
+                ) : (
+                  <span className="pending">Approved key art needed</span>
+                )}
+              </div>
+            </Tilt>
+          </Reveal>
+
+          <div>
+            <nav aria-label="Breadcrumb" className={s.crumbs}>
+              <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href={division.href}>{division.label}</Link>
+            </nav>
+            <p className="eyebrow">
+              {categoryLabel(p.category)}
+              {p.year && ` · ${p.year}`}
+            </p>
+            <h1 className={"display display--detail"}>{p.title}</h1>
+            <p className="lead">{p.logline}</p>
+            <dl className={s.facts}>
+              {[
+                ["Year", p.year],
+                ["Our role", p.role],
+                ["Directors", "Radhika Rao & Vinay Sapru"],
+              ].map(([label, value]) => (
+                <div key={String(label)}>
+                  <dt>{label}</dt>
+                  <dd>{value ?? <span className="pending">To confirm</span>}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className={s.actions}>
+              {videos.length > 0 && (
+                <a href="#watch" className="btn btn--gold">
+                  {p.trailer ? "Watch trailer" : "Watch the video"}
+                </a>
+              )}
+              <Link href={division.href} className="btn btn--ghost">
+                All {division.label}
+              </Link>
+            </div>
+          </div>
+        </div>
       </header>
 
-      <div className={s.hero}>
-        <Frame image={p.image} label="Approved key art / still needed" ratio="21 / 9" preload />
-      </div>
-
-      <div className={`container ${s.body}`}>
-        <section aria-labelledby="synopsis">
-          <h2 id="synopsis" className="h3">
-            Synopsis
+      <section className={`container section ${s.about}`} aria-labelledby="about">
+        <Reveal>
+          <p className="eyebrow">Synopsis</p>
+          <h2 id="about" className="h2">
+            {isFilm ? "About the film" : "About the music"}
           </h2>
           {p.synopsis ? <p className="lead">{p.synopsis}</p> : <p className="pending">Approved synopsis needed</p>}
-          {p.officialUrl && (
-            <p>
-              <a href={p.officialUrl} className="btn btn--gold" target="_blank" rel="noopener noreferrer">
-                Watch official video<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </p>
-          )}
-          {p.videos && (
-            <>
-              <h2 className="h3">Watch</h2>
-              <ul className={s.videos}>
-                {p.videos.map((v) => (
-                  <li key={v.url}>
-                    <a href={v.url} target="_blank" rel="noopener noreferrer">
-                      {v.title}
-                      <span className="sr-only"> (opens YouTube in a new tab)</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </section>
-
-        <section aria-labelledby="credits">
-          <h2 id="credits" className="h3">
-            Credits
-          </h2>
-          {p.credits.length ? (
-            <DataListRoot size="lg" gap="5">
-              {p.credits.map((c) => (
-                <DataListItem key={c.role + c.name} borderTop="1px solid" borderColor="border" pt="4">
-                  <DataListItemLabel color="gold" textTransform="uppercase" letterSpacing="0.16em" fontSize="xs">
-                    {c.role}
-                  </DataListItemLabel>
-                  <DataListItemValue color="ivory">{c.name}</DataListItemValue>
-                </DataListItem>
+          {wiki && (
+            <div className={s.wiki}>
+              <h3 className="h3">{wiki.title === p.title || isFilm ? `More about ${wiki.title}` : `About the film ${wiki.title}`}</h3>
+              {wiki.text.map((t) => (
+                <p key={t}>{t}</p>
               ))}
-            </DataListRoot>
-          ) : (
-            <p className="pending">Verified credits needed</p>
+              <p className={s.source}>
+                From{" "}
+                <a href={wiki.url} target="_blank" rel="noopener noreferrer">
+                  Wikipedia<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                , CC BY-SA 4.0.
+              </p>
+            </div>
           )}
-        </section>
-      </div>
-
-      {p.gallery.length > 0 && (
-        <section className="container section" aria-label="Gallery">
-          <div className={s.gallery}>
-            {p.gallery.map((g) => (
-              <Frame key={g.src} image={g} label="" ratio="3 / 2" sizes="(min-width: 768px) 50vw, 100vw" />
+        </Reveal>
+        <Reveal delay={0.1}>
+          <h2 className="h3">Credits</h2>
+          <dl className={s.credits}>
+            {crew.map((c) => (
+              <div key={c.role + c.name}>
+                <dt>{c.role}</dt>
+                <dd>{c.name}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
+        </Reveal>
+      </section>
+
+      {videos.length > 0 && (
+        <section id="watch" className="container section" aria-labelledby="watch-title">
+          <p className="eyebrow">{p.trailer ? "Official trailer" : "Watch"}</p>
+          <h2 id="watch-title" className="h2">
+            {p.trailer ? "Trailer" : videos.length > 1 ? "The songs" : "The video"}
+          </h2>
+          <VideoReel videos={videos} />
+        </section>
+      )}
+
+      {shots.length > 0 && (
+        <>
+          {/* Dark → ivory: fly through the "I" of LIGHTS into the shots. */}
+          <TextZoom lines={["L[i]ghts", "Camera", "Action"]} color="#f5f1e9" />
+          <section className="section section--ivory" aria-labelledby="shots">
+            <div className="container">
+              <p className="eyebrow">Behind the lens</p>
+              <h2 id="shots" className="h2">
+                Shots
+              </h2>
+              <ShotsGallery shots={shots} />
+            </div>
+          </section>
+        </>
+      )}
+
+      {cast.length > 0 && (
+        <section className="container section" aria-labelledby="cast">
+          <Reveal>
+            <p className="eyebrow">In front of the camera</p>
+            <h2 id="cast" className="h2">
+              Starring
+            </h2>
+          </Reveal>
+          <CastGrid names={cast} />
         </section>
       )}
 
       {related.length > 0 && (
-        <section className="container section" aria-labelledby="related">
-          <h2 id="related" className="h2">
-            Related work
-          </h2>
-          <div className={s.related}>
-            {related.map((r) => (
-              <ProjectCard key={r.slug} project={r} />
-            ))}
+        <section className="section" aria-labelledby="related">
+          <div className="container">
+            <Reveal>
+              <p className="eyebrow">More to watch</p>
+              <h2 id="related" className="h2">
+                Recommended {isFilm ? "films" : "for you"}
+              </h2>
+            </Reveal>
           </div>
+          <ProjectMarquee projects={related} label="Recommended" />
         </section>
       )}
 
@@ -145,6 +208,8 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               dateCreated: p.year?.toString(),
               image: p.image && new URL(p.image.src, site.url).toString(),
               director: [{ "@type": "Person", name: "Radhika Rao" }, { "@type": "Person", name: "Vinay Sapru" }],
+              actor: cast.length ? cast.map((name) => ({ "@type": "Person", name })) : undefined,
+              trailer: p.trailer ? { "@type": "VideoObject", name: `${p.title}: Official Trailer`, embedUrl: `https://www.youtube.com/embed/${p.trailer}`, thumbnailUrl: `https://i.ytimg.com/vi/${p.trailer}/maxresdefault.jpg` } : undefined,
               productionCompany: { "@id": `${site.url}/#org` },
               sameAs: p.officialUrl,
             },

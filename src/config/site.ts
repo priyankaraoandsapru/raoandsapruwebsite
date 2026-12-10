@@ -14,21 +14,48 @@ export const site = {
     height: 124,
     alt: "Rao & Sapru Films logo",
   },
-  // Hero showreel. Leave src empty until an approved, web-optimised file exists; the poster/placeholder is shown instead.
-  showreel: {
-    mp4: "",
-    webm: "",
-    poster: "",
+  // Home page "Our New Release" video (YouTube id = the part after youtu.be/ or ?v= in the URL).
+  newRelease: {
+    youtubeId: "Qa38JZ82Kck",
+    title: "Monster & Dulhan · Ye Raat Khaas Hai",
   },
 } as const;
 
-export const nav = [
-  { href: "/work", label: "Work" },
+const shared = [
   { href: "/about", label: "About" },
   { href: "/journey", label: "Journey" },
+  { href: "/commercials", label: "Commercial" },
   { href: "/talent", label: "Talent" },
+  { href: "/contact", label: "Contact Us" },
+] as const;
+
+export type Division = "films" | "music";
+
+// Header menus. Inside Films, Journey and Talent show the films' stories and actors;
+// inside RSF Music they show the songs' stories and the singers.
+const forDivision = (d: Division) => [
+  { href: `/${d}`, label: d === "films" ? "Films" : "Music" },
+  { href: "/about", label: "About" },
+  { href: `/${d}/journey`, label: "Journey" },
+  { href: "/commercials", label: "Commercial" },
+  { href: `/${d}/talent`, label: "Talent" },
+  { href: "/contact", label: "Contact Us" },
+];
+
+export const divisionNav = {
+  films: forDivision("films"),
+  music: forDivision("music"),
+  home: [{ href: "/films", label: "Films" }, { href: "/music", label: "Music" }, ...shared],
+};
+
+// Footer: every page.
+export const nav = [
+  { href: "/films", label: "Films" },
+  { href: "/music", label: "RSF Music" },
+  ...shared.slice(0, 4),
+  { href: "/work", label: "All Work" },
   { href: "/services", label: "Services" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact Us" },
 ] as const;
 
 export const contact = {

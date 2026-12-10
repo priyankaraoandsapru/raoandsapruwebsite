@@ -1,0 +1,70 @@
+.grid {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.card {
+  display: block;
+  text-decoration: none;
+}
+.portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--gold-soft);
+  border-radius: 8px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, rgb(179 159 121 / 0.25), var(--surface) 70%);
+  transition: border-color 0.5s, box-shadow 0.6s var(--ease);
+}
+.portrait img {
+  object-fit: cover;
+  object-position: 50% 20%;
+  transition: transform 1s var(--ease), filter 0.6s;
+  filter: grayscale(0.3);
+}
+.card:hover .portrait,
+.card:focus-visible .portrait {
+  border-color: var(--gold);
+  box-shadow: 0 30px 60px -30px rgb(179 159 121 / 0.55);
+}
+.card:hover .portrait img,
+.card:focus-visible .portrait img {
+  transform: scale(1.06);
+  filter: none;
+}
+.initials {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  color: var(--gold);
+}
+/* name floats in front of the portrait (translateZ via data-depth in Tilt) */
+.meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: 0.2rem;
+  padding: var(--space-5) var(--space-2) var(--space-2);
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.9));
+}
+.kind {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.name {
+  font: 400 var(--step-1) / 1.1 var(--font-display);
+  color: var(--ivory);
+}

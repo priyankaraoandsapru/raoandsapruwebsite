@@ -28,6 +28,7 @@ export type Project = {
   role?: string; // the company's role on the project
   credits: Credit[];
   officialUrl?: string; // official trailer / video link
+  trailer?: string; // YouTube id of the official trailer, embedded on the detail page
   videos?: { title: string; url: string }[]; // song-by-song links, e.g. feature-film songs
   image?: Img;
   gallery: Img[];
@@ -54,7 +55,13 @@ export const projects: Project[] = [
     synopsis:
       "A feature film directed by Radhika Rao & Vinay Sapru, produced by Bhushan Kumar, Krishan Kumar and Divya Khosla Kumar with T-Series Films. Released in cinemas on 20 October 2023.",
     role: "Direction",
-    credits: [directors, { role: "Producers", name: "Bhushan Kumar, Krishan Kumar, Divya Khosla Kumar" }],
+    credits: [
+      directors,
+      { role: "Cast", name: "Divya Khosla Kumar, Yash Dasgupta, Meezaan Jafri, Pearl V Puri, Anaswara Rajan, Warina Hussain, Priya Prakash Varrier" },
+      { role: "Producers", name: "Bhushan Kumar, Krishan Kumar, Divya Khosla Kumar" },
+    ],
+    // Official trailer on T-Series' channel
+    trailer: "XRgVik3IsPU",
     image: img("yaariyan-2", "Yaariyan 2 poster", 1000, 1000),
     gallery: [],
     featured: true,
@@ -75,6 +82,8 @@ export const projects: Project[] = [
       { role: "Music", name: "Himesh Reshammiya" },
       { role: "Producer", name: "Deepak Mukut" },
     ],
+    // Re-release trailer (2025) on producer Deepak Mukut's Soham Rockstar Entertainment channel
+    trailer: "XXQaKHlyC1o",
     image: img("sanam-teri-kasam", "Sanam Teri Kasam poster", 1000, 1000),
     gallery: [],
     featured: true,
@@ -88,7 +97,9 @@ export const projects: Project[] = [
     logline: "The charming love story of I Love NY.",
     synopsis: "A romantic feature film directed by Radhika Rao & Vinay Sapru.",
     role: "Direction",
-    credits: [directors],
+    credits: [directors, { role: "Cast", name: "Sunny Deol, Kangana Ranaut" }],
+    // Official trailer on T-Series' channel
+    trailer: "GYFT2aiDkjI",
     image: img("i-love-ny", "I Love NY poster", 1000, 1000),
     gallery: [],
     featured: true,
@@ -103,7 +114,9 @@ export const projects: Project[] = [
     synopsis:
       "Rao & Sapru's first feature film, starring Salman Khan and Sneha Ullal. Its soundtrack includes 'Sun Zara', 'Shayad Yahi Toh Pyar Hai' (the duo's third collaboration with Lata Mangeshkar) and 'Lucky Lips'. The first shot of the film was the opening of 'Shayad Yahi Toh Pyar Hai', with Salman Khan and Sneha Ullal rolling down a snow-capped mountain.",
     role: "Direction",
-    credits: [directors, { role: "Cast", name: "Salman Khan, Sneha Ullal" }],
+    credits: [directors, { role: "Cast", name: "Salman Khan, Sneha Ullal, Mithun Chakraborty" }],
+    // Official trailer on T-Series' channel
+    trailer: "l5jtZG8b6EU",
     image: img("lucky-no-time-for-love", "Lucky: No Time for Love poster", 1000, 1000),
     gallery: [],
     featured: true,
@@ -501,8 +514,38 @@ export const projects: Project[] = [
 export const categoryLabel = (id: CategoryId) => categories.find((c) => c.id === id)!.label;
 export const isCategory = (v: string | null): v is CategoryId => categories.some((c) => c.id === v);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
-export const relatedProjects = (p: Project, n = 3) => {
+export const relatedProjects = (p: Project, n = 8) => {
   const same = projects.filter((x) => x.slug !== p.slug && x.category === p.category);
   const others = projects.filter((x) => x.slug !== p.slug && x.category !== p.category && x.featured);
   return [...same, ...others].slice(0, n);
 };
+
+// The two divisions behind the home page's doors: /films and /music (RSF Music).
+export const divisions = {
+  films: ["feature-films", "commercials", "corporate"],
+  music: ["music-videos", "live-events", "promo"],
+} as const satisfies Record<string, readonly CategoryId[]>;
+export const divisionProjects = (d: keyof typeof divisions) =>
+  projects.filter((p) => (divisions[d] as readonly CategoryId[]).includes(p.category));
+
+// YouTube id from a watch / youtu.be URL (bit.ly and playlists without v= give undefined).
+export const youtubeId = (url: string) => url.match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1];
+
+// Every embeddable video of a project, trailer first.
+export const projectVideos = (p: Project) =>
+  [
+    ...(p.trailer ? [{ title: `${p.title}: Official Trailer`, id: p.trailer }] : []),
+    ...(p.officialUrl ? [{ title: p.title, id: youtubeId(p.officialUrl) }] : []),
+    ...(p.videos ?? []).map((v) => ({ title: v.title, id: youtubeId(v.url) })),
+  ].filter((v): v is { title: string; id: string } => !!v.id);
+
+export const castOf = (p: Project) =>
+  p.credits
+    .filter((c) => c.role === "Cast")
+    .flatMap((c) => c.name.split(","))
+    .map((n) => n.trim())
+    .filter(Boolean);
+
+// Three HD frames YouTube publishes for every video, used as "shots" in the galleries.
+export const videoStills = (videos: { title: string; id: string }[]) =>
+  videos.flatMap((v) => [1, 2, 3].map((n) => ({ src: `https://i.ytimg.com/vi/${v.id}/maxres${n}.jpg`, alt: `Still from ${v.title}` })));

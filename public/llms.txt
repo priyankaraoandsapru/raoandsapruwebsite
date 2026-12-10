@@ -14,10 +14,15 @@ Key facts (from the company's own site):
 - RSF Music: the company's roster of singers and artists.
 
 ## Pages
-- [Home](https://www.raoandsapru.com/): overview, featured work, clients
-- [Work](https://www.raoandsapru.com/work): full portfolio by category
-- [About](https://www.raoandsapru.com/about): founders, awards, milestones
-- [Journey](https://www.raoandsapru.com/journey): behind-the-scenes stories of the songs
-- [Talent](https://www.raoandsapru.com/talent): RSF Music singers
+- [Home](https://www.raoandsapru.com/): new release video, Films and RSF Music, promo videos, the directors, contact
+- [Films](https://www.raoandsapru.com/films): the four feature films, with cast, trailers and credits
+- [RSF Music](https://www.raoandsapru.com/music): music videos, feature-film songs, live events and promos
+- [Work](https://www.raoandsapru.com/work): full portfolio by category; each project has its own page at /work/<project>
+- [About](https://www.raoandsapru.com/about): founders, awards, milestones and frequently asked questions
+- [Films journey](https://www.raoandsapru.com/films/journey) and [Music journey](https://www.raoandsapru.com/music/journey): behind-the-scenes stories, each with its own page at /journey/<story>
+- [Actors](https://www.raoandsapru.com/films/talent): actors and actresses in their films and videos, each with a profile page
+- [Singers](https://www.raoandsapru.com/music/talent): the RSF Music roster of singers, each with a profile page
+- [Commercials](https://www.raoandsapru.com/commercials): TV commercials, ad films and corporate films
 - [Services](https://www.raoandsapru.com/services): what the studio makes
 - [Contact](https://www.raoandsapru.com/contact): project enquiries
+- [Sitemap](https://www.raoandsapru.com/sitemap.xml): every page

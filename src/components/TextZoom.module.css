@@ -1,0 +1,28 @@
+.zoom {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  overflow: clip; /* the scaled heading never causes horizontal scroll */
+  background: var(--black);
+}
+.heading {
+  position: relative; /* offsetParent for the target letter */
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  font-family: var(--font-body);
+  font-weight: 800; /* thick strokes to fly through */
+  font-size: clamp(3.5rem, 17vw, 15rem);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--zoom-color);
+}
+.line {
+  display: block;
+}
+.line:nth-child(2) {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--zoom-color);
+}

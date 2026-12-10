@@ -1,0 +1,109 @@
+.list {
+  list-style: none;
+  margin: var(--space-5) 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-6);
+}
+.row {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+  /* second founder: text left, portrait right */
+  .flip {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+  .flip .media {
+    order: 2;
+  }
+  /* stagger the portraits vertically, like an editorial spread */
+  .flip .media {
+    margin-top: var(--space-5);
+  }
+}
+.media {
+  position: relative;
+}
+.portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 50px 100px -50px rgb(0 0 0 / 0.9);
+}
+.portrait img {
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.9s var(--ease), transform 1.4s var(--ease);
+}
+.row:hover .portrait img {
+  filter: grayscale(0);
+  transform: scale(1.04);
+}
+/* gold frame offset behind the portrait */
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--gold-soft);
+  pointer-events: none;
+}
+.index {
+  position: absolute;
+  top: -0.35em;
+  right: -0.15em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  color: var(--gold);
+  pointer-events: none;
+  text-shadow: 0 10px 30px rgb(0 0 0 / 0.6);
+}
+.flip .index {
+  right: auto;
+  left: -0.15em;
+}
+.name {
+  font-size: clamp(2.4rem, 1.5rem + 3vw, 4.5rem);
+  margin-bottom: var(--space-2);
+}
+.bio {
+  color: var(--ivory-muted);
+  font-size: var(--step-1);
+  line-height: 1.65;
+}
+.links {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border: 1px solid var(--gold-soft);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.links a:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+}

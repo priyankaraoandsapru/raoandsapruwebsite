@@ -2,7 +2,7 @@
 
 A cinematic, portfolio-first website for Rao & Sapru Films Pvt. Ltd.
 
-**Stack:** Next.js 16 (App Router, TypeScript), CSS Modules with design tokens, Motion for React (reveals), Three.js + React Three Fiber (one lazy-loaded 3D emblem in the hero).
+**Stack:** Next.js 16 (App Router, TypeScript), Chakra UI, CSS Modules with design tokens, GSAP + ScrollTrigger (reveals, text zoom, pinning) and Lenis (smooth scrolling).
 
 ## Setup
 
@@ -36,7 +36,7 @@ Without the three form variables, `/api/contact` validates the enquiry and then 
 
 | What | File |
 | --- | --- |
-| Brand name, logo, showreel files, navigation | `src/config/site.ts` |
+| Brand name, logo, home "New Release" video, navigation | `src/config/site.ts` |
 | Phone numbers, emails, address, socials | `src/config/site.ts` (`contact`, `socials`) |
 | Portfolio projects and categories | `src/data/projects.ts` |
 | Hero copy, intro, founders, services, stats, awards, clients, timeline | `src/data/content.ts` |
@@ -49,11 +49,20 @@ Sections with no approved data (awards, clients, timeline, impact stats) stay hi
 ### Adding a project
 Add an object to `projects` in `src/data/projects.ts`. Put images in `public/work/<slug>/` (or a CDN; add its host to `images.remotePatterns` in `next.config.ts`). The detail page, sitemap entry and filter all update automatically. The structure maps 1:1 to a headless CMS collection if one is chosen later.
 
-### Adding the showreel
-Export a compressed MP4 (H.264) and a WebM (VP9/AV1), ideally under 8 MB each, plus a poster JPG/AVIF. Put them in `public/media/` and set `site.showreel` in `src/config/site.ts`. The video is always muted, has controls, never autoplays under reduced motion, and replaces the 3D emblem.
+### Changing the home page "Our New Release" video
+Set `site.newRelease.youtubeId` (the part after `?v=` in the YouTube URL) and `title` in `src/config/site.ts`. The poster frame loads from YouTube; the player itself only loads when a visitor presses play.
+
+### Films vs RSF Music
+`/films` and `/music` list projects by category; which categories belong to which is set in `divisions` at the bottom of `src/data/projects.ts`.
+
+### Scroll text zoom
+Used on Home (`Our / Films & / Music`), Films (`Big / Screen / Stories`), RSF Music (`Hits / On / Repeat`) and Commercials (`Brief / To / Screen`), e.g. `<TextZoom lines={["Our", "Films &", "Mus[i]c"]} color="#f5f1e9" />`. The bracketed letter is the one the camera flies into (keep it out of the outlined middle line); `color` must equal the next section's background. Optional `zoom` (default 50) sets the final scale and `distance={{ desktop: 220, mobile: 130 }}` the pinned scroll length in % of the viewport height.
+
+### Header menus
+`divisionNav` in `src/config/site.ts`. Inside `/films` the header shows Films, About, Journey, Commercial, Talent, Contact Us; inside `/music` it shows Music instead of Films. Shared pages keep the menu of the section the visitor came from. The home page has no header on its first screen; it slides in once the visitor scrolls past the landing.
 
 ## Performance and accessibility notes
-- 3D loads only on desktop with a fine pointer, 4+ CPU cores and no reduced-motion preference. It's dynamically imported after idle, so mobile and other routes never download Three.js. Otherwise a static CSS ring is shown.
+- The film-reel cursor appears only with a mouse/trackpad and no reduced-motion preference; touch and reduced-motion users keep the system cursor.
 - Reveals use transform/opacity only and are disabled under `prefers-reduced-motion`.
 - Images go through `next/image` (AVIF/WebP, responsive `sizes`).
 - Skip link, landmarks, one `h1` per page, visible gold focus ring, 24px+ targets, `aria-pressed` filters, live-region form errors.
