@@ -44,7 +44,8 @@ export async function POST(request: Request) {
   if (!Array.isArray(messages) || !messages.length || messages.length > MAX_MESSAGES || JSON.stringify(messages).length > MAX_CHARS) {
     return json({ error: "That conversation is too long. Please start a new chat." }, 413);
   }
-  if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) return json({ error: "Chat is not set up yet." }, 503);
+  // On Vercel the gateway authenticates with the per-request OIDC token; elsewhere it needs an API key.
+  if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL) return json({ error: "Chat is not set up yet." }, 503);
   // only plain user/assistant text reaches the model: no client-supplied system prompts or tool parts
   const clean = messages
     .filter((m) => m.role === "user" || m.role === "assistant")
