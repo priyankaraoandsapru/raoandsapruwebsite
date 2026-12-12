@@ -56,7 +56,7 @@ const orgJsonLd = {
       slogan: "Making chart-topping videos since 1990",
       areaServed: "IN",
       knowsAbout: services.map((s) => s.title),
-      sameAs: socials.map((s) => s.href),
+      sameAs: socials.filter((s) => s.label !== "IMDb").map((s) => s.href),
       award: awards.map((a) => `${a.award}, ${a.body} ${a.year} (${a.work})`),
       founder: founders.map((f) => ({
         "@type": "Person",

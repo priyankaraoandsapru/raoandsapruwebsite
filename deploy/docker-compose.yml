@@ -1,0 +1,52 @@
+# Everything on the Hostinger VPS (KVM 2): website + API/admin + HTTPS. MongoDB is Atlas (MONGODB_URI in server/.env).
+# First run (from this folder):
+#   docker compose up -d --build api      # API first: the website build pulls content from it
+#   docker compose exec api npm run seed
+#   docker compose up -d --build web caddy
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    env_file: ../server/.env
+    environment:
+      - PUBLISH_FLAG_FILE=/publish/requested # the admin's Publish button; see publish-watcher.sh
+    volumes:
+      - ./publish:/publish
+    ports:
+      - "127.0.0.1:4000:4000" # local only: lets the website build reach the API
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+      network: host
+      args:
+        CMS_URL: http://127.0.0.1:4000
+        CMS_PUBLIC_URL: https://www.raoandsapru.com/data-admin
+    env_file: ../.env.production
+    environment:
+      - CMS_URL=http://api:4000 # leads and analytics, over the internal network
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # HTTPS for raoandsapru.com and www (certificates are issued and renewed automatically)
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+      - api
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

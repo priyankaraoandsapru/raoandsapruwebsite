@@ -1,0 +1,1427 @@
+{
+ "projects": [
+  {
+   "slug": "yaariyan-2",
+   "title": "Yaariyan 2",
+   "category": "feature-films",
+   "year": 2023,
+   "logline": "The youthful vibrance of Yaariyan 2.",
+   "synopsis": "A feature film directed by Radhika Rao & Vinay Sapru, produced by Bhushan Kumar, Krishan Kumar and Divya Khosla Kumar with T-Series Films. Released in cinemas on 20 October 2023.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Cast",
+     "name": "Divya Khosla Kumar, Yash Dasgupta, Meezaan Jafri, Pearl V Puri, Anaswara Rajan, Warina Hussain, Priya Prakash Varrier"
+    },
+    {
+     "role": "Producers",
+     "name": "Bhushan Kumar, Krishan Kumar, Divya Khosla Kumar"
+    }
+   ],
+   "trailer": "XRgVik3IsPU",
+   "image": {
+    "src": "/work/yaariyan-2.webp",
+    "alt": "Yaariyan 2 poster",
+    "width": 1000,
+    "height": 1000
+   },
+   "gallery": [],
+   "featured": true
+  },
+  {
+   "slug": "sanam-teri-kasam",
+   "title": "Sanam Teri Kasam",
+   "category": "feature-films",
+   "year": 2016,
+   "logline": "The emotional depth of Sanam Teri Kasam: a love story sealed with a promise.",
+   "synopsis": "Written and directed by Radhika Rao & Vinay Sapru, Sanam Teri Kasam stars Harshvardhan Rane and Mawra Hocane, with music by Himesh Reshammiya and songs sung by Arijit Singh, Palak Muchhal, Neeti Mohan and Darshan Raval. Produced by Deepak Mukut.",
+   "role": "Writing & direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Cast",
+     "name": "Harshvardhan Rane, Mawra Hocane, Shraddha Das, Sudesh Berry"
+    },
+    {
+     "role": "Music",
+     "name": "Himesh Reshammiya"
+    },
+    {
+     "role": "Producer",
+     "name": "Deepak Mukut"
+    }
+   ],
+   "trailer": "XXQaKHlyC1o",
+   "image": {
+    "src": "/work/sanam-teri-kasam.webp",
+    "alt": "Sanam Teri Kasam poster",
+    "width": 1000,
+    "height": 1000
+   },
+   "gallery": [],
+   "featured": true
+  },
+  {
+   "slug": "i-love-ny",
+   "title": "I Love NY",
+   "category": "feature-films",
+   "year": 2015,
+   "logline": "The charming love story of I Love NY.",
+   "synopsis": "A romantic feature film directed by Radhika Rao & Vinay Sapru.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Cast",
+     "name": "Sunny Deol, Kangana Ranaut"
+    }
+   ],
+   "trailer": "GYFT2aiDkjI",
+   "image": {
+    "src": "/work/i-love-ny.webp",
+    "alt": "I Love NY poster",
+    "width": 1000,
+    "height": 1000
+   },
+   "gallery": [],
+   "featured": true
+  },
+  {
+   "slug": "lucky-no-time-for-love",
+   "title": "Lucky: No Time for Love",
+   "category": "feature-films",
+   "year": 2005,
+   "logline": "The heartfelt romance of Lucky: No Time for Love, the directors' first feature.",
+   "synopsis": "Rao & Sapru's first feature film, starring Salman Khan and Sneha Ullal. Its soundtrack includes 'Sun Zara', 'Shayad Yahi Toh Pyar Hai' (the duo's third collaboration with Lata Mangeshkar) and 'Lucky Lips'. The first shot of the film was the opening of 'Shayad Yahi Toh Pyar Hai', with Salman Khan and Sneha Ullal rolling down a snow-capped mountain.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Cast",
+     "name": "Salman Khan, Sneha Ullal, Mithun Chakraborty"
+    }
+   ],
+   "trailer": "l5jtZG8b6EU",
+   "image": {
+    "src": "/work/lucky-no-time-for-love.webp",
+    "alt": "Lucky: No Time for Love poster",
+    "width": 1000,
+    "height": 1000
+   },
+   "gallery": [],
+   "featured": true
+  },
+  {
+   "slug": "dabangg-songs",
+   "title": "Dabangg: Tere Mast Mast Do Nain",
+   "category": "music-videos",
+   "year": 2010,
+   "logline": "The song that started the 'Naina' brand with Salman Khan and Sajid–Wajid.",
+   "synopsis": "Rao & Sapru's iconic collaboration with Sajid–Wajid started in 2010 with 'Mast Mast Do Nain' for Dabangg, reshaped into a cult classic within a week under Salman Khan's vision. The partnership created the 'Naina' brand: six blockbuster songs across the Dabangg franchise.",
+   "role": "Song direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Music",
+     "name": "Sajid–Wajid"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Tere Mast Mast Do Nain",
+     "url": "https://www.youtube.com/watch?v=oyLVu753XJw"
+    },
+    {
+     "title": "Chori Kiya Re Jiya",
+     "url": "https://www.youtube.com/watch?v=FeNA4VaaZCg"
+    }
+   ],
+   "image": {
+    "src": "/work/dabangg-songs.webp",
+    "alt": "Dabangg poster",
+    "width": 576,
+    "height": 834
+   },
+   "gallery": [],
+   "featured": true
+  },
+  {
+   "slug": "dabangg-2-songs",
+   "title": "Dabangg 2: Dagabaaz Re",
+   "category": "music-videos",
+   "logline": "Dagabaaz Re and Saason Ne.",
+   "synopsis": "Song sequences from Dabangg 2, directed by Radhika Rao & Vinay Sapru. Part of the Salman Khan 'Naina' collection, music by Sajid–Wajid.",
+   "role": "Song direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Music",
+     "name": "Sajid–Wajid"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Dagabaaz Re",
+     "url": "https://www.youtube.com/watch?v=0KozfDYK1EU"
+    },
+    {
+     "title": "Saason Ne",
+     "url": "https://www.youtube.com/watch?v=TBQqW7FuBu0"
+    }
+   ],
+   "image": {
+    "src": "/work/dabangg-2-songs.webp",
+    "alt": "Dabangg 2 poster",
+    "width": 666,
+    "height": 1000
+   },
+   "gallery": []
+  },
+  {
+   "slug": "dabangg-3-songs",
+   "title": "Dabangg 3: Naina Lade Ke",
+   "category": "music-videos",
+   "logline": "Naina Lade Ke and Farebi Naina.",
+   "synopsis": "Song sequences from Dabangg 3, directed by Radhika Rao & Vinay Sapru. Part of the Salman Khan 'Naina' collection, music by Sajid–Wajid.",
+   "role": "Song direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Music",
+     "name": "Sajid–Wajid"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Naina Lade Ke",
+     "url": "https://www.youtube.com/watch?v=33kMv2VsD2c"
+    },
+    {
+     "title": "Farebi Naina",
+     "url": "https://www.youtube.com/watch?v=8_o-r7R8e4s"
+    }
+   ],
+   "image": {
+    "src": "/work/dabangg-3-songs.webp",
+    "alt": "Dabangg 3 poster",
+    "width": 278,
+    "height": 417
+   },
+   "gallery": []
+  },
+  {
+   "slug": "prem-ratan-dhan-payo-songs",
+   "title": "Prem Ratan Dhan Payo: Prem Leela",
+   "category": "music-videos",
+   "logline": "The grandeur of Prem Ratan Dhan Payo.",
+   "synopsis": "Song sequences from Prem Ratan Dhan Payo, directed by Radhika Rao & Vinay Sapru.",
+   "role": "Song direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Prem Leela",
+     "url": "https://www.youtube.com/watch?v=QDHsMmOvrN0"
+    }
+   ],
+   "image": {
+    "src": "/work/prem-ratan-dhan-payo-songs.webp",
+    "alt": "Prem Ratan Dhan Payo poster",
+    "width": 187,
+    "height": 270
+   },
+   "gallery": []
+  },
+  {
+   "slug": "jai-ho-songs",
+   "title": "Jai Ho: Tere Naina",
+   "category": "music-videos",
+   "logline": "The energy of Jai Ho, in three songs.",
+   "synopsis": "Song sequences from Jai Ho, directed by Radhika Rao & Vinay Sapru.",
+   "role": "Song direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Tere Naina",
+     "url": "https://www.youtube.com/watch?v=ETHGem6PLkY"
+    },
+    {
+     "title": "Love You Till The End",
+     "url": "https://www.youtube.com/watch?v=Us_4qtQ6EqE"
+    },
+    {
+     "title": "Naacho Re",
+     "url": "https://www.youtube.com/watch?v=ARGdgfEUFSI"
+    }
+   ],
+   "image": {
+    "src": "/work/jai-ho-songs.webp",
+    "alt": "Jai Ho poster",
+    "width": 690,
+    "height": 999
+   },
+   "gallery": []
+  },
+  {
+   "slug": "ramaiya-vastavaiya-songs",
+   "title": "Ramaiya Vastavaiya: Rang Jo Lagyo",
+   "category": "music-videos",
+   "logline": "The romance of Ramaiya Vastavaiya.",
+   "synopsis": "Song sequences from Ramaiya Vastavaiya, directed by Radhika Rao & Vinay Sapru.",
+   "role": "Song direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Rang Jo Lagyo",
+     "url": "https://www.youtube.com/watch?v=2vmMcIRNGLI"
+    }
+   ],
+   "image": {
+    "src": "/work/ramaiya-vastavaiya-songs.webp",
+    "alt": "Ramaiya Vastavaiya poster",
+    "width": 690,
+    "height": 1000
+   },
+   "gallery": [],
+   "genre": "love"
+  },
+  {
+   "slug": "junglee-songs",
+   "title": "Junglee: Garje Gaj Raaj Humare",
+   "category": "music-videos",
+   "logline": "The adventurous vibes of Junglee.",
+   "synopsis": "Song sequences from Junglee, directed by Radhika Rao & Vinay Sapru.",
+   "role": "Song direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Garje Gaj Raaj Humare",
+     "url": "https://www.youtube.com/watch?v=PX1Qqz7VsHs"
+    }
+   ],
+   "image": {
+    "src": "/work/junglee-songs.webp",
+    "alt": "Junglee poster",
+    "width": 700,
+    "height": 1000
+   },
+   "gallery": []
+  },
+  {
+   "slug": "lut-gaye",
+   "title": "Lut Gaye",
+   "category": "music-videos",
+   "logline": "The first Indian single to reach 500 million YouTube views in 60 days.",
+   "synopsis": "A story of love beyond death, conceptualised, directed and produced by Radhika Rao & Vinay Sapru. Starring Emraan Hashmi and Yukti Thareja, sung by Jubin Nautiyal, composed by Tanishk Bagchi and written by Manoj Muntashir. It became the first single to reach 500 million views on T-Series' YouTube channel within 60 days of release, and passed 700 million in just over 90 days.",
+   "role": "Concept, direction & production",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Cast",
+     "name": "Emraan Hashmi, Yukti Thareja"
+    },
+    {
+     "role": "Singer",
+     "name": "Jubin Nautiyal"
+    },
+    {
+     "role": "Music",
+     "name": "Tanishk Bagchi"
+    },
+    {
+     "role": "Lyrics",
+     "name": "Manoj Muntashir"
+    },
+    {
+     "role": "Label",
+     "name": "T-Series (Bhushan Kumar)"
+    }
+   ],
+   "officialUrl": "https://bit.ly/LutGaye-Song",
+   "image": {
+    "src": "/work/lut-gaye.webp",
+    "alt": "Lut Gaye: 500 million views milestone artwork",
+    "width": 854,
+    "height": 482
+   },
+   "gallery": [],
+   "featured": true,
+   "genre": "love"
+  },
+  {
+   "slug": "vaaste",
+   "title": "Vaaste",
+   "category": "music-videos",
+   "year": 2019,
+   "logline": "India's No.1 song: 1.8 billion views and 15 million likes.",
+   "synopsis": "Made with a newcomer cast led by Dhvani Bhanushali and a small, faith-driven team, Vaaste was shot over four days at Xavier's College, Mumbai, with Radhika styling from her own wardrobe. It became India's No.1 song, marking 15 years of the directors' work with Bhushan Kumar and T-Series, and set records in non-film music with 1.8 billion views.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Singers",
+     "name": "Dhvani Bhanushali, Nikhil D'Souza"
+    },
+    {
+     "role": "Music",
+     "name": "Tanishk Bagchi"
+    },
+    {
+     "role": "Lyrics",
+     "name": "Arafat Mehmood"
+    },
+    {
+     "role": "Label",
+     "name": "T-Series (Bhushan Kumar)"
+    }
+   ],
+   "image": {
+    "src": "/work/vaaste.webp",
+    "alt": "Vaaste: 750 million views milestone artwork",
+    "width": 545,
+    "height": 255
+   },
+   "gallery": [],
+   "featured": true
+  },
+  {
+   "slug": "nayan",
+   "title": "Nayan",
+   "category": "music-videos",
+   "logline": "45 million views in a week; trended at No.7 on YouTube.",
+   "synopsis": "A college love story set at the directors' Silver Leaf Valley School, starring their 'most favourite student' Dhvani Bhanushali. Sung by Dhvani Bhanushali and Jubin Nautiyal, music by Lijo George & DJ Chetas, lyrics by Manoj Muntashir. It trended at No.7 on YouTube and passed 55 million views.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Singers",
+     "name": "Dhvani Bhanushali, Jubin Nautiyal"
+    },
+    {
+     "role": "Music",
+     "name": "Lijo George & DJ Chetas"
+    },
+    {
+     "role": "Lyrics",
+     "name": "Manoj Muntashir"
+    },
+    {
+     "role": "Label",
+     "name": "T-Series (Bhushan Kumar)"
+    }
+   ],
+   "image": {
+    "src": "/work/nayan.webp",
+    "alt": "Nayan: trending on YouTube artwork",
+    "width": 915,
+    "height": 513
+   },
+   "gallery": [],
+   "genre": "love"
+  },
+  {
+   "slug": "teri-aankhon-mein",
+   "title": "Teri Aankhon Mein",
+   "category": "music-videos",
+   "logline": "A love story on a magical rainy night: 170 million views.",
+   "synopsis": "Starring Divya Khosla Kumar, Pearl V Puri and Rohit Suchanti, sung by Darshan Raval and Neha Kakkar, with music by Manan Bhardwaj and lyrics by Kumaar. The team reunited after the success of Yaad Piya Ki Aane Lagi; the video passed 170 million views on YouTube.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Cast",
+     "name": "Divya Khosla Kumar, Pearl V Puri, Rohit Suchanti"
+    },
+    {
+     "role": "Singers",
+     "name": "Darshan Raval, Neha Kakkar"
+    },
+    {
+     "role": "Music",
+     "name": "Manan Bhardwaj"
+    },
+    {
+     "role": "Lyrics",
+     "name": "Kumaar"
+    },
+    {
+     "role": "Label",
+     "name": "T-Series (Bhushan Kumar)"
+    }
+   ],
+   "image": {
+    "src": "/work/teri-aankhon-mein.webp",
+    "alt": "Teri Aankhon Mein: 160 million views artwork",
+    "width": 913,
+    "height": 464
+   },
+   "gallery": [],
+   "genre": "love"
+  },
+  {
+   "slug": "dil-hai-deewana",
+   "title": "Dil Hai Deewana",
+   "category": "music-videos",
+   "year": 2021,
+   "logline": "A party song with Arjun Kapoor and Rakul Preet Singh.",
+   "synopsis": "Written and directed by Radhika Rao & Vinay Sapru, featuring Arjun Kapoor and Rakul Preet Singh. Sung by Darshan Raval and Zara Khan, music by Tanishk Bagchi, lyrics by Shabbir Ahmed. Released 17 April 2021.",
+   "role": "Writing & direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Cast",
+     "name": "Arjun Kapoor, Rakul Preet Singh"
+    },
+    {
+     "role": "Singers",
+     "name": "Darshan Raval, Zara Khan"
+    },
+    {
+     "role": "Music",
+     "name": "Tanishk Bagchi"
+    },
+    {
+     "role": "Lyrics",
+     "name": "Shabbir Ahmed"
+    },
+    {
+     "role": "Label",
+     "name": "T-Series (Bhushan Kumar)"
+    }
+   ],
+   "image": {
+    "src": "/work/dil-hai-deewana.webp",
+    "alt": "Dil Hai Deewana teaser artwork",
+    "width": 411,
+    "height": 201
+   },
+   "gallery": [],
+   "genre": "dance"
+  },
+  {
+   "slug": "yaad-piya-ki-aane-lagi-2020",
+   "title": "Yaad Piya Ki Aane Lagi (2020)",
+   "category": "music-videos",
+   "year": 2020,
+   "logline": "The directors' own classic, recreated: 300 million+ views.",
+   "synopsis": "Rao & Sapru directed 'Yaad Piya Ki Aane Lagi' a second time. The recreated version features Divya Khosla Kumar and Faisu, sung by Neha Kakkar, recreated by Tanishk Bagchi and penned by Jaani. It crossed 300 million views on YouTube, and drew 4 million+ videos and 440 million+ views on TikTok India. Saroj Khan's hook step from the original is still part of it.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Cast",
+     "name": "Divya Khosla Kumar, Faisu"
+    },
+    {
+     "role": "Singer",
+     "name": "Neha Kakkar"
+    },
+    {
+     "role": "Music",
+     "name": "Tanishk Bagchi"
+    },
+    {
+     "role": "Lyrics",
+     "name": "Jaani"
+    },
+    {
+     "role": "Label",
+     "name": "T-Series (Bhushan Kumar)"
+    }
+   ],
+   "image": {
+    "src": "/work/yaad-piya-ki-aane-lagi-2020.webp",
+    "alt": "Yaad Piya Ki Aane Lagi: 250 million views artwork",
+    "width": 731,
+    "height": 574
+   },
+   "gallery": [],
+   "genre": "dance"
+  },
+  {
+   "slug": "yaad-piya-ki-aane-lagi",
+   "title": "Yaad Piya Ki Aane Lagi",
+   "category": "music-videos",
+   "logline": "The original dandiya anthem, choreographed by Saroj Khan.",
+   "synopsis": "First recorded by Lalit Sen and loved by Radhika & Vinay for its innocence and dance melody. The video launched Falguni Pathak as a teen-centric singer, introduced Ria Sen, and was choreographed by Saroj Khan, whose hook step still rocks the nation. Its climax featured 3,000 dancers. Winner of the Screen Videocon Award for Best Director.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Singer",
+     "name": "Falguni Pathak"
+    },
+    {
+     "role": "Cast",
+     "name": "Riya Sen"
+    },
+    {
+     "role": "Choreography",
+     "name": "Saroj Khan"
+    }
+   ],
+   "image": {
+    "src": "/work/yaad-piya-ki-aane-lagi.webp",
+    "alt": "Falguni Pathak performing Yaad Piya Ki Aane Lagi",
+    "width": 817,
+    "height": 458
+   },
+   "gallery": [],
+   "genre": "dance"
+  },
+  {
+   "slug": "kanta-laga",
+   "title": "Kaanta Laga",
+   "category": "music-videos",
+   "logline": "MTV Video Music Award for Best Director, 2002.",
+   "synopsis": "A video whose fan following never faded: years after release it was still trending on TikTok and other social platforms. Winner of the MTV Video Music Award for Best Director in 2002.",
+   "role": "Direction & production",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    }
+   ],
+   "image": {
+    "src": "/work/kanta-laga.webp",
+    "alt": "World of Kaanta Laga fans artwork",
+    "width": 399,
+    "height": 315
+   },
+   "gallery": []
+  },
+  {
+   "slug": "kinna-sohna",
+   "title": "Kinna Sohna",
+   "category": "music-videos",
+   "logline": "Where it began: Nusrat Fateh Ali Khan, and Arjun Rampal's first song.",
+   "synopsis": "Radhika Rao and Vinay Sapru's journey began with Nusrat Fateh Ali Khan's legendary 'Kinna Sohna', a blockbuster that also launched Arjun Rampal's career. They discovered Arjun at Ashok Mehta's home and cast him for his first-ever song.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Singer",
+     "name": "Nusrat Fateh Ali Khan"
+    },
+    {
+     "role": "Cast",
+     "name": "Arjun Rampal"
+    }
+   ],
+   "image": {
+    "src": "/work/kinna-sohna.webp",
+    "alt": "Kinna Sohna cover artwork",
+    "width": 655,
+    "height": 653
+   },
+   "gallery": []
+  },
+  {
+   "slug": "jab-samne-tum-aa-jate-ho",
+   "title": "Jab Samne Tum Aa Jate Ho",
+   "category": "music-videos",
+   "logline": "The only duet ever recorded by Jagjit Singh and Asha Bhosle for a director.",
+   "synopsis": "Radhika & Vinay are the only directors to have recorded a duet with Jagjit Singh and Asha Bhosle, set as an innocent tale of love between two sisters.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Singers",
+     "name": "Jagjit Singh, Asha Bhosle"
+    }
+   ],
+   "image": {
+    "src": "/work/jab-samne-tum-aa-jate-ho.webp",
+    "alt": "Jab Samne Tum Aa Jate Ho title still",
+    "width": 480,
+    "height": 270
+   },
+   "gallery": []
+  },
+  {
+   "slug": "maine-payal-hai-chhankai",
+   "title": "Maine Payal Hai Chhankai",
+   "category": "music-videos",
+   "logline": "MTV Video Music Award and Zee Cinema Award for Best Director.",
+   "synopsis": "Winner of the MTV Video Music Award for Best Director (2000) and the Zee Cinema Award for Best Director.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    }
+   ],
+   "gallery": []
+  },
+  {
+   "slug": "gabbar-mix",
+   "title": "Gabbar Mix",
+   "category": "music-videos",
+   "logline": "Channel V Award for Best Director, 1998.",
+   "synopsis": "Winner of the Channel V Award for Best Director (1998).",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    }
+   ],
+   "gallery": [],
+   "genre": "dance"
+  },
+  {
+   "slug": "ziryab-musiqa-festival",
+   "title": "Ziryab Musiqa Festival",
+   "category": "live-events",
+   "year": 2017,
+   "logline": "Soulful melodies celebrating timeless classical traditions.",
+   "synopsis": "A live music festival celebrating timeless classical traditions: a production of artistry, passion and creativity on a grand stage.",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    }
+   ],
+   "officialUrl": "https://www.youtube.com/watch?v=Wq59-Am3D4Q",
+   "image": {
+    "src": "/work/ziryab-musiqa-festival.webp",
+    "alt": "Ziryab Musiqa Festival 2017 line-up banner",
+    "width": 640,
+    "height": 480
+   },
+   "gallery": [],
+   "featured": true
+  },
+  {
+   "slug": "amazon-mixtape-season-2",
+   "title": "Amazon Mixtape, Season 2",
+   "category": "live-events",
+   "logline": "Blending genres and artists in unforgettable harmony.",
+   "synopsis": "The vibrant and eclectic second season of Amazon Mixtape, blending genres and artists.",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    }
+   ],
+   "officialUrl": "https://www.youtube.com/watch?v=D8KOVyUuxl8&list=PL9bw4S5ePsEHFcCo_hnQnsOhEO6M2wmOg",
+   "gallery": []
+  },
+  {
+   "slug": "all-saints-debut-album-promo",
+   "title": "All Saints: Debut Album Promo",
+   "category": "promo",
+   "logline": "The promo for All Saints' debut album.",
+   "synopsis": "This promo for All Saints' debut album captures the essence of their groundbreaking music. With stunning visuals and a creative narrative, it complements the group's iconic sound and set the tone for their chart-topping success.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    }
+   ],
+   "officialUrl": "https://www.youtube.com/watch?v=0980VkiWtpc&list=PLF0AhMBAen_vGJKcdwMxtXIf_bLXGZzav",
+   "image": {
+    "src": "/work/all-saints-debut-album-promo.webp",
+    "alt": "Still from the All Saints debut album promo",
+    "width": 800,
+    "height": 458
+   },
+   "gallery": [],
+   "featured": true
+  },
+  {
+   "slug": "boyzone-india-tour-promo",
+   "title": "Boyzone: India Tour Album Promo",
+   "category": "promo",
+   "logline": "Boyzone's India tour, brought to the screen.",
+   "synopsis": "This promo brought the charm of Boyzone to life for their India Tour Album, showcasing the band's charisma and music against vibrant backdrops and capturing the excitement of their India journey.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    }
+   ],
+   "image": {
+    "src": "/work/boyzone-india-tour-promo.webp",
+    "alt": "Still from the Boyzone India tour promo",
+    "width": 600,
+    "height": 400
+   },
+   "gallery": []
+  },
+  {
+   "slug": "bon-jovi-destination-anywhere",
+   "title": "Bon Jovi & Demi Moore: Destination Anywhere",
+   "category": "promo",
+   "logline": "A journey of love and loss, with Bon Jovi and Demi Moore.",
+   "synopsis": "A promo for Destination Anywhere featuring Bon Jovi and Demi Moore, blending cinematic storytelling with the raw intensity of Bon Jovi's music to tell a journey of love and loss.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    }
+   ],
+   "officialUrl": "https://www.youtube.com/watch?v=7Ajmx8EjD94",
+   "image": {
+    "src": "/work/bon-jovi-destination-anywhere.webp",
+    "alt": "Still from Bon Jovi's Destination Anywhere promo",
+    "width": 600,
+    "height": 400
+   },
+   "gallery": []
+  }
+ ],
+ "talent": [
+  {
+   "name": "Rameez Sabri",
+   "group": "male",
+   "instagram": "https://www.instagram.com/rameezsabri_/",
+   "image": {
+    "src": "/talent/rameez-sabri.webp",
+    "alt": "Portrait of Rameez Sabri",
+    "width": 557,
+    "height": 637
+   }
+  },
+  {
+   "name": "Sohail Sabri",
+   "group": "male",
+   "instagram": "https://www.instagram.com/sohailsabri_/",
+   "image": {
+    "src": "/talent/sohail-sabri.webp",
+    "alt": "Portrait of Sohail Sabri",
+    "width": 502,
+    "height": 645
+   }
+  },
+  {
+   "name": "Divyanck",
+   "group": "male",
+   "instagram": "https://www.instagram.com/divyanck/",
+   "image": {
+    "src": "/talent/divyanck.webp",
+    "alt": "Portrait of Divyanck",
+    "width": 545,
+    "height": 750
+   }
+  },
+  {
+   "name": "Raahi",
+   "group": "male",
+   "instagram": "https://www.instagram.com/raahii.x/",
+   "image": {
+    "src": "/talent/raahi.webp",
+    "alt": "Portrait of Raahi",
+    "width": 637,
+    "height": 656
+   }
+  },
+  {
+   "name": "Aditya Rana",
+   "group": "male",
+   "instagram": "https://www.instagram.com/aditya_raana/",
+   "image": {
+    "src": "/talent/aditya-rana.webp",
+    "alt": "Portrait of Aditya Rana",
+    "width": 592,
+    "height": 640
+   }
+  },
+  {
+   "name": "Shreya Awasthi",
+   "group": "female",
+   "instagram": "https://www.instagram.com/imshreyaawasthi/",
+   "image": {
+    "src": "/talent/shreya-awasthi.webp",
+    "alt": "Portrait of Shreya Awasthi",
+    "width": 505,
+    "height": 662
+   }
+  },
+  {
+   "name": "Deepshikha Raina",
+   "group": "female",
+   "instagram": "https://www.instagram.com/deepshikharainaofficial/",
+   "image": {
+    "src": "/talent/deepshikha-raina.webp",
+    "alt": "Portrait of Deepshikha Raina",
+    "width": 512,
+    "height": 643
+   }
+  },
+  {
+   "name": "Shilpa Surroch",
+   "group": "female",
+   "instagram": "https://www.instagram.com/shilpasurroch/",
+   "image": {
+    "src": "/talent/shilpa-surroch.webp",
+    "alt": "Portrait of Shilpa Surroch",
+    "width": 460,
+    "height": 643
+   }
+  },
+  {
+   "name": "Sejal Keshari",
+   "group": "female",
+   "instagram": "https://www.instagram.com/sejalkeshariofficial/",
+   "image": {
+    "src": "/talent/sejal-keshari.webp",
+    "alt": "Portrait of Sejal Keshari",
+    "width": 497,
+    "height": 658
+   }
+  },
+  {
+   "name": "Anjali Gaikwad",
+   "group": "female",
+   "instagram": "https://www.instagram.com/anjaligaikwadofficial/",
+   "image": {
+    "src": "/talent/anjali-gaikwad.webp",
+    "alt": "Portrait of Anjali Gaikwad",
+    "width": 800,
+    "height": 1000
+   }
+  },
+  {
+   "name": "Esha Gaur",
+   "group": "female",
+   "instagram": "https://www.instagram.com/singer_esha_gaur/",
+   "image": {
+    "src": "/talent/esha-gaur.webp",
+    "alt": "Portrait of Esha Gaur",
+    "width": 506,
+    "height": 650
+   }
+  },
+  {
+   "name": "Pratigya",
+   "group": "female",
+   "instagram": "https://www.instagram.com/pratigyamusic/",
+   "image": {
+    "src": "/talent/pratigya.webp",
+    "alt": "Portrait of Pratigya",
+    "width": 438,
+    "height": 708
+   }
+  }
+ ],
+ "actors": [
+  {
+   "name": "Harshvardhan Rane",
+   "photo": {
+    "src": "/cast/harshvardhan-rane.jpg",
+    "alt": "Portrait of Harshvardhan Rane"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Harshvardhan_Rane_graces_Vogue_Beauty_Awards_2017.jpg",
+   "bio": "Harshvardhan Rane (born 16 December 1983) is an Indian actor, who primarily works in Hindi and Telugu films. Rane made his screen debut with the Telugu film Thakita Thakita (2010), and made his Hindi film debut with Sanam Teri Kasam (2016), for which he received the Stardust Award for Superstar of Tomorrow – Male nomination.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Harshvardhan_Rane",
+   "instagram": "https://www.instagram.com/harshvardhanrane/",
+   "since": 2008
+  },
+  {
+   "name": "Mawra Hocane",
+   "photo": {
+    "src": "/cast/mawra-hocane.jpg",
+    "alt": "Portrait of Mawra Hocane"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Mawra_Hocane_at_Launch_of_%27Tera_Chehra%27_at_Arijit_Singh%27s_concert01_%28cropped%29.jpg",
+   "bio": "Mawra Hussain, known professionally as Mawra Hocane, is a Pakistani actress who primarily works in Urdu television. She made her acting debut in 2011 with Khichari Salsa.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Mawra_Hocane",
+   "instagram": "https://www.instagram.com/mawrellous/",
+   "since": 2011
+  },
+  {
+   "name": "Shraddha Das",
+   "photo": {
+    "src": "/cast/shraddha-das.jpg",
+    "alt": "Portrait of Shraddha Das"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Shraddha_Das_at_Special-screening_of_Blue_Planet_II.jpg",
+   "bio": "Shraddha Das is an Indian actress and model who predominantly appears in Telugu and Hindi films. She made her acting debut in the 2008 Telugu film Siddu from Sikakulam.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Shraddha_Das",
+   "instagram": "https://www.instagram.com/shraddhadas43/",
+   "since": 2008
+  },
+  {
+   "name": "Sudesh Berry",
+   "photo": {
+    "src": "/cast/sudesh-berry.jpg",
+    "alt": "Portrait of Sudesh Berry"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Sudesh_Berry_at_Chivas_Studio.jpg",
+   "bio": "Sudesh Berry is an Indian actor and personality known for his works in Hindi cinema and Indian television.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sudesh_Berry",
+   "since": 1988
+  },
+  {
+   "name": "Salman Khan",
+   "photo": {
+    "src": "/cast/salman-khan.jpg",
+    "alt": "Portrait of Salman Khan"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Salman_Khan_in_2023_%281%29_%28cropped%29.jpg",
+   "bio": "Salman Khan is an Indian actor, film producer, and television personality who works primarily in Hindi cinema and television. In a career spanning over three decades, his awards include two National Film Awards as a film producer, and two Filmfare Awards as an actor.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Salman_Khan",
+   "instagram": "https://www.instagram.com/beingsalmankhan/",
+   "since": 1988
+  },
+  {
+   "name": "Sneha Ullal",
+   "photo": {
+    "src": "/cast/sneha-ullal.jpg",
+    "alt": "Portrait of Sneha Ullal"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Mahurat_of_kaash_mere_hote.jpg",
+   "bio": "Sneha Ullal (born 18 December 1987) is an Indian actress who has appeared in Telugu and Hindi films. She is known for her roles in the Hindi film Lucky: No Time for Love and the Telugu films Ullasamga Utsahamga and Simha.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sneha_Ullal",
+   "instagram": "https://www.instagram.com/snehaullal/",
+   "since": 2005
+  },
+  {
+   "name": "Emraan Hashmi",
+   "photo": {
+    "src": "/cast/emraan-hashmi.jpg",
+    "alt": "Portrait of Emraan Hashmi"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Emraan_Filmfare_Magazine_Launch.jpg",
+   "bio": "Syed Emraan Anwar Hashmi is an Indian actor who primarily works in Hindi cinema. Initially recognized as a male sex symbol, he has since taken on dramatic roles in a variety of genres, appearing in Forbes India's Celebrity 100 list in 2013.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Emraan_Hashmi",
+   "instagram": "https://www.instagram.com/therealemraan/",
+   "since": 2003
+  },
+  {
+   "name": "Yukti Thareja",
+   "photo": {
+    "src": "/cast/yukti-thareja.jpg",
+    "alt": "Portrait of Yukti Thareja"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Yukti-Thareja-celebrates-Emraan-Hashmi-birthday-with-the-team-of-Lut-Gaye.jpg",
+   "bio": "Yukti Thareja (born 6 January 2000) is an Indian model and actress. In 2019, she participated in the reality shows MTV Supermodel of the Year.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Yukti_Thareja",
+   "instagram": "https://www.instagram.com/realyukti/",
+   "since": 2019
+  },
+  {
+   "name": "Divya Khosla Kumar",
+   "photo": {
+    "src": "/cast/divya-khosla-kumar.jpg",
+    "alt": "Portrait of Divya Khosla Kumar"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Divya_Khosla_Kumar.jpg",
+   "bio": "Divya Khosla Kumar is an Indian model, actress, producer, and director who mainly works in Hindi cinema. She has directed two films, the romantic comedy Yaariyan (2014) and the romantic drama Sanam Re (2016), and has produced Hindi films and music videos.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Divya_Khosla_Kumar",
+   "instagram": "https://www.instagram.com/divyakhossla/",
+   "since": 2003
+  },
+  {
+   "name": "Pearl V Puri",
+   "photo": {
+    "src": "/cast/pearl-v-puri.jpg",
+    "alt": "Portrait of Pearl V Puri"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Handsome_Pearl_V_Puri_Clicked_by_Sajid_Shahid_%2842093188620%29.jpg",
+   "bio": "Pearl V Puri (born 10 July 1989) is an Indian television actor. He is best known for playing Mahir Sehgal in Naagin 3 and Raghbir Malhotra in Bepanah Pyaar.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Pearl_V_Puri",
+   "instagram": "https://www.instagram.com/pearlvpuri/",
+   "since": 2013
+  },
+  {
+   "name": "Rohit Suchanti",
+   "bio": "Rohit Suchanti is an Indian actor who mainly works in Hindi television. He is best known for his participation in the reality show Bigg Boss 12.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Rohit_Suchanti",
+   "instagram": "https://www.instagram.com/rohitsuchanti06/"
+  },
+  {
+   "name": "Arjun Kapoor",
+   "photo": {
+    "src": "/cast/arjun-kapoor.jpg",
+    "alt": "Portrait of Arjun Kapoor"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Arjun_Kapoor_at_film_promotions_of_Mubarakan.jpg",
+   "bio": "Arjun Kapoor (born 26 June 1985) is an Indian actor who worked in Hindi cinema. Born to the Surinder Kapoor family, he is the son of film producers Boney Kapoor and Mona Shourie.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Arjun_Kapoor",
+   "instagram": "https://www.instagram.com/arjunkapoor/",
+   "since": 2012
+  },
+  {
+   "name": "Rakul Preet Singh",
+   "photo": {
+    "src": "/cast/rakul-preet-singh.jpg",
+    "alt": "Portrait of Rakul Preet Singh"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Rakul_Preet_Singh_grace_the_Lokmat_Most_Stylish_Awards_2023_%282%29_%28cropped%29.jpg",
+   "bio": "Rakul Preet Singh (born 10 October 1990) is an Indian actress who predominantly works in Telugu, Hindi and Tamil films. Singh is a recipient of several accolades including a SIIMA Award, in addition to four nominations at the Filmfare Awards South.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Rakul_Preet_Singh",
+   "instagram": "https://www.instagram.com/rakulpreet/",
+   "since": 2009
+  },
+  {
+   "name": "Riya Sen",
+   "photo": {
+    "src": "/cast/riya-sen.jpg",
+    "alt": "Portrait of Riya Sen"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Riya_Sen_2007.jpg",
+   "bio": "Riya Sen, also known as Riyaa Senn is an Indian actress and model who primarily appears in Hindi, Bengali, English, Telugu, Tamil, Malayalam and Odia films. Born to actress Moon Moon Sen and Bharat Dev Varma, Sen comes from a royal background.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Riya_Sen",
+   "instagram": "https://www.instagram.com/riyasendv/",
+   "since": 1991
+  },
+  {
+   "name": "Arjun Rampal",
+   "photo": {
+    "src": "/cast/arjun-rampal.jpg",
+    "alt": "Portrait of Arjun Rampal"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Arjun_Rampal_is_the_new_Gillette_brand_ambassador.jpg",
+   "bio": "Arjun Rampal (born 26 November 1972) is an Indian actor and model who mainly works in Hindi films. He has starred in more than 40 films.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Arjun_Rampal",
+   "instagram": "https://www.instagram.com/rampal72/",
+   "since": 2001
+  },
+  {
+   "name": "Sunny Deol",
+   "photo": {
+    "src": "/cast/sunny-deol.jpg",
+    "alt": "Portrait of Sunny Deol"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Sunny_Paaji_2024.jpg",
+   "bio": "Ajay Singh Deol (born 19 October 1957), professionally known as Sunny Deol, is an Indian actor, filmmaker and former politician who works in Hindi films. One of the most commercially successful actors in the history of Indian cinema, he has worked in more than 100 films in a career spanning over four decades.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sunny_Deol",
+   "instagram": "https://www.instagram.com/iamsunnydeol/",
+   "since": 1983
+  },
+  {
+   "name": "Kangana Ranaut",
+   "photo": {
+    "src": "/cast/kangana-ranaut.jpg",
+    "alt": "Portrait of Kangana Ranaut"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Kangana_Ranaut_at_Ira_Khan%27s_wedding_reception_%28cropped%29.jpg",
+   "bio": "Kangna Amardeep Ranaut is an Indian actress, filmmaker, and politician serving as a Member of Parliament, Lok Sabha from Mandi since June 2024. Known for her portrayals of strong-willed, unconventional women in female-led Hindi films, she is the recipient of several awards, including four National Film Awards and four Filmfare Awards, and has featured six times in Forbes India's Celebrity 100 list.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Kangana_Ranaut",
+   "instagram": "https://www.instagram.com/kanganaranaut/",
+   "since": 2006
+  },
+  {
+   "name": "Yash Dasgupta",
+   "photo": {
+    "src": "/cast/yash-dasgupta.jpg",
+    "alt": "Portrait of Yash Dasgupta"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Yashdasgupta_P51.jpeg",
+   "bio": "Yash Dasgupta (born as Debashish Dasgupta; 10 October 1985) is an Indian actor, producer and TV personality active in Bengali and Hindi entertainment. He began with television dramas and debuted in the Bengali film Gangster (2016).",
+   "wikipedia": "https://en.wikipedia.org/wiki/Yash_Dasgupta",
+   "instagram": "https://www.instagram.com/yashdasgupta/",
+   "since": 2009
+  },
+  {
+   "name": "Meezaan Jafri",
+   "photo": {
+    "src": "/cast/meezaan-jafri.jpg",
+    "alt": "Portrait of Meezaan Jafri"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Meezaan_Jaffrey_Star_Screen_Awards_2019.jpg",
+   "bio": "Meezaan Jafri is an Indian actor who works in Hindi films. The son of actor Jaaved Jaaferi and grandson of comedian Jagdeep, he made his acting debut in Malaal (2019), which earned him critical praise for his performance.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Meezaan_Jafri"
+  },
+  {
+   "name": "Anaswara Rajan",
+   "photo": {
+    "src": "/cast/anaswara-rajan.png",
+    "alt": "Portrait of Anaswara Rajan"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Anaswara_Rajan.png",
+   "bio": "Anaswara Rajan (born 8 September 2002) is an Indian actress who works primarily in Malayalam films alongside Tamil and Telugu films. She debuted as a child artist in Udaharanam Sujatha (2017).",
+   "wikipedia": "https://en.wikipedia.org/wiki/Anaswara_Rajan",
+   "instagram": "https://www.instagram.com/anaswara.rajan/"
+  },
+  {
+   "name": "Priya Prakash Varrier",
+   "photo": {
+    "src": "/cast/priya-prakash-varrier.jpg",
+    "alt": "Portrait of Priya Prakash Varrier"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Priya_Prakash_Varrier_at_PCJ_Outlook_Social_Media_Awards_2018.jpg",
+   "bio": "Priya Prakash Varrier (born 28 October 1999) is an Indian actress who works in Malayalam, Telugu, Tamil, Kannada and Hindi films. Her wink in the Malayalam film Oru Adaar Love (2019) went viral, making her the most searched-for personality through Google in India in 2018.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Priya_Prakash_Varrier",
+   "instagram": "https://www.instagram.com/priya.p.varrier/",
+   "since": 2017
+  },
+  {
+   "name": "Mithun Chakraborty",
+   "photo": {
+    "src": "/cast/mithun-chakraborty.jpg",
+    "alt": "Portrait of Mithun Chakraborty"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Shri_Mithun_Chakraborty%2C_Dadasaheb_Phalke_Awardee_2022_%28cropped%29.jpg",
+   "bio": "Mithun Chakraborty (born Gouranga Chakraborty; 16 June 1950) is an Indian actor, film producer, entrepreneur and politician. In a career spanning over five decades, he has done 350 films, mostly in Hindi and Bengali languages, and a few in Bhojpuri, Telugu, Odia, Tamil, Kannada, and Punjabi.",
+   "wikipedia": "https://en.wikipedia.org/wiki/Mithun_Chakraborty",
+   "since": 1976
+  }
+ ],
+ "team": [
+  {
+   "name": "Radhika Rao",
+   "role": "Director & Co-founder",
+   "summary": "Co-writer and director of Sanam Teri Kasam, and half of the duo behind 200+ hit songs, from Nusrat Fateh Ali Khan's Kinna Sohna to Vaaste, India's No.1 song.",
+   "bio": "Radhika Rao co-founded Rao & Sapru Films and directs alongside Vinay Sapru. Together they launched with Nusrat Fateh Ali Khan's 'Kinna Sohna' and went on to direct over 200 songs, among them Kaanta Laga, Yaad Piya Ki Aane Lagi, Vaaste and Lut Gaye, Salman Khan's 'Naina' songs for the Dabangg films, and the feature films Lucky: No Time for Love, I Love NY, Sanam Teri Kasam (which she co-wrote) and Yaariyan 2.",
+   "portrait": {
+    "src": "/team/radhika-rao.webp",
+    "alt": "Portrait of Radhika Rao",
+    "width": 700,
+    "height": 700
+   },
+   "imdb": "https://www.imdb.com/name/nm1840921/",
+   "instagram": "https://www.instagram.com/sapruandrao/",
+   "linkedin": "https://www.linkedin.com/company/rao-sapru-films-pvt-ltd/"
+  },
+  {
+   "name": "Vinay Sapru",
+   "role": "Director & Co-founder",
+   "summary": "Best Director honours from MTV, Zee Cinema, Screen Videocon and Channel V, and director of Salman Khan's Dabangg songs and international promos for Bon Jovi and Boyzone.",
+   "bio": "Vinay Sapru co-founded Rao & Sapru Films and directs alongside Radhika Rao. The duo are among the few directors to have worked with Lata Mangeshkar, Asha Bhosle and Jagjit Singh, directed international promos for Bon Jovi & Demi Moore, Boyzone and All Saints, and won Best Director honours from MTV, Zee Cinema, Screen Videocon and Channel V.",
+   "portrait": {
+    "src": "/team/vinay-sapru.png",
+    "alt": "Portrait of Vinay Sapru",
+    "width": 509,
+    "height": 509
+   },
+   "imdb": "https://www.imdb.com/name/nm1066482/",
+   "instagram": "https://www.instagram.com/sapruandrao/",
+   "linkedin": "https://www.linkedin.com/company/rao-sapru-films-pvt-ltd/"
+  }
+ ],
+ "socials": [
+  {
+   "label": "YouTube",
+   "href": "https://www.youtube.com/@raosapru"
+  },
+  {
+   "label": "Instagram",
+   "href": "https://www.instagram.com/sapruandrao/"
+  },
+  {
+   "label": "Facebook",
+   "href": "https://www.facebook.com/raoandsapru/"
+  },
+  {
+   "label": "LinkedIn",
+   "href": "https://www.linkedin.com/company/rao-sapru-films-pvt-ltd/"
+  },
+  {
+   "label": "X",
+   "href": "https://x.com/SapruAndRao"
+  },
+  {
+   "label": "IMDb",
+   "href": "https://www.imdb.com/name/nm1840921/"
+  }
+ ],
+ "awards": [
+  {
+   "award": "Best Director",
+   "body": "Channel V Awards",
+   "year": 1998,
+   "work": "Gabbar Mix"
+  },
+  {
+   "award": "Best Director",
+   "body": "Zee Cinema Awards",
+   "year": 1999,
+   "work": "Maine Payal Hai Chhankai"
+  },
+  {
+   "award": "Best Director",
+   "body": "Screen Videocon Awards",
+   "year": 1999,
+   "work": "Yaad Piya Ki Aane Lagi"
+  },
+  {
+   "award": "Best Director",
+   "body": "MTV Video Music Awards",
+   "year": 2000,
+   "work": "Maine Payal Hai Chhankai"
+  },
+  {
+   "award": "Best Director",
+   "body": "Zee Cinema Awards",
+   "year": 2000,
+   "work": "Maine Payal Hai Chhankai"
+  },
+  {
+   "award": "Best Director",
+   "body": "MTV Video Music Awards",
+   "year": 2002,
+   "work": "Kaanta Laga"
+  }
+ ],
+ "timeline": [
+  {
+   "year": 1990,
+   "text": "Radhika Rao and Vinay Sapru begin making music videos."
+  },
+  {
+   "year": 1998,
+   "text": "Channel V Award for Best Director, for Gabbar Mix."
+  },
+  {
+   "year": 2000,
+   "text": "MTV Video Music Award for Best Director, for Maine Payal Hai Chhankai."
+  },
+  {
+   "year": 2002,
+   "text": "MTV Video Music Award for Best Director, for Kaanta Laga."
+  },
+  {
+   "year": 2005,
+   "text": "Lucky: No Time for Love, the studio's first feature film, starring Salman Khan."
+  },
+  {
+   "year": 2010,
+   "text": "'Mast Mast Do Nain' for Dabangg starts the Salman Khan 'Naina' songs with Sajid–Wajid."
+  },
+  {
+   "year": 2015,
+   "text": "I Love NY releases."
+  },
+  {
+   "year": 2016,
+   "text": "Sanam Teri Kasam releases."
+  },
+  {
+   "year": 2017,
+   "text": "Ziryab Musiqa Festival."
+  },
+  {
+   "year": 2019,
+   "text": "Vaaste becomes India's No.1 song, later passing 1.8 billion views."
+  },
+  {
+   "year": 2020,
+   "text": "The recreated Yaad Piya Ki Aane Lagi passes 300 million views."
+  },
+  {
+   "year": 2021,
+   "text": "Dil Hai Deewana with Arjun Kapoor and Rakul Preet Singh releases."
+  },
+  {
+   "year": 2023,
+   "text": "Yaariyan 2 releases in cinemas."
+  }
+ ],
+ "newRelease": {
+  "youtubeId": "Qa38JZ82Kck",
+  "title": "Monster & Dulhan · Ye Raat Khaas Hai",
+  "previous": [
+   {
+    "title": "Naina Lade Ke · Dabangg 3",
+    "youtubeId": "33kMv2VsD2c"
+   },
+   {
+    "title": "Dagabaaz Re · Dabangg 2",
+    "youtubeId": "0KozfDYK1EU"
+   }
+  ]
+ },
+ "homeCards": {
+  "filmsKicker": "Feature films",
+  "filmsName": "Rao & Sapru Films",
+  "filmsLine": "Films written and directed by Radhika Rao & Vinay Sapru.",
+  "filmsImage": {
+   "src": "/work/sanam-teri-kasam.webp",
+   "alt": "",
+   "width": 1000,
+   "height": 1000
+  },
+  "musicKicker": "Music videos & live",
+  "musicName": "RSF Music",
+  "musicLine": "Chart-topping music videos, film songs, live events and promos.",
+  "musicImage": {
+   "src": "/work/lut-gaye.webp",
+   "alt": "",
+   "width": 1280,
+   "height": 720
+  },
+  "talentsKicker": "Actors · Singers · Writers",
+  "talentsName": "RSF Talents",
+  "talentsLine": "The actors, singers, lyric writers and composers behind our stories.",
+  "talentsImage": {
+   "src": "/talent/shreya-awasthi.webp",
+   "alt": "",
+   "width": 600,
+   "height": 750
+  }
+ }
+}

@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 !.env.example
+
+# generated before dev/build from the admin API (scripts/pull-content.mjs)
+/src/data/cms.json

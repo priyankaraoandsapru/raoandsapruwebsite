@@ -7,9 +7,9 @@
   display: grid;
   gap: var(--space-3);
 }
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 .door {

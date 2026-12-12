@@ -1,5 +1,6 @@
 // RSF Music roster as listed on the old raoandsapru.com ("Our Talent"). Confirm representation before launch.
 import type { Img } from "./projects";
+import { cms } from "./cmsContent";
 
 export const talentIntro =
   "At Rao & Sapru Films, we represent a carefully curated roster of male and female actors and singers across devotional, pop, and cinematic formats. From powerful screen performers with commanding presence to versatile vocalists and multi-hyphenate artists who act, sing, and perform live, our talent pool reflects both emerging promise and established excellence. Through a 360° development approach—spanning content creation, music production, visual storytelling, and brand positioning—we don’t just manage artists; we build enduring, scalable artistic identities.";
@@ -16,7 +17,7 @@ export type Talent = {
   videos?: { title: string; url: string }[];
 };
 
-export const talent: Talent[] = [
+export const talent: Talent[] = cms.talent ?? [
   {
     "name": "Rameez Sabri",
     "group": "male",

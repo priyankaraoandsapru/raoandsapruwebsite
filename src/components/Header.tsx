@@ -11,10 +11,17 @@ import { EnquiryButton } from "./Enquiry";
 const KEY = "rsf-division";
 const noop = () => () => {};
 
-// Which menu to show: Films or Music inside those sections; on shared pages (About, Journey…) the one the
-// visitor last came from, remembered for the tab's session.
+// Which menu to show: Films, Music or Talents inside those sections; on shared pages (About, a story…) the one
+// the visitor last came from, remembered for the tab's session.
 function useDivision(pathname: string): Division | null {
-  const fromRoute: Division | null = pathname.startsWith("/films") ? "films" : pathname.startsWith("/music") ? "music" : null;
+  const fromRoute: Division | null =
+    pathname.startsWith("/films") || pathname.startsWith("/commercials")
+      ? "films"
+      : pathname.startsWith("/music")
+        ? "music"
+        : pathname.startsWith("/talents")
+          ? "talents"
+          : null;
   const stored = useSyncExternalStore(noop, () => sessionStorage.getItem(KEY) as Division | null, () => null);
   useEffect(() => {
     if (fromRoute) sessionStorage.setItem(KEY, fromRoute);
@@ -50,7 +57,7 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // the most specific matching item wins, so /films/talent lights up Talent, not Films
+  // the most specific matching item wins (a longer href beats its parent)
   const activeHref = nav
     .map((i) => i.href)
     .filter((h) => pathname === h || pathname.startsWith(h + "/"))
@@ -85,7 +92,7 @@ export function Header() {
               <Image src={site.logo.src} alt="" fill sizes="48px" style={{ objectFit: "contain" }} preload />
             </Box>
             <Text as="span" fontFamily="heading" fontSize={{ base: "md", sm: "lg", xl: "xl" }} letterSpacing={{ base: "0.1em", sm: "0.18em" }} whiteSpace="nowrap" color="ivory">
-              {division === "music" ? "RSF MUSIC" : "RAO & SAPRU FILMS"}
+              {division === "music" ? "RSF MUSIC" : division === "talents" ? "RSF TALENTS" : "RAO & SAPRU FILMS"}
             </Text>
           </NextLink>
         </Flex>

@@ -1,7 +1,7 @@
-import { Box, Flex, Heading, Link, SimpleGrid, Stack, Text } from "@chakra-ui/react";
+import { Box, Grid, Heading, Link, SimpleGrid, Stack, Text } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { EnquiryButton } from "@/components/Enquiry";
-import { contact, nav, site, socials } from "@/config/site";
+import { contact, footerNav, site, socials } from "@/config/site";
 
 const heading = {
   as: "h2",
@@ -39,7 +39,7 @@ export function Footer() {
         bg="radial-gradient(ellipse 60% 100% at 50% 100%, rgb(179 159 121 / 0.12), transparent 70%)"
         pointerEvents="none"
       />
-      <SimpleGrid className="container" position="relative" columns={{ base: 1, sm: 2, lg: 4 }} gap="10">
+      <SimpleGrid className="container" position="relative" columns={{ base: 1, sm: 2 }} templateColumns={{ lg: "1.3fr 3.2fr 1.1fr 0.8fr" }} gap="10">
         <Stack gap="4" align="start">
           <Text m="0" fontFamily="heading" fontSize="2xl" letterSpacing="0.18em" lineHeight="1.3">
             RAO &amp; SAPRU FILMS
@@ -50,17 +50,27 @@ export function Footer() {
           <EnquiryButton className="btn btn--ghost" />
         </Stack>
 
-        <Box as="nav" aria-label="Footer">
+        {/* Explore: one column per division */}
+        <Box as="nav" aria-label="Footer" gridColumn={{ sm: "span 2", lg: "auto" }}>
           <Heading {...heading}>Explore</Heading>
-          <Stack as="ul" listStyleType="none" m="0" p="0" gap="0">
-            {[...nav, { href: "/privacy", label: "Privacy Policy" }].map((n) => (
-              <li key={n.href}>
-                <Link asChild {...linkStyle}>
-                  <NextLink href={n.href}>{n.label}</NextLink>
+          <SimpleGrid columns={{ base: 1, sm: 3 }} gap="6">
+            {footerNav.map((group) => (
+              <Box key={group.href}>
+                <Link asChild {...linkStyle} color="ivory" fontFamily="heading" fontSize="lg" mb="1">
+                  <NextLink href={group.href}>{group.title}</NextLink>
                 </Link>
-              </li>
+                <Stack as="ul" listStyleType="none" m="0" p="0" gap="0">
+                  {group.links.map((n) => (
+                    <li key={n.href}>
+                      <Link asChild {...linkStyle}>
+                        <NextLink href={n.href}>{n.label}</NextLink>
+                      </Link>
+                    </li>
+                  ))}
+                </Stack>
+              </Box>
             ))}
-          </Stack>
+          </SimpleGrid>
         </Box>
 
         <Box>
@@ -79,6 +89,17 @@ export function Footer() {
                 {contact.emails[0].address}
               </Link>
             </li>
+            {[
+              { href: "/contact", label: "Contact Us" },
+              { href: "/about", label: "About Us" },
+              { href: "/privacy", label: "Privacy Policy" },
+            ].map((n) => (
+              <li key={n.href}>
+                <Link asChild {...linkStyle}>
+                  <NextLink href={n.href}>{n.label}</NextLink>
+                </Link>
+              </li>
+            ))}
           </Stack>
         </Box>
 
@@ -89,7 +110,7 @@ export function Footer() {
               {liveSocials.map((x) => (
                 <li key={x.label}>
                   <Link href={x.href} target="_blank" rel="noopener noreferrer" {...linkStyle}>
-                    {x.label} ↗<span className="sr-only"> (opens in a new tab)</span>
+                    {x.name || x.label} ↗<span className="sr-only"> (opens in a new tab)</span>
                   </Link>
                 </li>
               ))}
@@ -116,22 +137,33 @@ export function Footer() {
         Rao &amp; Sapru
       </Text>
 
-      <Flex
+      {/* bottom bar: copyright left, credit centred, directors right (stacked and centred on phones) */}
+      <Grid
         className="container"
         position="relative"
         mt="6"
-        py="6"
+        pt="6"
+        pb="24" // room for the floating chat and social buttons, so they never cover this line
         borderTop="1px solid"
         borderColor="border"
-        justify="space-between"
-        wrap="wrap"
+        templateColumns={{ base: "1fr", md: "1fr auto 1fr" }}
+        alignItems="center"
         gap="2"
+        textAlign={{ base: "center", md: "start" }}
         color="ivoryMuted"
         fontSize="xs"
       >
         <Text m="0">© {site.legalName}. All rights reserved.</Text>
-        <Text m="0">Directed by Radhika Rao &amp; Vinay Sapru</Text>
-      </Flex>
+        <Text m="0" textAlign="center">
+          Designed by{" "}
+          <Link href="https://portfolio-one-theta-ir9w19ku3v.vercel.app/" target="_blank" rel="noopener noreferrer" color="gold" _hover={{ color: "ivory" }}>
+            Gautam Prasad<span className="sr-only"> (opens in a new tab)</span>
+          </Link>
+        </Text>
+        <Text m="0" textAlign={{ base: "center", md: "end" }}>
+          Directed by Radhika Rao &amp; Vinay Sapru
+        </Text>
+      </Grid>
     </Box>
   );
 }

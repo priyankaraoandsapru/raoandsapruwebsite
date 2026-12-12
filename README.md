@@ -32,6 +32,39 @@ npm run dev                  # http://localhost:3000
 
 Without the three form variables, `/api/contact` validates the enquiry and then returns `503` with a message telling visitors to email or call. It never pretends a message was sent.
 
+## Admin panel & backend (`server/` + `admin/`)
+
+Content is edited in the admin panel, stored in MongoDB, and pulled into the website at build time.
+
+| Part | Tech | Runs on |
+| --- | --- | --- |
+| Website | Next.js (this folder) | Hostinger VPS (Docker) |
+| API | Node + Express + MongoDB (Mongoose), `server/` | Hostinger VPS (Docker) |
+| Admin panel | React + Vite, `admin/` (served by the API at `/data-admin`) | **`https://www.raoandsapru.com/data-admin`** |
+| Database | MongoDB Atlas (free M0 is enough to start) | Atlas |
+
+**Sidebar** is grouped by the part of the website it changes: **Home Page** (new release videos, Films/Music/Talents cards, promo videos), **Films** (films/story, commercials, cast), **Music** (all songs, love, dance, devotional, Punjabi shabad/gurbani, live events), **Talents** (actors, singers, lyric writers, composers) and **About & General** (team, awards, milestones, social links).
+
+**What the admin manages:** films, music, promos (all "Films & Music" projects, each with its detail page: poster, about, credits/cast, trailer, songs, shots), the new release video, the two home page cards, actors & actresses, singers, Meet the Team, social links (incl. custom networks with their own icon/colour), awards and milestones. Plus **Leads** (contact form enquiries, tabbed by enquiry type), **Dashboard** analytics (page views, unique visitors, crawler visits incl. Google/Bing/AI crawlers, top pages, referrers, countries) and **Admins** (add/remove admins).
+
+**Accounts:** sign up needs email + password + the **admin access key** (`ADMIN_ACCESS_KEY`); log in needs only email + password. Admins can also add other admins from the Admins page.
+
+**How edits reach the website:** press **Publish to website** in the admin. It rebuilds the website (on the VPS via `deploy/publish-watcher.sh`; on Vercel via a deploy hook); the build runs `scripts/pull-content.mjs`, which fetches `CMS_URL/api/content` into `src/data/cms.json` (generated, git-ignored). Anything not in the admin falls back to the built-in content in `src/data/`. Leads and analytics are live (no publish needed).
+
+### First-time setup
+Production runs entirely on the Hostinger VPS (KVM 2) (website + API/admin + HTTPS, MongoDB Atlas): follow
+**[docs/DEPLOY-HOSTINGER.md](docs/DEPLOY-HOSTINGER.md)**, including the GoDaddy DNS switch. On the VPS the admin's
+**Publish** button rebuilds the website through `deploy/publish-watcher.sh` (no Vercel deploy hook needed).
+
+### Local development
+```bash
+cd server && npm i && cp .env.example .env   # MONGODB_URI can be a local MongoDB
+npm run seed && npm run dev                  # API + built admin on http://localhost:4000/data-admin
+cd ../admin && npm i && npm run dev          # admin with hot reload on http://localhost:5173/data-admin
+```
+Add `CMS_URL=http://localhost:4000` and `SITE_API_KEY` to the website's `.env.local` to use it from `npm run dev`.
+`cd server && npm test` runs the validation tests.
+
 ## Where to edit content
 
 | What | File |

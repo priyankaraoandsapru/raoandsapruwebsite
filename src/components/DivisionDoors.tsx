@@ -1,32 +1,44 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cms } from "@/data/cmsContent";
+import { peopleOf } from "@/data/people";
 import { divisionProjects } from "@/data/projects";
 import { Reveal } from "./Reveal";
 import { Tilt } from "./Tilt";
 import s from "./DivisionDoors.module.css";
 
+const hc = cms.homeCards;
 const doors = [
   {
     href: "/films",
-    kicker: "Feature films",
-    name: "Rao & Sapru Films",
-    line: "Films written and directed by Radhika Rao & Vinay Sapru.",
-    image: { src: "/work/sanam-teri-kasam.webp", alt: "" },
+    kicker: hc?.filmsKicker ?? "Feature films",
+    name: hc?.filmsName ?? "Rao & Sapru Films",
+    line: hc?.filmsLine ?? "Films written and directed by Radhika Rao & Vinay Sapru.",
+    image: { src: hc?.filmsImage.src ?? "/work/sanam-teri-kasam.webp", alt: "" },
     count: divisionProjects("films").length,
     unit: "films",
   },
   {
     href: "/music",
-    kicker: "Music videos & live",
-    name: "RSF Music",
-    line: "Chart-topping music videos, film songs, live events and promos.",
-    image: { src: "/work/lut-gaye.webp", alt: "" },
+    kicker: hc?.musicKicker ?? "Music videos & live",
+    name: hc?.musicName ?? "RSF Music",
+    line: hc?.musicLine ?? "Chart-topping music videos, film songs, live events and promos.",
+    image: { src: hc?.musicImage.src ?? "/work/lut-gaye.webp", alt: "" },
     count: divisionProjects("music").length,
     unit: "music projects",
   },
+  {
+    href: "/talents",
+    kicker: hc?.talentsKicker ?? "Actors · Singers · Writers",
+    name: hc?.talentsName ?? "RSF Talents",
+    line: hc?.talentsLine ?? "The actors, singers, lyric writers and composers behind our stories.",
+    image: { src: hc?.talentsImage?.src ?? "/talent/shreya-awasthi.webp", alt: "" },
+    count: Object.values(peopleOf).flat().length,
+    unit: "artists",
+  },
 ];
 
-// The two buttons under the release video: one door into films, one into music.
+// The three cards under the release video: Films, Music and Talents.
 export function DivisionDoors() {
   return (
     <section id="divisions" className={s.section} aria-labelledby="doors-title">
@@ -39,7 +51,7 @@ export function DivisionDoors() {
             <Reveal key={d.href} delay={i * 0.12}>
               <Tilt max={6}>
                 <Link href={d.href} className={s.door}>
-                  <Image src={d.image.src} alt={d.image.alt} fill sizes="(min-width: 768px) 46vw, 92vw" className={s.img} />
+                  <Image src={d.image.src} alt={d.image.alt} fill sizes="(min-width: 900px) 31vw, 92vw" className={s.img} />
                   <span className={s.shade} aria-hidden="true" />
                   <span className={s.body} data-depth>
                     <span className="eyebrow">{d.kicker}</span>

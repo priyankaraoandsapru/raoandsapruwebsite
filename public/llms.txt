@@ -20,8 +20,9 @@ Key facts (from the company's own site):
 - [Work](https://www.raoandsapru.com/work): full portfolio by category; each project has its own page at /work/<project>
 - [About](https://www.raoandsapru.com/about): founders, awards, milestones and frequently asked questions
 - [Films journey](https://www.raoandsapru.com/films/journey) and [Music journey](https://www.raoandsapru.com/music/journey): behind-the-scenes stories, each with its own page at /journey/<story>
-- [Actors](https://www.raoandsapru.com/films/talent): actors and actresses in their films and videos, each with a profile page
-- [Singers](https://www.raoandsapru.com/music/talent): the RSF Music roster of singers, each with a profile page
+- [Cast](https://www.raoandsapru.com/films/cast): actors and actresses in their films and videos
+- RSF Music by song type: [Love Songs](https://www.raoandsapru.com/music/love-songs), [Dance Songs](https://www.raoandsapru.com/music/dance-songs), [Devotional Songs](https://www.raoandsapru.com/music/devotional-songs), [Punjabi Shabad / Gurbani](https://www.raoandsapru.com/music/punjabi-shabad-gurbani)
+- [RSF Talents](https://www.raoandsapru.com/talents): actors, singers, lyric writers and composers, each with a profile page at /talents/<type>/<name>
 - [Commercials](https://www.raoandsapru.com/commercials): TV commercials, ad films and corporate films
 - [Services](https://www.raoandsapru.com/services): what the studio makes
 - [Contact](https://www.raoandsapru.com/contact): project enquiries

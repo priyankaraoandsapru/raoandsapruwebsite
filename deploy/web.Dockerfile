@@ -1,0 +1,21 @@
+# The public website (Next.js standalone server). Built by docker-compose.yml with network: host, so the build
+# can pull the latest admin content from the API at 127.0.0.1:4000 (scripts/pull-content.mjs runs as prebuild).
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+ARG CMS_URL
+ARG CMS_PUBLIC_URL
+ENV CMS_URL=$CMS_URL CMS_PUBLIC_URL=$CMS_PUBLIC_URL NEXT_TELEMETRY_DISABLED=1
+RUN npm run build
+
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_TELEMETRY_DISABLED=1
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
+COPY --from=build /app/public ./public
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]

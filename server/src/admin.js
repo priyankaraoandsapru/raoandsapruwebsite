@@ -1,0 +1,188 @@
+import { writeFile } from "node:fs/promises";
+import bcrypt from "bcryptjs";
+import { Router } from "express";
+import mongoose from "mongoose";
+import { checkPassword, publicAdmin, requireAdmin } from "./auth.js";
+import { clean, contentTypes, sections } from "./contentTypes.js";
+import { uploadImage, uploadMiddleware } from "./files.js";
+import { Admin, Hit, Item, Lead } from "./models.js";
+import { asyncRoute, isEmail } from "./util.js";
+
+export const siteUrl = () => (process.env.SITE_URL || "https://rao-and-sapru.vercel.app").replace(/\/$/, "");
+
+export const adminRoutes = Router();
+adminRoutes.use(requireAdmin);
+
+const typeOf = (req, res) => {
+  const t = contentTypes[req.params.type];
+  if (!t) res.status(404).json({ error: "Unknown content type." });
+  return t;
+};
+const validId = (id) => mongoose.isValidObjectId(id);
+const out = (i) => ({ id: String(i._id), data: i.data, order: i.order, updatedAt: i.updatedAt });
+
+// ---- content ----
+adminRoutes.get("/types", (req, res) => res.json({ types: contentTypes, sections, siteUrl: siteUrl() }));
+
+adminRoutes.get(
+  "/content/:type",
+  asyncRoute(async (req, res) => {
+    if (!typeOf(req, res)) return;
+    const items = await Item.find({ type: req.params.type }).sort({ order: 1, createdAt: 1 }).lean();
+    res.json({ items: items.map(out) });
+  }),
+);
+
+async function save(req, res, id) {
+  const t = typeOf(req, res);
+  if (!t) return;
+  const { data, errors } = clean(req.params.type, req.body?.data);
+  if (!data) return res.status(400).json({ error: "Invalid content." });
+  for (const f of t.fields.filter((f) => f.unique && data[f.key])) {
+    const clash = await Item.exists({ type: req.params.type, [`data.${f.key}`]: data[f.key], ...(id ? { _id: { $ne: id } } : {}) });
+    if (clash) errors[f.key] = `Another item already uses this ${f.label.toLowerCase()}.`;
+  }
+  if (Object.keys(errors).length) return res.status(422).json({ error: "Please fix the highlighted fields.", errors });
+
+  let item;
+  if (t.singleton) {
+    item = await Item.findOneAndUpdate({ type: req.params.type }, { data }, { upsert: true, new: true });
+  } else if (id) {
+    item = await Item.findOneAndUpdate({ _id: id, type: req.params.type }, { data }, { new: true });
+    if (!item) return res.status(404).json({ error: "Not found." });
+  } else {
+    item = await Item.create({ type: req.params.type, data, order: await Item.countDocuments({ type: req.params.type }) });
+  }
+  res.status(id ? 200 : 201).json({ item: out(item) });
+}
+
+adminRoutes.post("/content/:type", asyncRoute((req, res) => save(req, res)));
+adminRoutes.put(
+  "/content/:type/:id",
+  asyncRoute((req, res) => (validId(req.params.id) ? save(req, res, req.params.id) : res.status(404).json({ error: "Not found." }))),
+);
+
+adminRoutes.delete(
+  "/content/:type/:id",
+  asyncRoute(async (req, res) => {
+    if (!validId(req.params.id)) return res.status(404).json({ error: "Not found." });
+    const r = await Item.deleteOne({ _id: req.params.id, type: req.params.type });
+    res.status(r.deletedCount ? 200 : 404).json({ ok: !!r.deletedCount });
+  }),
+);
+
+// new order for a list: { ids: [...] } top to bottom
+adminRoutes.patch(
+  "/content/:type/order",
+  asyncRoute(async (req, res) => {
+    const ids = Array.isArray(req.body?.ids) ? req.body.ids.filter(validId).slice(0, 2000) : [];
+    await Item.bulkWrite(ids.map((id, order) => ({ updateOne: { filter: { _id: id, type: req.params.type }, update: { order } } })));
+    res.json({ ok: true });
+  }),
+);
+
+adminRoutes.post("/upload", uploadMiddleware, uploadImage);
+
+// Rebuilds the public website with the latest content (Vercel deploy hook).
+adminRoutes.post(
+  "/publish",
+  asyncRoute(async (req, res) => {
+    const hook = process.env.DEPLOY_HOOK_URL;
+    const flag = process.env.PUBLISH_FLAG_FILE;
+    // self-hosted (VPS): leave a flag; deploy/publish-watcher.sh (cron) rebuilds the website when it sees it,
+    // so this API never needs control of Docker
+    if (!hook && flag) {
+      await writeFile(flag, new Date().toISOString());
+      return res.json({ ok: true, message: "Publishing started. The website updates in about 3 minutes." });
+    }
+    if (!hook) return res.status(503).json({ error: "Publishing isn't set up yet (DEPLOY_HOOK_URL or PUBLISH_FLAG_FILE is missing on the server)." });
+    const r = await fetch(hook, { method: "POST" });
+    if (!r.ok) return res.status(502).json({ error: "The website host didn't accept the publish request. Try again in a minute." });
+    res.json({ ok: true, message: "Publishing started. The website updates in about 2 minutes." });
+  }),
+);
+
+// ---- leads (website enquiry form) ----
+adminRoutes.get(
+  "/leads",
+  asyncRoute(async (req, res) => {
+    const filter = typeof req.query.type === "string" && req.query.type !== "all" ? { type: req.query.type } : {};
+    const [leads, counts] = await Promise.all([
+      Lead.find(filter).sort({ createdAt: -1 }).limit(500).lean(),
+      Lead.aggregate([{ $group: { _id: "$type", n: { $sum: 1 }, unread: { $sum: { $cond: ["$read", 0, 1] } } } }]),
+    ]);
+    res.json({ leads: leads.map(({ _id, __v, ...l }) => ({ id: String(_id), ...l })), counts: counts.map((c) => ({ type: c._id, n: c.n, unread: c.unread })) });
+  }),
+);
+adminRoutes.patch(
+  "/leads/:id",
+  asyncRoute(async (req, res) => {
+    if (!validId(req.params.id)) return res.status(404).json({ error: "Not found." });
+    await Lead.updateOne({ _id: req.params.id }, { read: req.body?.read === true });
+    res.json({ ok: true });
+  }),
+);
+adminRoutes.delete(
+  "/leads/:id",
+  asyncRoute(async (req, res) => {
+    if (!validId(req.params.id)) return res.status(404).json({ error: "Not found." });
+    await Lead.deleteOne({ _id: req.params.id });
+    res.json({ ok: true });
+  }),
+);
+
+// ---- analytics ----
+adminRoutes.get(
+  "/analytics",
+  asyncRoute(async (req, res) => {
+    const days = Math.min(365, Math.max(1, Number(req.query.days) || 30));
+    const since = new Date(Date.now() - days * 864e5);
+    const people = { at: { $gte: since }, bot: null };
+    const bots = { at: { $gte: since }, bot: { $ne: null } };
+    const day = { $dateToString: { format: "%Y-%m-%d", date: "$at" } };
+    const [views, visitors, crawls, byDay, pages, botNames, referrers, countries] = await Promise.all([
+      Hit.countDocuments(people),
+      Hit.distinct("visitor", people).then((v) => v.length),
+      Hit.countDocuments(bots),
+      Hit.aggregate([
+        { $match: { at: { $gte: since } } },
+        { $group: { _id: day, views: { $sum: { $cond: [{ $eq: ["$bot", null] }, 1, 0] } }, crawls: { $sum: { $cond: [{ $eq: ["$bot", null] }, 0, 1] } }, v: { $addToSet: { $cond: [{ $eq: ["$bot", null] }, "$visitor", "$$REMOVE"] } } } },
+        { $project: { _id: 0, day: "$_id", views: 1, crawls: 1, visitors: { $size: "$v" } } },
+        { $sort: { day: 1 } },
+      ]),
+      Hit.aggregate([{ $match: people }, { $group: { _id: "$path", n: { $sum: 1 } } }, { $sort: { n: -1 } }, { $limit: 15 }]),
+      Hit.aggregate([{ $match: bots }, { $group: { _id: "$bot", n: { $sum: 1 } } }, { $sort: { n: -1 } }]),
+      Hit.aggregate([{ $match: { ...people, referrer: { $nin: [null, ""] } } }, { $group: { _id: "$referrer", n: { $sum: 1 } } }, { $sort: { n: -1 } }, { $limit: 10 }]),
+      Hit.aggregate([{ $match: { ...people, country: { $nin: [null, ""] } } }, { $group: { _id: "$country", n: { $sum: 1 } } }, { $sort: { n: -1 } }, { $limit: 10 }]),
+    ]);
+    const pairs = (a) => a.map((x) => ({ name: x._id, n: x.n }));
+    res.json({ days, views, visitors, crawls, byDay, pages: pairs(pages), bots: pairs(botNames), referrers: pairs(referrers), countries: pairs(countries) });
+  }),
+);
+
+// ---- admins ----
+adminRoutes.get(
+  "/admins",
+  asyncRoute(async (req, res) => res.json({ admins: (await Admin.find().sort({ createdAt: 1 }).lean()).map(publicAdmin), me: String(req.admin._id) })),
+);
+adminRoutes.post(
+  "/admins",
+  asyncRoute(async (req, res) => {
+    const { email, password, name } = req.body ?? {};
+    if (!isEmail(email)) return res.status(400).json({ error: "Enter a valid email address." });
+    const bad = checkPassword(password);
+    if (bad) return res.status(400).json({ error: bad });
+    if (await Admin.exists({ email: email.toLowerCase() })) return res.status(409).json({ error: "An admin with this email already exists." });
+    const a = await Admin.create({ email, name: typeof name === "string" ? name.slice(0, 100) : undefined, passwordHash: await bcrypt.hash(password, 12), addedBy: req.admin.email });
+    res.status(201).json({ admin: publicAdmin(a) });
+  }),
+);
+adminRoutes.delete(
+  "/admins/:id",
+  asyncRoute(async (req, res) => {
+    if (req.params.id === String(req.admin._id)) return res.status(400).json({ error: "You can't remove your own account." });
+    if (!validId(req.params.id)) return res.status(404).json({ error: "Not found." });
+    await Admin.deleteOne({ _id: req.params.id });
+    res.json({ ok: true });
+  }),
+);

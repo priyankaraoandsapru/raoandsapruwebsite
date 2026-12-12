@@ -1,13 +1,26 @@
-// Everyone with a talent page: RSF Music's singers (talent.ts) and the actors in Rao & Sapru work (actors.ts).
+// Everyone with an RSF Talents page: the singers (talent.ts), plus the actors, lyric writers and composers
+// credited on Rao & Sapru projects.
 import { actors } from "./actors";
+import { cms } from "./cmsContent";
 import { castPhotos } from "./cast";
 import { castOf, projectVideos, projects, youtubeId, type Project } from "./projects";
 import { talent } from "./talent";
 
+export type Kind = "actor" | "singer" | "lyricist" | "composer";
+
+// URL segment and labels per kind: /talents/<path>/<person>
+export const kinds: Record<Kind, { path: string; title: string; one: string }> = {
+  actor: { path: "actors", title: "Actors & Actresses", one: "Actor" },
+  singer: { path: "singers", title: "Singers", one: "Singer" },
+  lyricist: { path: "lyricists", title: "Lyric Writers", one: "Lyric writer" },
+  composer: { path: "composers", title: "Composers", one: "Composer" },
+};
+export const personUrl = (p: Pick<Person, "kind" | "slug">) => `/talents/${kinds[p.kind].path}/${p.slug}`;
+
 export type Person = {
   slug: string;
   name: string;
-  kind: "singer" | "actor";
+  kind: Kind;
   photo?: { src: string; alt: string; width?: number; height?: number; source?: string };
   bio?: string;
   bioSource?: string; // where the bio text comes from, credited on the page
@@ -32,7 +45,7 @@ export const singers: Person[] = talent.map((t) => ({
 }));
 
 // Every actor named in a project's cast, in order of first appearance.
-const castNames = [...new Set(projects.flatMap(castOf))];
+const castNames = [...new Set([...projects.flatMap(castOf), ...Object.keys(actors)])];
 export const actorsList: Person[] = castNames.map((name) => {
   const work = projects.filter((p) => castOf(p).includes(name));
   const a = actors[name];
@@ -51,5 +64,35 @@ export const actorsList: Person[] = castNames.map((name) => {
   };
 });
 
-export const getSinger = (slug: string) => singers.find((p) => p.slug === slug);
-export const getActor = (slug: string) => actorsList.find((p) => p.slug === slug);
+// Lyric writers and composers: everyone credited for "Lyrics" or "Music" on a project.
+// Credits list several people as "A, B" or "A & B"; a hyphenated duo (Sajid–Wajid) stays one entry.
+const creditedAs = (roles: string[], kind: Kind, profiles: NonNullable<typeof cms.lyricists> = []): Person[] => {
+  const of = (p: Project) =>
+    p.credits
+      .filter((c) => roles.includes(c.role))
+      .flatMap((c) => c.name.split(/,| & | and /))
+      .map((n) => n.trim())
+      .filter(Boolean);
+  // credited names first, then admin profiles not (yet) credited on any project
+  return [...new Set([...projects.flatMap(of), ...profiles.map((x) => x.name)])].map((name) => {
+    const work = projects.filter((p) => of(p).includes(name));
+    const pr = profiles.find((x) => x.name === name);
+    return {
+      slug: slugify(name),
+      name,
+      kind,
+      photo: pr?.photo && { src: pr.photo.src, alt: `Portrait of ${name}`, source: pr.photoSource },
+      bio: pr?.bio,
+      bioSource: pr?.wikipedia,
+      since: pr?.since,
+      instagram: pr?.instagram,
+      videos: work.flatMap(projectVideos),
+      work,
+    };
+  });
+};
+export const lyricists = creditedAs(["Lyrics"], "lyricist", cms.lyricists);
+export const composers = creditedAs(["Music", "Composer"], "composer", cms.composers);
+
+export const peopleOf: Record<Kind, Person[]> = { actor: actorsList, singer: singers, lyricist: lyricists, composer: composers };
+export const kindByPath = (path: string) => (Object.keys(kinds) as Kind[]).find((k) => kinds[k].path === path);

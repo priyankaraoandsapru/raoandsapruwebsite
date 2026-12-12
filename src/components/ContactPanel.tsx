@@ -74,7 +74,7 @@ export function ContactPanel() {
                   {liveSocials.map((x) => (
                     <li key={x.label}>
                       <Link href={x.href} target="_blank" rel="noopener noreferrer" {...linkStyle}>
-                        {x.label} →<span className="sr-only"> (opens in a new tab)</span>
+                        {x.name || x.label} →<span className="sr-only"> (opens in a new tab)</span>
                       </Link>
                     </li>
                   ))}

@@ -1,0 +1,318 @@
+// Every kind of content the admin panel can edit. The admin builds its forms from this list and the API
+// validates every save against it, so the stored shapes always match what the website reads.
+
+const categories = [
+  { value: "feature-films", label: "Feature film" },
+  { value: "commercials", label: "TV commercial / ad film" },
+  { value: "corporate", label: "Corporate film" },
+  { value: "music-videos", label: "Music video / film song" },
+  { value: "live-events", label: "Live event" },
+  { value: "promo", label: "Promo video" },
+];
+const filmCats = ["feature-films", "commercials", "corporate"];
+const musicCats = ["music-videos", "live-events", "promo"];
+
+const video = { key: "videos", label: "Videos (songs / clips)", type: "list", fields: [
+  { key: "title", label: "Title", type: "text", required: true },
+  { key: "url", label: "YouTube URL", type: "url", required: true },
+] };
+
+export const contentTypes = {
+  projects: {
+    label: "Films & Music",
+    help: "Every film, song, promo and live event. Each one gets its own detail page at /work/<slug>.",
+    titleField: "title",
+    fields: [
+      { key: "title", label: "Title", type: "text", required: true },
+      { key: "slug", label: "URL slug", type: "slug", required: true, unique: true, help: "lower-case-with-dashes, e.g. sanam-teri-kasam" },
+      { key: "category", label: "Category", type: "select", options: categories, required: true },
+      { key: "genre", label: "Song type (music only)", type: "select", options: [
+        { value: "love", label: "Love song" },
+        { value: "dance", label: "Dance song" },
+        { value: "devotional", label: "Devotional song" },
+        { value: "punjabi-shabad", label: "Punjabi shabad / gurbani" },
+      ], help: "Puts the song on the matching RSF Music page." },
+      { key: "year", label: "Year", type: "number" },
+      { key: "image", label: "Poster / key art", type: "image" },
+      { key: "logline", label: "One-line summary (cards)", type: "text", required: true },
+      { key: "synopsis", label: "About (detail page)", type: "textarea" },
+      { key: "role", label: "Our role", type: "text", help: "e.g. Writing & direction" },
+      { key: "credits", label: "Credits (use role “Cast” for actors, comma-separated)", type: "list", fields: [
+        { key: "role", label: "Role", type: "text", required: true },
+        { key: "name", label: "Name(s)", type: "text", required: true },
+      ] },
+      { key: "trailer", label: "Trailer (YouTube URL)", type: "youtube" },
+      { key: "officialUrl", label: "Official video link", type: "url" },
+      video,
+      { key: "gallery", label: "Shots (gallery images)", type: "images" },
+      { key: "featured", label: "Show on home page", type: "boolean" },
+    ],
+  },
+  talent: {
+    label: "Singers (RSF Music)",
+    titleField: "name",
+    fields: [
+      { key: "name", label: "Name", type: "text", required: true },
+      { key: "group", label: "Group", type: "select", required: true, options: [
+        { value: "male", label: "Male singer" },
+        { value: "female", label: "Female singer" },
+      ] },
+      { key: "image", label: "Portrait", type: "image", required: true },
+      { key: "bio", label: "Description", type: "textarea" },
+      { key: "since", label: "Singing professionally since (year)", type: "number" },
+      { key: "instagram", label: "Instagram URL", type: "url" },
+      { ...video, label: "YouTube videos shot with Rao & Sapru" },
+    ],
+  },
+  actors: {
+    label: "Actors & Actresses",
+    help: "Profiles for the Films talent pages. Projects link to an actor when the name matches a “Cast” credit.",
+    titleField: "name",
+    fields: [
+      { key: "name", label: "Name (as in Cast credits)", type: "text", required: true },
+      { key: "gender", label: "Actor / actress", type: "select", options: [
+        { value: "male", label: "Actor" },
+        { value: "female", label: "Actress" },
+      ] },
+      { key: "photo", label: "Photo", type: "image" },
+      { key: "photoSource", label: "Photo credit link (if required by its licence)", type: "url" },
+      { key: "bio", label: "Description", type: "textarea" },
+      { key: "since", label: "Acting since (year)", type: "number" },
+      { key: "instagram", label: "Instagram URL", type: "url" },
+      { key: "wikipedia", label: "Wikipedia URL", type: "url" },
+    ],
+  },
+  lyricists: {
+    label: "Lyric Writers",
+    help: "Profiles for the Talents pages. A project links here when the name matches its “Lyrics” credit.",
+    titleField: "name",
+    fields: [
+      { key: "name", label: "Name (as in Lyrics credits)", type: "text", required: true },
+      { key: "photo", label: "Photo", type: "image" },
+      { key: "photoSource", label: "Photo credit link (if required by its licence)", type: "url" },
+      { key: "bio", label: "Description", type: "textarea" },
+      { key: "since", label: "Writing since (year)", type: "number" },
+      { key: "instagram", label: "Instagram URL", type: "url" },
+      { key: "wikipedia", label: "Wikipedia URL", type: "url" },
+    ],
+  },
+  composers: {
+    label: "Composers",
+    help: "Profiles for the Talents pages. A project links here when the name matches its “Music” credit.",
+    titleField: "name",
+    fields: [
+      { key: "name", label: "Name (as in Music credits)", type: "text", required: true },
+      { key: "photo", label: "Photo", type: "image" },
+      { key: "photoSource", label: "Photo credit link (if required by its licence)", type: "url" },
+      { key: "bio", label: "Description", type: "textarea" },
+      { key: "since", label: "Composing since (year)", type: "number" },
+      { key: "instagram", label: "Instagram URL", type: "url" },
+      { key: "wikipedia", label: "Wikipedia URL", type: "url" },
+    ],
+  },
+  team: {
+    label: "Meet the Team",
+    titleField: "name",
+    fields: [
+      { key: "name", label: "Name", type: "text", required: true },
+      { key: "role", label: "Role", type: "text", required: true },
+      { key: "portrait", label: "Portrait", type: "image", required: true },
+      { key: "summary", label: "Short description (home page)", type: "textarea", required: true },
+      { key: "bio", label: "Full bio (About page)", type: "textarea" },
+      { key: "imdb", label: "IMDb URL", type: "url" },
+      { key: "instagram", label: "Instagram URL", type: "url" },
+      { key: "linkedin", label: "LinkedIn URL", type: "url" },
+    ],
+  },
+  socials: {
+    label: "Social Links",
+    help: "Shown in the footer and the floating social buttons. Known networks get their official icon and colour.",
+    titleField: "label",
+    fields: [
+      { key: "label", label: "Network", type: "select", required: true, options: ["Instagram", "Facebook", "YouTube", "IMDb", "LinkedIn", "X", "Other"].map((v) => ({ value: v, label: v })) },
+      { key: "name", label: "Name (for “Other”)", type: "text" },
+      { key: "href", label: "Link", type: "url", required: true },
+      { key: "icon", label: "Icon (for “Other”)", type: "image" },
+      { key: "color", label: "Button colour (for “Other”, e.g. #25D366)", type: "text", max: 20 },
+    ],
+  },
+  awards: {
+    label: "Awards",
+    titleField: "award",
+    fields: [
+      { key: "award", label: "Award", type: "text", required: true, help: "e.g. Best Director" },
+      { key: "body", label: "Given by", type: "text", required: true, help: "e.g. MTV Video Music Awards" },
+      { key: "year", label: "Year", type: "number", required: true },
+      { key: "work", label: "For (work)", type: "text", required: true },
+    ],
+  },
+  timeline: {
+    label: "Milestones",
+    titleField: "text",
+    fields: [
+      { key: "year", label: "Year", type: "number", required: true },
+      { key: "text", label: "Milestone", type: "textarea", required: true, max: 400 },
+    ],
+  },
+  newRelease: {
+    label: "New Release (home video)",
+    singleton: true,
+    titleField: "title",
+    fields: [
+      { key: "youtubeId", label: "YouTube video URL (plays in the centre)", type: "youtube", required: true },
+      { key: "title", label: "Caption", type: "text", required: true },
+      { key: "previous", label: "Earlier releases (left side, first two shown)", type: "list", fields: [
+        { key: "title", label: "Title", type: "text", required: true },
+        { key: "youtubeId", label: "YouTube URL", type: "youtube", required: true },
+      ] },
+      { key: "promoImages", label: "Promo images (right side, first two shown; empty = frames from the video)", type: "images" },
+    ],
+  },
+  homeCards: {
+    label: "Home Page Cards",
+    singleton: true,
+    help: "The three big cards under the new release video: Films, Music and Talents.",
+    titleField: "filmsName",
+    fields: [
+      { key: "filmsKicker", label: "Films card: small label", type: "text", required: true },
+      { key: "filmsName", label: "Films card: title", type: "text", required: true },
+      { key: "filmsLine", label: "Films card: text", type: "textarea", required: true, max: 300 },
+      { key: "filmsImage", label: "Films card: image", type: "image", required: true },
+      { key: "musicKicker", label: "Music card: small label", type: "text", required: true },
+      { key: "musicName", label: "Music card: title", type: "text", required: true },
+      { key: "musicLine", label: "Music card: text", type: "textarea", required: true, max: 300 },
+      { key: "musicImage", label: "Music card: image", type: "image", required: true },
+      { key: "talentsKicker", label: "Talents card: small label", type: "text" },
+      { key: "talentsName", label: "Talents card: title", type: "text" },
+      { key: "talentsLine", label: "Talents card: text", type: "textarea", max: 300 },
+      { key: "talentsImage", label: "Talents card: image", type: "image" },
+    ],
+  },
+};
+
+// Admin sidebar, grouped by the part of the website each list changes. A `filter` narrows the one
+// "projects" list (and sets the category/song type of new items).
+const songs = (genre, label) => ({ id: `songs-${genre}`, label, type: "projects", filter: { category: ["music-videos"], genre: [genre] } });
+export const sections = [
+  {
+    title: "Home Page",
+    items: [
+      { id: "newRelease", label: "New Release Videos", type: "newRelease" },
+      { id: "homeCards", label: "Films / Music / Talents Cards", type: "homeCards" },
+      { id: "promos", label: "Promo Videos", type: "projects", filter: { category: ["promo"] } },
+    ],
+  },
+  {
+    title: "Films",
+    items: [
+      { id: "films", label: "Films (Story)", type: "projects", filter: { category: ["feature-films"] } },
+      { id: "commercials", label: "Commercials & Corporate", type: "projects", filter: { category: ["commercials", "corporate"] } },
+      { id: "cast", label: "Cast", type: "actors" },
+    ],
+  },
+  {
+    title: "Music",
+    items: [
+      { id: "songs", label: "All Songs", type: "projects", filter: { category: ["music-videos"] } },
+      songs("love", "Love Songs"),
+      songs("dance", "Dance Songs"),
+      songs("devotional", "Devotional Songs"),
+      songs("punjabi-shabad", "Punjabi Shabad / Gurbani"),
+      { id: "live", label: "Live Events", type: "projects", filter: { category: ["live-events"] } },
+    ],
+  },
+  {
+    title: "Talents",
+    items: [
+      { id: "actors", label: "Actors & Actresses", type: "actors" },
+      { id: "singers", label: "Singers", type: "talent" },
+      { id: "lyricists", label: "Lyric Writers", type: "lyricists" },
+      { id: "composers", label: "Composers", type: "composers" },
+    ],
+  },
+  {
+    title: "About & General",
+    items: [
+      { id: "team", label: "Meet the Team", type: "team" },
+      { id: "awards", label: "Awards", type: "awards" },
+      { id: "timeline", label: "Milestones", type: "timeline" },
+      { id: "socials", label: "Social Links", type: "socials" },
+    ],
+  },
+];
+
+const youtubeId = (v) => (/^[\w-]{11}$/.test(v) ? v : v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)?.[1]);
+const isUrl = (v) => {
+  try {
+    return ["http:", "https:"].includes(new URL(v).protocol);
+  } catch {
+    return false;
+  }
+};
+const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : typeof v === "number" ? String(v) : "");
+
+function cleanImage(v) {
+  if (!v || typeof v !== "object" || typeof v.src !== "string") return undefined;
+  // only our own uploads (/api/files/<id>) or site-relative paths: never arbitrary external hosts
+  if (!/^\/(api\/files\/[a-f0-9]{24}|[\w./-]+)$/.test(v.src)) return undefined;
+  const n = (x) => (Number.isFinite(+x) && +x > 0 ? Math.round(+x) : undefined);
+  return { src: v.src, alt: str(v.alt, 200), width: n(v.width) ?? 1200, height: n(v.height) ?? 1200 };
+}
+
+/** Validates and normalises one item against its type. Unknown keys are dropped. Returns { data, errors }. */
+export function clean(typeName, input, depth = 0) {
+  const fields = Array.isArray(typeName) ? typeName : contentTypes[typeName]?.fields;
+  if (!fields || !input || typeof input !== "object") return { data: null, errors: { _: "Invalid content." } };
+  const data = {};
+  const errors = {};
+  for (const f of fields) {
+    const raw = input[f.key];
+    let v;
+    switch (f.type) {
+      case "text":
+      case "slug":
+      case "textarea": {
+        v = str(raw, f.max ?? (f.type === "textarea" ? 8000 : 300)) || undefined;
+        if (v && f.type === "slug" && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(v)) errors[f.key] = "Use lower-case letters, numbers and dashes.";
+        break;
+      }
+      case "number":
+        v = raw === "" || raw == null ? undefined : Number(raw);
+        if (v !== undefined && (!Number.isFinite(v) || v < 0 || v > 9999)) errors[f.key] = "Enter a valid number.";
+        break;
+      case "boolean":
+        v = raw === true || raw === "true" ? true : undefined;
+        break;
+      case "select":
+        v = f.options.some((o) => o.value === raw) ? raw : undefined;
+        break;
+      case "url":
+        v = str(raw, 500) || undefined;
+        if (v && !isUrl(v)) errors[f.key] = "Enter a full link starting with https://";
+        break;
+      case "youtube":
+        v = str(raw, 300) ? youtubeId(str(raw, 300)) : undefined;
+        if (str(raw, 300) && !v) errors[f.key] = "Enter a YouTube video link.";
+        break;
+      case "image":
+        v = cleanImage(raw);
+        break;
+      case "images":
+        v = Array.isArray(raw) ? raw.slice(0, 40).map(cleanImage).filter(Boolean) : undefined;
+        if (v && !v.length) v = undefined;
+        break;
+      case "list": {
+        if (!Array.isArray(raw) || depth > 0) break;
+        const rows = raw.slice(0, 60).map((r) => clean(f.fields, r, depth + 1));
+        const bad = rows.findIndex((r) => Object.keys(r.errors).length);
+        if (bad >= 0) errors[f.key] = `Row ${bad + 1}: ${Object.values(rows[bad].errors)[0]}`;
+        v = rows.map((r) => r.data).filter((d) => d && Object.keys(d).length);
+        if (!v.length) v = undefined;
+        break;
+      }
+    }
+    if (v === undefined && f.required && !errors[f.key]) errors[f.key] = "Required.";
+    if (v !== undefined) data[f.key] = v;
+  }
+  return { data, errors };
+}

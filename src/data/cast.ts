@@ -1,6 +1,9 @@
 // Actor portraits, all from Wikimedia Commons (freely licensed). Each entry links its Commons file page,
 // which holds the author and licence the credit must keep. Actors not listed here show initials instead.
-export const castPhotos: Record<string, { src: string; source: string }> = {
+import { cms } from "./cmsContent";
+export const castPhotos: Record<string, { src: string; source: string }> = cms.actors
+  ? Object.fromEntries(cms.actors.flatMap((a) => (a.photo ? [[a.name, { src: a.photo.src, source: a.photoSource ?? "" }]] : [])))
+  : {
   "Harshvardhan Rane": { src: "/cast/harshvardhan-rane.jpg", source: "https://commons.wikimedia.org/wiki/File:Harshvardhan_Rane_graces_Vogue_Beauty_Awards_2017.jpg" },
   "Mawra Hocane": { src: "/cast/mawra-hocane.jpg", source: "https://commons.wikimedia.org/wiki/File:Mawra_Hocane_at_Launch_of_%27Tera_Chehra%27_at_Arijit_Singh%27s_concert01_%28cropped%29.jpg" },
   "Shraddha Das": { src: "/cast/shraddha-das.jpg", source: "https://commons.wikimedia.org/wiki/File:Shraddha_Das_at_Special-screening_of_Blue_Planet_II.jpg" },

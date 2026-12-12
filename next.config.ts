@@ -14,14 +14,37 @@ const legacy: [string, string][] = [
   ["/blog", "/journey"],
   ["/post/:slug", "/journey"],
   ["/p-r-i-v-a-c-y-p-o-l-i-c-y", "/privacy"],
+  // talent pages moved under RSF Talents
+  ["/talent", "/talents"],
+  ["/films/talent", "/talents/actors"],
+  ["/films/talent/:slug", "/talents/actors/:slug"],
+  ["/music/talent", "/talents/singers"],
+  ["/music/talent/:slug", "/talents/singers/:slug"],
 ];
 
+const cmsPublic = (process.env.CMS_PUBLIC_URL || process.env.CMS_URL)?.replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
+  output: "standalone", // self-contained Node server for the VPS (deploy/web.Dockerfile)
   cacheComponents: true,
   partialPrefetching: true,
   images: { formats: ["image/avif", "image/webp"], qualities: [75],
     // YouTube poster frames for the home page release video
-    remotePatterns: [new URL("https://i.ytimg.com/vi/**")],
+    remotePatterns: [
+      new URL("https://i.ytimg.com/vi/**"),
+      // images uploaded in the admin panel, served by the API
+      ...(cmsPublic ? [new URL(`${cmsPublic}/api/files/**`)] : []),
+    ],
+  },
+  // raoandsapru.com/data-admin → the admin panel on the API server (same origin for its login cookie)
+  async rewrites() {
+    const cms = process.env.CMS_URL?.replace(/\/$/, "");
+    return cms
+      ? [
+          { source: "/data-admin", destination: `${cms}/data-admin` },
+          { source: "/data-admin/:path*", destination: `${cms}/data-admin/:path*` },
+        ]
+      : [];
   },
   async redirects() {
     return legacy.map(([source, destination]) => ({ source, destination, permanent: true }));

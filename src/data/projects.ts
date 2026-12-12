@@ -3,6 +3,7 @@
 // Feature Film Songs, Live Events, Promo Videos and Our Journey pages); images in /public/work are the old site's own.
 // `verified: false` = taken from the old site but not yet signed off by the company.
 // `sample: true`  = placeholder project, replace or delete before launch (none currently).
+import { cms } from "./cmsContent";
 
 export const categories = [
   { id: "feature-films", label: "Feature Films" },
@@ -15,6 +16,15 @@ export const categories = [
 
 export type CategoryId = (typeof categories)[number]["id"];
 
+// RSF Music song types: each has its own page at /music/<slug>.
+export const genres = [
+  { id: "love", slug: "love-songs", label: "Love Songs" },
+  { id: "dance", slug: "dance-songs", label: "Dance Songs" },
+  { id: "devotional", slug: "devotional-songs", label: "Devotional Songs" },
+  { id: "punjabi-shabad", slug: "punjabi-shabad-gurbani", label: "Punjabi Shabad / Gurbani" },
+] as const;
+export type GenreId = (typeof genres)[number]["id"];
+
 export type Credit = { role: string; name: string };
 export type Img = { src: string; alt: string; width: number; height: number };
 
@@ -22,6 +32,7 @@ export type Project = {
   slug: string;
   title: string;
   category: CategoryId;
+  genre?: GenreId; // music only
   year?: number;
   logline: string; // one line for cards
   synopsis: string;
@@ -44,7 +55,7 @@ const tseries: Credit = { role: "Label", name: "T-Series (Bhushan Kumar)" };
 const songs = (film: string) =>
   `Song sequences from ${film}, directed by Radhika Rao & Vinay Sapru.`;
 
-export const projects: Project[] = [
+export const projects: Project[] = cms.projects ?? [
   // ---- Feature films (Feature Films page: "Our Feature Films") ----
   {
     slug: "yaariyan-2",
@@ -209,6 +220,7 @@ export const projects: Project[] = [
     slug: "ramaiya-vastavaiya-songs",
     title: "Ramaiya Vastavaiya: Rang Jo Lagyo",
     category: "music-videos",
+    genre: "love",
     logline: "The romance of Ramaiya Vastavaiya.",
     synopsis: songs("Ramaiya Vastavaiya"),
     role: "Song direction",
@@ -237,6 +249,7 @@ export const projects: Project[] = [
     slug: "lut-gaye",
     title: "Lut Gaye",
     category: "music-videos",
+    genre: "love",
     logline: "The first Indian single to reach 500 million YouTube views in 60 days.",
     synopsis:
       "A story of love beyond death, conceptualised, directed and produced by Radhika Rao & Vinay Sapru. Starring Emraan Hashmi and Yukti Thareja, sung by Jubin Nautiyal, composed by Tanishk Bagchi and written by Manoj Muntashir. It became the first single to reach 500 million views on T-Series' YouTube channel within 60 days of release, and passed 700 million in just over 90 days.",
@@ -280,6 +293,7 @@ export const projects: Project[] = [
     slug: "nayan",
     title: "Nayan",
     category: "music-videos",
+    genre: "love",
     logline: "45 million views in a week; trended at No.7 on YouTube.",
     synopsis:
       "A college love story set at the directors' Silver Leaf Valley School, starring their 'most favourite student' Dhvani Bhanushali. Sung by Dhvani Bhanushali and Jubin Nautiyal, music by Lijo George & DJ Chetas, lyrics by Manoj Muntashir. It trended at No.7 on YouTube and passed 55 million views.",
@@ -299,6 +313,7 @@ export const projects: Project[] = [
     slug: "teri-aankhon-mein",
     title: "Teri Aankhon Mein",
     category: "music-videos",
+    genre: "love",
     logline: "A love story on a magical rainy night: 170 million views.",
     synopsis:
       "Starring Divya Khosla Kumar, Pearl V Puri and Rohit Suchanti, sung by Darshan Raval and Neha Kakkar, with music by Manan Bhardwaj and lyrics by Kumaar. The team reunited after the success of Yaad Piya Ki Aane Lagi; the video passed 170 million views on YouTube.",
@@ -319,6 +334,7 @@ export const projects: Project[] = [
     slug: "dil-hai-deewana",
     title: "Dil Hai Deewana",
     category: "music-videos",
+    genre: "dance",
     year: 2021,
     logline: "A party song with Arjun Kapoor and Rakul Preet Singh.",
     synopsis:
@@ -340,6 +356,7 @@ export const projects: Project[] = [
     slug: "yaad-piya-ki-aane-lagi-2020",
     title: "Yaad Piya Ki Aane Lagi (2020)",
     category: "music-videos",
+    genre: "dance",
     year: 2020,
     logline: "The directors' own classic, recreated: 300 million+ views.",
     synopsis:
@@ -361,6 +378,7 @@ export const projects: Project[] = [
     slug: "yaad-piya-ki-aane-lagi",
     title: "Yaad Piya Ki Aane Lagi",
     category: "music-videos",
+    genre: "dance",
     logline: "The original dandiya anthem, choreographed by Saroj Khan.",
     synopsis:
       "First recorded by Lalit Sen and loved by Radhika & Vinay for its innocence and dance melody. The video launched Falguni Pathak as a teen-centric singer, introduced Ria Sen, and was choreographed by Saroj Khan, whose hook step still rocks the nation. Its climax featured 3,000 dancers. Winner of the Screen Videocon Award for Best Director.",
@@ -430,6 +448,7 @@ export const projects: Project[] = [
     slug: "gabbar-mix",
     title: "Gabbar Mix",
     category: "music-videos",
+    genre: "dance",
     logline: "Channel V Award for Best Director, 1998.",
     synopsis: "Winner of the Channel V Award for Best Director (1998).",
     role: "Direction",
@@ -549,3 +568,5 @@ export const castOf = (p: Project) =>
 // Three HD frames YouTube publishes for every video, used as "shots" in the galleries.
 export const videoStills = (videos: { title: string; id: string }[]) =>
   videos.flatMap((v) => [1, 2, 3].map((n) => ({ src: `https://i.ytimg.com/vi/${v.id}/maxres${n}.jpg`, alt: `Still from ${v.title}` })));
+
+export const genreProjects = (g: GenreId) => projects.filter((p) => p.genre === g);

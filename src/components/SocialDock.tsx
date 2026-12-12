@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { socials } from "@/config/site";
+import { socials, type Social } from "@/config/site";
 import { founders } from "@/data/content";
 import s from "./SocialDock.module.css";
 
@@ -21,11 +21,16 @@ const brands: Record<string, { cls: string; icon: React.ReactNode; name: string 
   X: { cls: s.x, name: "X (Twitter)", icon: icon("M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.74H5.58z", true) },
 };
 
-// shortcut: IMDb goes to Radhika Rao's profile (it lists the duo's directed work); swap for a joint/company page if one exists
-const links = ["Instagram", "Facebook", "YouTube", "IMDb", "LinkedIn", "X"].flatMap((label) => {
-  const href = label === "IMDb" ? founders[0].imdb : socials.find((x) => x.label === label)?.href;
-  return href ? [{ label, href }] : [];
-});
+// IMDb: the admin's "IMDb" social link, else Radhika Rao's profile (it lists the duo's directed work)
+const ORDER = ["Instagram", "Facebook", "YouTube", "IMDb", "LinkedIn", "X"];
+const links: Social[] = [
+  ...ORDER.flatMap((label) => {
+    const href = socials.find((x) => x.label === label)?.href ?? (label === "IMDb" ? founders[0]?.imdb : undefined);
+    return href ? [{ label, href }] : [];
+  }),
+  // networks added in the admin as "Other": their own name, icon and colour
+  ...socials.filter((x) => !ORDER.includes(x.label) && x.href),
+];
 
 // Social links bottom-left, tucked behind a toggle button; they fan out upward when opened.
 export function SocialDock() {
@@ -43,9 +48,22 @@ export function SocialDock() {
       <ul id="social-links" className={s.list} inert={!open}>
         {links.map((l, i) => (
           <li key={l.label} style={{ "--i": links.length - i } as React.CSSProperties}>
-            <a href={l.href} target="_blank" rel="noopener noreferrer" className={`${s.link} ${brands[l.label].cls}`} title={brands[l.label].name}>
-              {brands[l.label].icon}
-              <span className="sr-only">{brands[l.label].name} (opens in a new tab)</span>
+            <a
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${s.link} ${brands[l.label]?.cls ?? ""}`}
+              style={brands[l.label] ? undefined : { background: l.color || "var(--gold)" }}
+              title={brands[l.label]?.name ?? l.name ?? l.label}
+            >
+              {brands[l.label]?.icon ??
+                (l.icon ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- tiny admin-uploaded icon, any host
+                  <img src={l.icon.src} alt="" width={20} height={20} />
+                ) : (
+                  <span className={s.imdbText}>{(l.name ?? l.label).slice(0, 2)}</span>
+                ))}
+              <span className="sr-only">{brands[l.label]?.name ?? l.name ?? l.label} (opens in a new tab)</span>
             </a>
           </li>
         ))}

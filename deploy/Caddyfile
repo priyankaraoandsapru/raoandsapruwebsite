@@ -1,0 +1,22 @@
+# raoandsapru.com → www (the site's canonical address)
+raoandsapru.com {
+	redir https://www.raoandsapru.com{uri} permanent
+}
+
+www.raoandsapru.com {
+	encode zstd gzip
+
+	# admin panel + its API → Express
+	@admin path /data-admin /data-admin/*
+	handle @admin {
+		request_body {
+			max_size 10MB
+		}
+		reverse_proxy api:4000
+	}
+
+	# everything else → the website
+	handle {
+		reverse_proxy web:3000
+	}
+}

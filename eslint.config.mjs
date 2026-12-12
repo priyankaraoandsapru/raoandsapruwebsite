@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // the Express API and the React admin are separate apps with their own package.json
+    "server/**",
+    "admin/**",
   ]),
 ]);
 

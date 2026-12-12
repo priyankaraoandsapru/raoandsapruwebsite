@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/config/site";
 import { JsonLd } from "./JsonLd";
-import type { Person } from "@/data/people";
+import { kinds, type Person } from "@/data/people";
 import { ProjectMarquee } from "./ProjectMarquee";
 import { Reveal } from "./Reveal";
 import { TalentGrid } from "./TalentGrid";
@@ -16,8 +16,8 @@ const YEAR = new Date().getFullYear();
 // One talent page, for an RSF Music singer or an actor from the films and videos.
 export function TalentDetail({ person: p, others }: { person: Person; others: Person[] }) {
   const isSinger = p.kind === "singer";
-  const base = isSinger ? "/music/talent" : "/films/talent";
-  const division = isSinger ? "RSF Music" : "Rao & Sapru Films";
+  const k = kinds[p.kind];
+  const base = `/talents/${k.path}`;
   const handle = p.instagram?.match(/instagram\.com\/([^/?]+)/)?.[1];
 
   return (
@@ -54,9 +54,9 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
 
           <div>
             <nav aria-label="Breadcrumb" className={s.crumbs}>
-              <Link href={isSinger ? "/music" : "/films"}>{division}</Link> <span aria-hidden="true">/</span> <Link href={base}>Talent</Link>
+              <Link href="/talents">RSF Talents</Link> <span aria-hidden="true">/</span> <Link href={base}>{k.title}</Link>
             </nav>
-            <p className="eyebrow">{isSinger ? "Singer · RSF Music" : "Actor · In our films & videos"}</p>
+            <p className="eyebrow">{isSinger ? "Singer · RSF Music" : `${k.one} · In our films & music`}</p>
             <h1 className={"display display--detail"}>{p.name}</h1>
 
             <dl className={s.facts}>
@@ -164,11 +164,11 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
 
       {others.length > 0 && (
         <section className="container section" aria-labelledby="more-title">
-          <p className="eyebrow">{isSinger ? "RSF Music roster" : "Also in our work"}</p>
+          <p className="eyebrow">{isSinger ? "RSF Music roster" : `More ${k.title.toLowerCase()}`}</p>
           <h2 id="more-title" className="h2">
             More talent
           </h2>
-          <TalentGrid people={others} base={base} />
+          <TalentGrid people={others} />
         </section>
       )}
 
@@ -179,7 +179,7 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
             {
               "@type": "Person",
               name: p.name,
-              jobTitle: isSinger ? "Singer" : "Actor",
+              jobTitle: k.one,
               url: `${site.url}${base}/${p.slug}`,
               image: p.photo && new URL(p.photo.src, site.url).toString(),
               description: p.bio,
@@ -190,8 +190,8 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
             {
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: division, item: `${site.url}${isSinger ? "/music" : "/films"}` },
-                { "@type": "ListItem", position: 2, name: "Talent", item: `${site.url}${base}` },
+                { "@type": "ListItem", position: 1, name: "RSF Talents", item: `${site.url}/talents` },
+                { "@type": "ListItem", position: 2, name: k.title, item: `${site.url}${base}` },
                 { "@type": "ListItem", position: 3, name: p.name, item: `${site.url}${base}/${p.slug}` },
               ],
             },

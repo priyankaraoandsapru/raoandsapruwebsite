@@ -1,0 +1,103 @@
+# Deploying on the Hostinger VPS (KVM 2) with the GoDaddy domain
+
+Everything runs on the VPS in Docker: the website, the API + admin panel (`/data-admin`) and Caddy (HTTPS).
+The database is MongoDB Atlas. The old site keeps running until step 5, so there is no downtime.
+
+```
+visitors ──https──> Caddy ──> website (Next.js, port 3000)
+                         └──> /data-admin → API + admin (Express, port 4000) ──> MongoDB Atlas
+```
+
+## 1. MongoDB Atlas (free)
+1. Create a free **M0** cluster at <https://cloud.mongodb.com>, and a database user with a strong password.
+2. **Network Access → Add IP address**: your VPS IP (hPanel → VPS → **Overview**).
+3. **Connect → Drivers**: copy the connection string; add the database name, e.g. `.../raoandsapru?retryWrites=true&w=majority`.
+
+## 2. Prepare the VPS (Hostinger hPanel)
+1. Log in to **hPanel** (hpanel.hostinger.com) → **VPS** → your **KVM 2** server → **Overview**. Note the **IP address**.
+2. **Operating system:** VPS menu → **OS & Panel → Operating System**. Choose plain **Ubuntu 24.04** (or the
+   **Ubuntu with Docker** template). Changing the OS **erases the server**, so do it before anything else.
+   While changing it, hPanel asks you to set the **root password**; keep it safe. (To reset it later: **Settings → Root password**.)
+3. **hPanel firewall:** if you've added firewall rules for this VPS in hPanel (**Security → Firewall**), allow
+   ports **22, 80 and 443**. With no hPanel rules, nothing is blocked there.
+4. Log in: on your PC run `ssh root@YOUR_VPS_IP`, or use the **Browser terminal** button on the hPanel Overview page.
+```bash
+apt update && apt upgrade -y
+curl -fsSL https://get.docker.com | sh                 # skip if you chose the "Ubuntu with Docker" template
+ufw allow OpenSSH && ufw allow 80 && ufw allow 443 && ufw --force enable
+git clone https://github.com/Gautamprasad24/rao_and_sapru.git /opt/rao_and_sapru
+```
+(If the GitHub repo is private, clone with a GitHub personal access token or add the VPS's SSH key as a deploy key.)
+
+## 3. Settings (two files)
+Generate secrets with `openssl rand -base64 48` (one per secret).
+
+**`/opt/rao_and_sapru/server/.env`** (copy from `server/.env.example`):
+```
+MONGODB_URI=mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/raoandsapru?retryWrites=true&w=majority
+JWT_SECRET=<long random>
+ADMIN_ACCESS_KEY=<long random: needed to sign up as an admin; keep private>
+SITE_API_KEY=<long random: the same value goes in .env.production>
+SITE_URL=https://www.raoandsapru.com
+NODE_ENV=production
+```
+
+**`/opt/rao_and_sapru/.env.production`** (the website):
+```
+SITE_API_KEY=<same as above>
+AI_GATEWAY_API_KEY=<Vercel AI Gateway key: for "Chat with Rao & Sapru AI">
+RESEND_API_KEY=<optional: also email each enquiry>
+CONTACT_TO_EMAIL=<optional>
+CONTACT_FROM_EMAIL=<optional>
+```
+
+## 4. Start everything
+```bash
+cd /opt/rao_and_sapru/deploy
+mkdir -p publish && chown 1000:1000 publish           # the admin's Publish button writes here
+docker compose up -d --build api                      # API + admin first
+docker compose exec api npm run seed                  # loads the website's current content into Atlas
+docker compose up -d --build web caddy                # website (pulls content from the API) + HTTPS
+```
+Check before switching the domain: `curl -s localhost:4000/api/health` → `{"ok":true}`, and
+`docker compose exec web wget -qO- localhost:3000 | head -c 300` → the site's HTML.
+
+**Publish button:** add the watcher to cron (`crontab -e`):
+```
+* * * * * flock -n /tmp/rsf-publish.lock /opt/rao_and_sapru/deploy/publish-watcher.sh >> /var/log/rsf-publish.log 2>&1
+```
+and `chmod +x /opt/rao_and_sapru/deploy/publish-watcher.sh`. Pressing Publish rebuilds the website in about 3 minutes
+(the old version stays live until the new one is ready).
+
+## 5. Point the GoDaddy domain at the VPS
+1. **Write down the current DNS records first** (screenshot): GoDaddy → My Products → raoandsapru.com → **DNS**.
+2. Check **Nameservers**: if they are GoDaddy's (`ns##.domaincontrol.com`), edit the records here. If they point to the old
+   host, either edit the records at that host, or set the nameservers back to GoDaddy defaults (then re-add any email records).
+3. Edit the records:
+
+   | Type | Name | Value | Note |
+   | --- | --- | --- | --- |
+   | A | `@` | `YOUR_VPS_IP` | replace the old site's IP |
+   | CNAME | `www` | `@` | or an A record `www` → `YOUR_VPS_IP` |
+
+   - **Delete** any other `A`/`AAAA` records for `@` or `www` (old host, IPv6), and turn **off Domain Forwarding** if set.
+   - **Do not touch MX / TXT records**: they run email and verifications.
+4. Wait for DNS to update (minutes to a few hours): `nslookup www.raoandsapru.com` should show the VPS IP.
+   Caddy then issues the HTTPS certificates by itself (no action needed).
+5. Open <https://www.raoandsapru.com> and <https://www.raoandsapru.com/data-admin>, sign up with your `ADMIN_ACCESS_KEY`.
+
+Old-site URLs (`/bio`, `/team-3`, …) already redirect to the new pages.
+
+## Updating the site after code changes
+```bash
+cd /opt/rao_and_sapru && git pull && cd deploy && docker compose up -d --build
+docker compose exec api npm run seed     # only adds fields new code introduced; never overwrites edits
+```
+
+## Notes
+- Logs: `docker compose logs -f web` (or `api`, `caddy`); publishing: `tail -f /var/log/rsf-publish.log`.
+- Atlas backups aren't included on the free tier: export important content occasionally (Atlas → Collections → Export),
+  or move to a paid tier.
+- Before big changes (OS updates, code updates), take a **Hostinger snapshot** in hPanel (VPS → **Backups / Snapshots**),
+  so the whole server can be restored in one click.
+- After the switch the Vercel projects are no longer needed; disconnect them from GitHub so pushes don't build there too.

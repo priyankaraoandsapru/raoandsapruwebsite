@@ -1,5 +1,6 @@
 // Single source of truth for brand, navigation and contact details.
 // Every value marked `approved: false` must be confirmed by the company before launch (see CONTENT_NEEDED.md).
+import { cms } from "@/data/cmsContent";
 
 export const site = {
   name: "Rao & Sapru Films",
@@ -18,45 +19,58 @@ export const site = {
   newRelease: {
     youtubeId: "Qa38JZ82Kck",
     title: "Monster & Dulhan · Ye Raat Khaas Hai",
+    // left of the big player: earlier releases (play in the big player when clicked)
+    previous: [
+      { title: "Naina Lade Ke · Dabangg 3", youtubeId: "33kMv2VsD2c" },
+      { title: "Dagabaaz Re · Dabangg 2", youtubeId: "0KozfDYK1EU" },
+    ],
+    // right of the big player: promo images (empty = frames from the new release video)
+    promoImages: [] as { src: string; alt?: string }[],
+    ...cms.newRelease,
   },
 } as const;
 
-const shared = [
-  { href: "/about", label: "About" },
-  { href: "/journey", label: "Journey" },
-  { href: "/commercials", label: "Commercial" },
-  { href: "/talent", label: "Talent" },
-  { href: "/contact", label: "Contact Us" },
-] as const;
+export type Division = "films" | "music" | "talents";
 
-export type Division = "films" | "music";
-
-// Header menus. Inside Films, Journey and Talent show the films' stories and actors;
-// inside RSF Music they show the songs' stories and the singers.
-const forDivision = (d: Division) => [
-  { href: `/${d}`, label: d === "films" ? "Films" : "Music" },
-  { href: "/about", label: "About" },
-  { href: `/${d}/journey`, label: "Journey" },
+const films = [
+  { href: "/films", label: "Story" },
+  { href: "/films/cast", label: "Cast" },
+  { href: "/films/journey", label: "Journey" },
   { href: "/commercials", label: "Commercial" },
-  { href: `/${d}/talent`, label: "Talent" },
-  { href: "/contact", label: "Contact Us" },
+];
+const music = [
+  { href: "/music/love-songs", label: "Love Songs" },
+  { href: "/music/dance-songs", label: "Dance Songs" },
+  { href: "/music/devotional-songs", label: "Devotional Songs" },
+  { href: "/music/punjabi-shabad-gurbani", label: "Punjabi Shabad / Gurbani" },
+  { href: "/music/journey", label: "Journey" },
+];
+const talents = [
+  { href: "/talents/actors", label: "Actors" },
+  { href: "/talents/singers", label: "Singers" },
+  { href: "/talents/lyricists", label: "Lyric Writers" },
+  { href: "/talents/composers", label: "Composers" },
 ];
 
+// Header menus: the home page links the three divisions; inside a division the header shows its own pages.
 export const divisionNav = {
-  films: forDivision("films"),
-  music: forDivision("music"),
-  home: [{ href: "/films", label: "Films" }, { href: "/music", label: "Music" }, ...shared],
+  films,
+  music,
+  talents,
+  home: [
+    { href: "/films", label: "Rao & Sapru Films" },
+    { href: "/music", label: "RSF Music" },
+    { href: "/talents", label: "RSF Talents" },
+    { href: "/contact", label: "Contact Us" },
+  ],
 };
 
-// Footer: every page.
-export const nav = [
-  { href: "/films", label: "Films" },
-  { href: "/music", label: "RSF Music" },
-  ...shared.slice(0, 4),
-  { href: "/work", label: "All Work" },
-  { href: "/services", label: "Services" },
-  { href: "/contact", label: "Contact Us" },
-] as const;
+// Footer "Explore": one column per division.
+export const footerNav = [
+  { title: "Rao & Sapru Films", href: "/films", links: films },
+  { title: "RSF Music", href: "/music", links: music },
+  { title: "RSF Talents", href: "/talents", links: talents },
+];
 
 export const contact = {
   approved: false, // flip to true once the company confirms which channels go public
@@ -75,7 +89,8 @@ export const contact = {
 // Official channels, as linked from the old site's footer. Empty href = not rendered.
 // The old site also links two other YouTube channels (@raosaprumusicsnfilms and channel/UC0KWv6q1mZMGjY4vUXJ0sDA);
 // the company should confirm which one is canonical.
-export const socials: { label: string; href: string }[] = [
+export type Social = { label: string; href: string; name?: string; icon?: { src: string }; color?: string };
+export const socials: Social[] = cms.socials ?? [
   { label: "YouTube", href: "https://www.youtube.com/@raosapru" },
   { label: "Instagram", href: "https://www.instagram.com/sapruandrao/" },
   { label: "Facebook", href: "https://www.facebook.com/raoandsapru/" },
