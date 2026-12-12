@@ -34,16 +34,24 @@ export function Dashboard() {
         <p className="muted">Loading…</p>
       ) : (
         <>
+          {/* where the visitor numbers come from: GA4 (matches Google Analytics) or the server's own count */}
+          {a.ga ? (
+            <p className="source ok small">Visitor numbers: Google Analytics 4 (same as your GA reports). Crawlers: this website&rsquo;s server logs.</p>
+          ) : a.gaError ? (
+            <p className="source err small">Couldn&rsquo;t read Google Analytics ({a.gaError}). Showing the website&rsquo;s own count instead.</p>
+          ) : (
+            <p className="source muted small">Showing the website&rsquo;s own count (includes visitors who block Google Analytics). Connect GA4 (GA_PROPERTY_ID + GA_CREDENTIALS on the server) to show Google Analytics numbers here.</p>
+          )}
           <div className="tiles">
-            <Tile label="Page views (people)" value={a.views} />
-            <Tile label="Unique visitors" value={a.visitors} note="Counted per day; no cookies or IPs stored." />
-            <Tile label="Crawler visits" value={a.crawls} note="Google, Bing, AI crawlers and others." />
+            <Tile label={a.ga ? "Page views (GA4)" : "Page views (people)"} value={a.ga ? a.ga.views : a.views} />
+            <Tile label={a.ga ? "Users (GA4)" : "Unique visitors"} value={a.ga ? a.ga.users : a.visitors} note={a.ga ? `${nf.format(a.ga.sessions)} sessions` : "Counted per day; no cookies or IPs stored."} />
+            <Tile label="Crawler visits" value={a.crawls} note="Google, Bing, AI crawlers and others (server logs)." />
           </div>
 
           <div className="grid2">
             <div className="card">
-              <h2>People: page views per day</h2>
-              <Bars rows={a.byDay} valueKey="views" unit="page views" />
+              <h2>People: page views per day{a.ga ? " (GA4)" : ""}</h2>
+              <Bars rows={a.ga ? a.ga.byDay : a.byDay} valueKey="views" unit="page views" />
             </div>
             <div className="card">
               <h2>Crawlers: visits per day</h2>
@@ -52,10 +60,10 @@ export function Dashboard() {
           </div>
 
           <div className="grid2">
-            <RankList title="Most visited pages" rows={a.pages} />
+            <RankList title={a.ga ? "Most visited pages (GA4)" : "Most visited pages"} rows={a.ga ? a.ga.pages : a.pages} />
             <RankList title="Which crawlers" rows={a.bots} />
-            <RankList title="Where visitors come from" rows={a.referrers} empty="No referring sites yet (direct visits only)." />
-            <RankList title="Countries" rows={a.countries} empty="Country data appears once the site runs on Vercel." />
+            <RankList title={a.ga ? "Traffic sources (GA4)" : "Where visitors come from"} rows={a.ga ? a.ga.sources : a.referrers} empty="No referring sites yet (direct visits only)." />
+            <RankList title={a.ga ? "Countries (GA4)" : "Countries"} rows={a.ga ? a.ga.countries : a.countries} empty="Country data appears once Google Analytics is connected." />
           </div>
         </>
       )}

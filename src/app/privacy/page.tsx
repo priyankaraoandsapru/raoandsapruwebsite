@@ -86,6 +86,9 @@ const sections: { title: string; body: ReactNode[]; list?: ReactNode[]; after?: 
       ...(process.env.NEXT_PUBLIC_GA_ID
         ? ["We use Google Analytics to understand how visitors use the website (pages viewed, approximate location, device type). It sets cookies in your browser; you can block them in your browser settings or with Google's opt-out add-on (tools.google.com/dlpage/gaoptout)."]
         : []),
+      ...(process.env.NEXT_PUBLIC_META_PIXEL_ID
+        ? ["We use the Meta Pixel (Facebook / Instagram) to measure visits and enquiries from our ads and social posts. It sets cookies; you can manage this in your Facebook ad settings or block it in your browser."]
+        : []),
     ],
   },
   {

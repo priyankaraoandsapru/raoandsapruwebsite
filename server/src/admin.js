@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import { checkPassword, publicAdmin, requireAdmin } from "./auth.js";
 import { clean, contentTypes, sections } from "./contentTypes.js";
 import { uploadImage, uploadMiddleware } from "./files.js";
+import { gaConfigured, gaSummary } from "./ga.js";
 import { Admin, Hit, Item, Lead } from "./models.js";
 import { asyncRoute, isEmail } from "./util.js";
 
@@ -156,7 +157,18 @@ adminRoutes.get(
       Hit.aggregate([{ $match: { ...people, country: { $nin: [null, ""] } } }, { $group: { _id: "$country", n: { $sum: 1 } } }, { $sort: { n: -1 } }, { $limit: 10 }]),
     ]);
     const pairs = (a) => a.map((x) => ({ name: x._id, n: x.n }));
-    res.json({ days, views, visitors, crawls, byDay, pages: pairs(pages), bots: pairs(botNames), referrers: pairs(referrers), countries: pairs(countries) });
+    // Visitor numbers straight from Google Analytics 4 when connected, so the Dashboard matches GA exactly;
+    // crawlers always come from the server's own logs (GA4 never sees them).
+    let ga = null;
+    let gaError = null;
+    if (gaConfigured()) {
+      try {
+        ga = await gaSummary(days);
+      } catch (e) {
+        gaError = e.message;
+      }
+    }
+    res.json({ days, views, visitors, crawls, byDay, pages: pairs(pages), bots: pairs(botNames), referrers: pairs(referrers), countries: pairs(countries), ga, gaError, gaConfigured: gaConfigured() });
   }),
 );
 

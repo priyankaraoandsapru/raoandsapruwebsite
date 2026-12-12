@@ -8,6 +8,7 @@ import { FloatingCta } from "@/components/FloatingCta";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { MetaPixel } from "@/components/MetaPixel";
 import { ReelCursor } from "@/components/ReelCursor";
 import { SocialDock } from "@/components/SocialDock";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -102,6 +103,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </body>
       {/* Google Analytics 4: only when a measurement ID is set at build time (NEXT_PUBLIC_GA_ID) */}
       {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
+      {/* Meta Pixel: only when a pixel ID is set at build time (NEXT_PUBLIC_META_PIXEL_ID) */}
+      {process.env.NEXT_PUBLIC_META_PIXEL_ID && <MetaPixel id={process.env.NEXT_PUBLIC_META_PIXEL_ID} />}
     </html>
   );
 }
