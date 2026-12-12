@@ -15,17 +15,19 @@ visitors ──https──> Caddy ──> website (Next.js, port 3000)
 
 ## 2. Prepare the VPS (Hostinger hPanel)
 1. Log in to **hPanel** (hpanel.hostinger.com) → **VPS** → your **KVM 2** server → **Overview**. Note the **IP address**.
-2. **Operating system:** VPS menu → **OS & Panel → Operating System**. Choose plain **Ubuntu 24.04** (or the
-   **Ubuntu with Docker** template). Changing the OS **erases the server**, so do it before anything else.
+2. **Operating system:** VPS menu → **OS & Panel → Operating System**. Choose plain **Ubuntu 24.04 or newer** (26.04 is fine), or the
+   **Ubuntu with Docker** template. Changing the OS **erases the server**, so do it before anything else.
    While changing it, hPanel asks you to set the **root password**; keep it safe. (To reset it later: **Settings → Root password**.)
 3. **hPanel firewall:** if you've added firewall rules for this VPS in hPanel (**Security → Firewall**), allow
    ports **22, 80 and 443**. With no hPanel rules, nothing is blocked there.
 4. Log in: on your PC run `ssh root@YOUR_VPS_IP`, or use the **Browser terminal** button on the hPanel Overview page.
 ```bash
 apt update && apt upgrade -y
-curl -fsSL https://get.docker.com | sh                 # skip if you chose the "Ubuntu with Docker" template
+curl -fsSL https://get.docker.com | sh                 # skip if Docker is already installed (hPanel Docker Manager / Docker template)
+# if that line fails on a very new Ubuntu (e.g. 26.04), use Ubuntu's own packages instead:
+# apt install -y docker.io docker-compose-v2
 ufw allow OpenSSH && ufw allow 80 && ufw allow 443 && ufw --force enable
-git clone https://github.com/Gautamprasad24/rao_and_sapru.git /opt/rao_and_sapru
+git clone https://github.com/priyankaraoandsapru/raoandsapruwebsite.git /opt/rao_and_sapru
 ```
 (If the GitHub repo is private, clone with a GitHub personal access token or add the VPS's SSH key as a deploy key.)
 
