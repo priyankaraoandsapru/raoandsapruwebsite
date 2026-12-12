@@ -1,3 +1,4 @@
+import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { ChakraProvider } from "@/components/ChakraProvider";
@@ -99,6 +100,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ReelCursor />
         <JsonLd data={orgJsonLd} />
       </body>
+      {/* Google Analytics 4: only when a measurement ID is set at build time (NEXT_PUBLIC_GA_ID) */}
+      {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
     </html>
   );
 }

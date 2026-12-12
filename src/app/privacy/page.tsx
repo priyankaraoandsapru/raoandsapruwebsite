@@ -83,6 +83,9 @@ const sections: { title: string; body: ReactNode[]; list?: ReactNode[]; after?: 
       "Messages sent through the enquiry form (your name, email, optional phone number, enquiry type and message) are delivered to us by email through our email delivery provider, and are used only to reply to your enquiry.",
       "When you use “Chat with Rao & Sapru AI”, the messages you type are sent through Vercel’s AI Gateway to an AI model provider to generate a reply. We do not store chat conversations. Please do not share sensitive personal information in the chat.",
       "To prevent abuse, the website briefly keeps your IP address in memory to limit how many enquiries and chat messages can be sent in a short time.",
+      ...(process.env.NEXT_PUBLIC_GA_ID
+        ? ["We use Google Analytics to understand how visitors use the website (pages viewed, approximate location, device type). It sets cookies in your browser; you can block them in your browser settings or with Google's opt-out add-on (tools.google.com/dlpage/gaoptout)."]
+        : []),
     ],
   },
   {

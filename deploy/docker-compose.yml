@@ -25,6 +25,7 @@ services:
       args:
         CMS_URL: http://127.0.0.1:4000
         CMS_PUBLIC_URL: https://www.raoandsapru.com/data-admin
+        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-} # Google Analytics 4 ID, from deploy/.env
     env_file: ../.env.production
     environment:
       - CMS_URL=http://api:4000 # leads and analytics, over the internal network
