@@ -1,10 +1,12 @@
 import { convertToModelMessages, createUIMessageStreamResponse, streamText, toUIMessageStream, type UIMessage } from "ai";
+import { google } from "@ai-sdk/google";
 import { site } from "@/config/site";
 import { awards, founders, services } from "@/data/content";
 import { categoryLabel, projects } from "@/data/projects";
 import { clientIp, rateLimited } from "@/lib/rateLimit";
 
-const MODEL = "anthropic/claude-haiku-5.5";
+// Google Gemini when GOOGLE_GENERATIVE_AI_API_KEY is set (the VPS); otherwise Claude through the Vercel AI Gateway.
+const MODEL = process.env.GOOGLE_GENERATIVE_AI_API_KEY ? google("gemini-3.8-flash") : "anthropic/claude-haiku-5.5";
 const MAX_MESSAGES = 20;
 const MAX_CHARS = 12_000; // whole conversation, so one request can't run up a large bill
 
@@ -44,8 +46,8 @@ export async function POST(request: Request) {
   if (!Array.isArray(messages) || !messages.length || messages.length > MAX_MESSAGES || JSON.stringify(messages).length > MAX_CHARS) {
     return json({ error: "That conversation is too long. Please start a new chat." }, 413);
   }
-  // On Vercel the gateway authenticates with the per-request OIDC token; elsewhere it needs an API key.
-  if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL) return json({ error: "Chat is not set up yet." }, 503);
+  // Needs a Gemini key, an AI Gateway key, or Vercel (whose gateway authenticates with the per-request OIDC token).
+  if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY && !process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL) return json({ error: "Chat is not set up yet." }, 503);
   // only plain user/assistant text reaches the model: no client-supplied system prompts or tool parts
   const clean = messages
     .filter((m) => m.role === "user" || m.role === "assistant")

@@ -14,6 +14,7 @@
     "pretypecheck": "node --env-file-if-exists=.env.local scripts/pull-content.mjs"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.139",
     "@ai-sdk/react": "^4.0.199",
     "@chakra-ui/react": "^3.38.0",
     "@emotion/cache": "^11.14.0",
