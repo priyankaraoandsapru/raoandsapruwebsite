@@ -53,7 +53,7 @@ export function ReelCursor() {
   return (
     <div ref={ref} className={s.cursor} data-state="off" aria-hidden="true">
       <div className={s.inner}>
-        <ReelLoader size={34} label={null} />
+        <ReelLoader size={24} label={null} />
       </div>
     </div>
   );
