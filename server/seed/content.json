@@ -179,7 +179,8 @@
      "url": "https://www.youtube.com/watch?v=NNqLB7znMLU"
     }
    ],
-   "featured": true
+   "featured": true,
+   "homePromo": true
   },
   {
    "title": "Ye Raat Khaas Hai",
@@ -210,7 +211,8 @@
      "url": "https://www.youtube.com/watch?v=Qa38JZ82Kck"
     }
    ],
-   "featured": true
+   "featured": true,
+   "homePromo": true
   },
   {
    "slug": "dabangg-songs",
@@ -250,7 +252,8 @@
    "featured": true,
    "about": "Dabangg (transl. Fearless) is a 2010 Indian Hindi-language action comedy film directed by Abhinav Singh Kashyap and produced by Malaika Arora and Arbaaz Khan under Arbaaz Khan Productions with Dhilin Mehta under Shree Ashtavinayak Cine Vision. The film stars Salman Khan, Sonakshi Sinha, Arbaaz Khan and Sonu Sood in the lead roles, while Om Puri, Dimple Kapadia, Vinod Khanna, Anupam Kher, Mahesh Manjrekar and Mahie Gill feature in supporting roles. The film marks the debut of Sinha as an actress, Arbaaz Khan as a producer and Kashyap as a director. Arora makes a special appearance in the song \"Munni Badnaam Hui\".\n\nDabangg is set in the Indian state of Uttar Pradesh.",
    "aboutTitle": "Dabangg",
-   "aboutUrl": "https://en.wikipedia.org/wiki/Dabangg"
+   "aboutUrl": "https://en.wikipedia.org/wiki/Dabangg",
+   "homePromo": true
   },
   {
    "slug": "dabangg-2-songs",
@@ -505,7 +508,8 @@
      "title": "Lut Gaye",
      "url": "https://www.youtube.com/watch?v=sCbbMZ-q4-I"
     }
-   ]
+   ],
+   "homePromo": true
   },
   {
    "slug": "vaaste",
@@ -553,7 +557,8 @@
      "title": "Vaaste",
      "url": "https://www.youtube.com/watch?v=BBAyRBTfsOU"
     }
-   ]
+   ],
+   "homePromo": true
   },
   {
    "slug": "nayan",
@@ -725,7 +730,8 @@
      "title": "Yaad Piya Ki Aane Lagi",
      "url": "https://www.youtube.com/watch?v=eN6AYHAT8UM"
     }
-   ]
+   ],
+   "homePromo": true
   },
   {
    "slug": "yaad-piya-ki-aane-lagi",

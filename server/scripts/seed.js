@@ -137,4 +137,13 @@ if (!(await Item.exists(SONG_PAGES))) {
   }
   await Item.create({ type: "_migration", data: { name: "release-song-pages-2026-12" } });
 }
+// Once: the home page "Promo Videos" strip shows these songs (asked for on 2026-12-14). Untick or tick others in the
+// admin afterwards; this runs only once.
+const PROMO_STRIP = { type: "_migration", "data.name": "home-promo-strip-2026-12" };
+if (!(await Item.exists(PROMO_STRIP))) {
+  const slugs = ["ye-raat-khaas-hai", "lut-gaye", "vaaste", "leja-re", "yaad-piya-ki-aane-lagi-2020", "dabangg-songs"];
+  const res = await Item.updateMany({ type: "projects", "data.slug": { $in: slugs } }, { $set: { "data.homePromo": true } });
+  console.log(`projects: ${res.modifiedCount} songs put in the home Promo Videos strip`);
+  await Item.create({ type: "_migration", data: { name: "home-promo-strip-2026-12" } });
+}
 await mongoose.disconnect();

@@ -46,6 +46,7 @@ export const contentTypes = {
       video,
       { key: "gallery", label: "Shots (gallery images)", type: "images" },
       { key: "featured", label: "Show on home page", type: "boolean" },
+      { key: "homePromo", label: "Show in the home page “Promo Videos” strip", type: "boolean", help: "When none is ticked, the strip shows the Promos category." },
       { key: "about", label: "Background (detail page, under the About text)", type: "textarea", help: "e.g. the film's Wikipedia introduction. Leave an empty line between paragraphs." },
       { key: "aboutTitle", label: "Background: name of the film it describes", type: "text" },
       { key: "aboutUrl", label: "Background: source link (credited on the page)", type: "url" },

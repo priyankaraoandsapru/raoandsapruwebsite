@@ -14,7 +14,9 @@ import s from "./home.module.css";
 // Landing page: new release → Films / Music doors → promos → zoom into Films & Music tabs → team → contact.
 export default async function Home() {
   const { projects, newRelease } = await getData();
-  const promos = projects.filter((p) => p.category === "promo");
+  // the projects ticked for the strip in the admin, else the Promos category
+  const picked = projects.filter((p) => p.homePromo);
+  const promos = picked.length ? picked : projects.filter((p) => p.category === "promo");
   return (
     <>
       {newRelease && <ReleaseHero release={newRelease} />}
@@ -28,8 +30,8 @@ export default async function Home() {
               Promo Videos
             </h2>
           </Reveal>
-          <Link href="/music#promo" className="btn btn--ghost">
-            All promos
+          <Link href={picked.length ? "/music" : "/music#promo"} className="btn btn--ghost">
+            {picked.length ? "All RSF Music" : "All promos"}
           </Link>
         </div>
         <ProjectMarquee projects={promos} label="Promo videos" />
