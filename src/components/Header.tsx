@@ -5,7 +5,7 @@ import Image from "next/image";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { divisionNav, site, type Division, type NavItem } from "@/config/site";
+import { divisionNav, homeNav, site, type Division, type NavItem, type NavLink } from "@/config/site";
 import { EnquiryButton } from "./Enquiry";
 
 const KEY = "rsf-division";
@@ -31,13 +31,13 @@ function useDivision(pathname: string): Division | null {
   return fromRoute ?? stored;
 }
 
-export function Header() {
+export function Header({ divisionLinks }: { divisionLinks: NavLink[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [pastLanding, setPastLanding] = useState(false);
   const division = useDivision(pathname);
-  const nav: NavItem[] = divisionNav[division ?? "home"];
+  const nav: NavItem[] = division ? divisionNav[division] : homeNav(divisionLinks);
   // The home page opens as a full-screen landing with no header; it slides in once the visitor scrolls on.
   const hidden = pathname === "/" && !pastLanding;
 

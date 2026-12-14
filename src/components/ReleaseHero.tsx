@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import { site } from "@/config/site";
+import type { NewRelease } from "@/config/site";
 import { gsap } from "@/lib/gsap";
 import s from "./ReleaseHero.module.css";
 import { YouTubePlayer } from "./YouTubePlayer";
@@ -16,8 +16,8 @@ const subscribe = (cb: () => void) => {
 
 // Home hero: brand line, "Our New Releases", the new release playing (muted autoplay) in the centre,
 // earlier releases on the left (click to play them in the centre) and promo images on the right.
-export function ReleaseHero() {
-  const { youtubeId, title, previous = [], promoImages = [] } = site.newRelease;
+export function ReleaseHero({ release }: { release: NewRelease }) {
+  const { youtubeId, title, previous = [], promoImages = [] } = release;
   const [current, setCurrent] = useState({ id: youtubeId, title, sound: false });
   // reduced motion: no autoplay, the poster + play button instead
   const reduce = useSyncExternalStore(subscribe, () => matchMedia(REDUCE).matches, () => false);

@@ -12,15 +12,16 @@ import { Tilt } from "@/components/Tilt";
 import { VideoReel } from "@/components/VideoReel";
 import { site } from "@/config/site";
 import { projectWiki } from "@/data/wiki";
-import { castOf, categoryLabel, divisions, getProject, projectVideos, projects, relatedProjects, videoStills } from "@/data/projects";
+import { getData } from "@/data/getData";
+import { castOf, categoryLabel, divisions, getProject, projectVideos, relatedProjects, videoStills } from "@/data/projects";
 import s from "./project.module.css";
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getData()).projects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
-  const p = getProject((await params).slug);
+  const p = getProject((await getData()).projects, (await params).slug);
   if (!p) return {};
   const title = p.year ? `${p.title} (${p.year})` : p.title;
   return {
@@ -33,9 +34,10 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 }
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
-  const p = getProject((await params).slug);
+  const { projects } = await getData();
+  const p = getProject(projects, (await params).slug);
   if (!p) notFound();
-  const related = relatedProjects(p);
+  const related = relatedProjects(projects, p);
   const isFilm = (divisions.films as readonly string[]).includes(p.category);
   const division = isFilm ? { href: "/films", label: "Films" } : { href: "/music", label: "RSF Music" };
   const videos = projectVideos(p);

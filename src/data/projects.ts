@@ -3,7 +3,6 @@
 // Feature Film Songs, Live Events, Promo Videos and Our Journey pages); images in /public/work are the old site's own.
 // `verified: false` = taken from the old site but not yet signed off by the company.
 // `sample: true`  = placeholder project, replace or delete before launch (none currently).
-import { cms } from "./cmsContent";
 
 export const categories = [
   { id: "feature-films", label: "Feature Films" },
@@ -55,7 +54,8 @@ const tseries: Credit = { role: "Label", name: "T-Series (Bhushan Kumar)" };
 const songs = (film: string) =>
   `Song sequences from ${film}, directed by Radhika Rao & Vinay Sapru.`;
 
-export const projects: Project[] = cms.projects ?? [
+// Built-in list: used until the admin has projects (see getData).
+export const builtinProjects: Project[] = [
   // ---- Feature films (Feature Films page: "Our Feature Films") ----
   {
     slug: "yaariyan-2",
@@ -532,8 +532,8 @@ export const projects: Project[] = cms.projects ?? [
 
 export const categoryLabel = (id: CategoryId) => categories.find((c) => c.id === id)!.label;
 export const isCategory = (v: string | null): v is CategoryId => categories.some((c) => c.id === v);
-export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
-export const relatedProjects = (p: Project, n = 8) => {
+export const getProject = (projects: Project[], slug: string) => projects.find((p) => p.slug === slug);
+export const relatedProjects = (projects: Project[], p: Project, n = 8) => {
   const same = projects.filter((x) => x.slug !== p.slug && x.category === p.category);
   const others = projects.filter((x) => x.slug !== p.slug && x.category !== p.category && x.featured);
   return [...same, ...others].slice(0, n);
@@ -544,7 +544,7 @@ export const divisions = {
   films: ["feature-films", "commercials", "corporate"],
   music: ["music-videos", "live-events", "promo"],
 } as const satisfies Record<string, readonly CategoryId[]>;
-export const divisionProjects = (d: keyof typeof divisions) =>
+export const divisionProjects = (projects: Project[], d: keyof typeof divisions) =>
   projects.filter((p) => (divisions[d] as readonly CategoryId[]).includes(p.category));
 
 // YouTube id from a watch / youtu.be URL (bit.ly and playlists without v= give undefined).
@@ -569,4 +569,4 @@ export const castOf = (p: Project) =>
 export const videoStills = (videos: { title: string; id: string }[]) =>
   videos.flatMap((v) => [1, 2, 3].map((n) => ({ src: `https://i.ytimg.com/vi/${v.id}/maxres${n}.jpg`, alt: `Still from ${v.title}` })));
 
-export const genreProjects = (g: GenreId) => projects.filter((p) => p.genre === g);
+export const genreProjects = (projects: Project[], g: GenreId) => projects.filter((p) => p.genre === g);

@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TalentDetail } from "@/components/TalentDetail";
-import { kindByPath, kinds, peopleOf, type Kind } from "@/data/people";
+import { getData } from "@/data/getData";
+import { kindByPath, kinds, type Kind } from "@/data/people";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { peopleOf } = await getData();
   return (Object.keys(kinds) as Kind[]).flatMap((k) => peopleOf[k].map((p) => ({ kind: kinds[k].path, slug: p.slug })));
 }
 
 const find = async (params: PageProps<"/talents/[kind]/[slug]">["params"]) => {
   const { kind, slug } = await params;
   const k = kindByPath(kind);
-  return k ? { k, p: peopleOf[k].find((x) => x.slug === slug) } : { k, p: undefined };
+  const { peopleOf } = await getData();
+  return k ? { k, p: peopleOf[k].find((x) => x.slug === slug), others: peopleOf[k] } : { k, p: undefined, others: [] };
 };
 
 export async function generateMetadata({ params }: PageProps<"/talents/[kind]/[slug]">): Promise<Metadata> {
@@ -25,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/talents/[kind]/[s
 }
 
 export default async function PersonPage({ params }: PageProps<"/talents/[kind]/[slug]">) {
-  const { k, p } = await find(params);
+  const { k, p, others } = await find(params);
   if (!k || !p) notFound();
-  return <TalentDetail person={p} others={peopleOf[k].filter((x) => x.slug !== p.slug).slice(0, 4)} />;
+  return <TalentDetail person={p} others={others.filter((x) => x.slug !== p.slug).slice(0, 4)} />;
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { TalentGrid } from "@/components/TalentGrid";
-import { actorsList } from "@/data/people";
+import { getData } from "@/data/getData";
 
 export const metadata: Metadata = {
   title: "Cast of Our Films",
@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/films/cast" },
 };
 
-export default function CastPage() {
+export default async function CastPage() {
+  const { actorsList } = await getData();
   return (
     <div className="container page-top section">
       <p className="eyebrow">Rao &amp; Sapru Films</p>

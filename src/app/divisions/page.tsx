@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import NextLink from "next/link";
 import { DivisionList } from "@/components/DivisionList";
-import { divisions } from "@/data/divisions";
+import { getData } from "@/data/getData";
 
 export const metadata: Metadata = {
   title: "Divisions",
@@ -11,7 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/divisions" },
 };
 
-export default function DivisionsPage() {
+export default async function DivisionsPage() {
+  const { divisions } = await getData();
   return (
     <div className="container page-top section">
       <p className="eyebrow">Rao &amp; Sapru Films</p>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { founders } from "@/data/content";
+import { getData } from "@/data/getData";
 import { Reveal } from "./Reveal";
 import { Tilt } from "./Tilt";
 import s from "./FounderCards.module.css";
@@ -8,7 +8,8 @@ const handle = (url: string) => url.match(/instagram\.com\/([^/?]+)/)?.[1];
 
 // The directors as alternating editorial rows: portrait left / text right, then the reverse.
 // Home shows the short summary; About (full) the whole bio.
-export function FounderCards({ full = false }: { full?: boolean }) {
+export async function FounderCards({ full = false }: { full?: boolean }) {
+  const { founders } = await getData();
   return (
     <ol className={s.list}>
       {founders.map((f, i) => (

@@ -2,12 +2,13 @@
 // bio: first sentences of the Wikipedia article (CC BY-SA, credited on the page with a link to Wikipedia).
 // instagram / since (career start year): Wikidata (public domain). Salman Khan's handle was corrected by hand.
 // Verify every value before launch; leave a field out rather than guess.
-import { cms } from "./cmsContent";
+import type { Cms } from "./cmsContent";
 export type Actor = { bio?: string; wikipedia: string; instagram?: string; since?: number };
 
-export const actors: Record<string, Actor> = cms.actors
-  ? Object.fromEntries(cms.actors.map((a) => [a.name, { bio: a.bio, wikipedia: a.wikipedia ?? "", instagram: a.instagram, since: a.since }]))
-  : {
+export const actorsFrom = (cms: Cms): Record<string, Actor> =>
+  cms.actors ? Object.fromEntries(cms.actors.map((a) => [a.name, { bio: a.bio, wikipedia: a.wikipedia ?? "", instagram: a.instagram, since: a.since }])) : builtinActors;
+
+const builtinActors: Record<string, Actor> = {
   "Harshvardhan Rane": {"bio":"Harshvardhan Rane (born 16 December 1983) is an Indian actor, who primarily works in Hindi and Telugu films. Rane made his screen debut with the Telugu film Thakita Thakita (2010), and made his Hindi film debut with Sanam Teri Kasam (2016), for which he received the Stardust Award for Superstar of Tomorrow – Male nomination.","wikipedia":"https://en.wikipedia.org/wiki/Harshvardhan_Rane","instagram":"https://www.instagram.com/harshvardhanrane/","since":2008},
   "Mawra Hocane": {"bio":"Mawra Hussain, known professionally as Mawra Hocane, is a Pakistani actress who primarily works in Urdu television. She made her acting debut in 2011 with Khichari Salsa.","wikipedia":"https://en.wikipedia.org/wiki/Mawra_Hocane","instagram":"https://www.instagram.com/mawrellous/","since":2011},
   "Shraddha Das": {"bio":"Shraddha Das is an Indian actress and model who predominantly appears in Telugu and Hindi films. She made her acting debut in the 2008 Telugu film Siddu from Sikakulam.","wikipedia":"https://en.wikipedia.org/wiki/Shraddha_Das","instagram":"https://www.instagram.com/shraddhadas43/","since":2008},

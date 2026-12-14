@@ -1423,5 +1423,438 @@
    "width": 600,
    "height": 750
   }
- }
+ },
+ "divisions": [
+  {
+   "title": "Film Production",
+   "slug": "film-production",
+   "image": {
+    "src": "/samples/camera.jpg",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Stories developed, shot and finished in-house, from the first draft to the final grade.",
+   "overview": "Rao & Sapru Films has an in-house production team that takes every project from script to screen: development, budgeting, casting, scheduling, the shoot and post-production all run under one roof, directed by Radhika Rao and Vinay Sapru.\n\nOver the years the company has made feature films, hundreds of music videos, television commercials and live shows, working with leading stars, labels and brands. Every production carries the same attention to look, performance and music.\n\nAlongside our own work we offer line production for visiting Indian and international crews, handling permissions, locations, local crew and equipment across India.\n\nThe plan ahead is to make more films every year, each in a different genre, each made to the standard audiences expect from the Rao & Sapru name.",
+   "contacts": "Ms. Radhika Rao (Director & Co-founder)\nMr. Vinay Sapru (Director & Co-founder)",
+   "services": "Feature films\nMusic videos\nLine production\nLocation scouting\nBudgeting & scheduling",
+   "linkLabel": "See our films",
+   "linkUrl": "/films",
+   "galleryTitle": "Shooting Locations",
+   "gallery": [
+    {
+     "src": "/journey/01.webp",
+     "alt": "On location with Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/02.webp",
+     "alt": "On location with Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/03.webp",
+     "alt": "On location with Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/04.webp",
+     "alt": "On location with Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/05.webp",
+     "alt": "On location with Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/06.webp",
+     "alt": "On location with Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/07.webp",
+     "alt": "On location with Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/08.webp",
+     "alt": "On location with Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/09.webp",
+     "alt": "On location with Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/10.webp",
+     "alt": "On location with Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "title": "Film Distribution – India",
+   "slug": "film-distribution-india",
+   "image": {
+    "src": "/work/posters-collage.webp",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Getting our films, and films we believe in, onto screens across the country.",
+   "overview": "The domestic distribution team plans release dates, screen counts and territory strategy for every Rao & Sapru release, working with exhibitors and circuits to give each film the right start in cinemas.\n\nApart from our own productions, we take on films from independent producers whose work fits our audience, bringing them the same release planning and marketing we give our own titles.\n\nWe release in Hindi and in dubbed versions for audiences across the country, and plan each language release with its own campaign.",
+   "contacts": "Head – Distribution (to be confirmed)",
+   "services": "Theatrical release planning\nExhibitor relations\nTerritory sales\nAcquisitions"
+  },
+  {
+   "title": "Film Distribution – International",
+   "slug": "film-distribution-international",
+   "image": {
+    "src": "/samples/city-motion.jpg",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Indian stories for audiences around the world.",
+   "overview": "The international team takes Rao & Sapru films and music to overseas audiences, releasing in key markets for Indian cinema and working with partners on subtitled and dubbed versions.\n\nAlongside theatrical releases, the team handles music and home entertainment for overseas territories, and looks for new markets where Indian films can find an audience.\n\nWe represent our catalogue at international film markets and festivals, to reach wider audiences and to meet partners for future films.",
+   "contacts": "Head – International Distribution (to be confirmed)",
+   "services": "Overseas theatrical release\nFestivals & film markets\nSubtitling & dubbing\nTerritory partnerships",
+   "galleryTitle": "Gallery",
+   "gallery": [
+    {
+     "src": "/journey/11.webp",
+     "alt": "Rao & Sapru Films at premieres and events",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/12.webp",
+     "alt": "Rao & Sapru Films at premieres and events",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/13.webp",
+     "alt": "Rao & Sapru Films at premieres and events",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/14.webp",
+     "alt": "Rao & Sapru Films at premieres and events",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/15.webp",
+     "alt": "Rao & Sapru Films at premieres and events",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/16.webp",
+     "alt": "Rao & Sapru Films at premieres and events",
+     "width": 1200,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "title": "RSF Studios",
+   "slug": "studios",
+   "image": {
+    "src": "/work/studio.webp",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Shooting floors, sound stages and recording rooms for our productions and yours.",
+   "overview": "RSF Studios gives productions a place to shoot, record and finish. Floors and sets are available for films, commercials and music videos, with grip, lighting and camera support on hand.\n\nThe audio wing is used for songs, background scores and dubbing, and is open to outside artists and producers.\n\nThe talent and tools offered to film and music makers are kept up to date, with a team of technicians who know every corner of the floor.\n\nCustomer service and the comfort of every crew and artist who works here come first.",
+   "contacts": "Studio Manager (to be confirmed)",
+   "services": "Shooting floors\nSet construction\nRecording & dubbing\nEquipment hire"
+  },
+  {
+   "title": "Post-Production & VFX",
+   "slug": "post-production-vfx",
+   "image": {
+    "src": "/samples/cinematographer.jpg",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Edit, colour, sound and visual effects that finish the picture.",
+   "overview": "The post-production and VFX team edits, grades, mixes and finishes every Rao & Sapru production, and takes on outside work from feature films to 15-second spots.\n\nCapabilities include editing, colour grading, sound design, compositing, matte painting, titles and motion graphics, so the director stays close to every shot until delivery.\n\nBeyond our own films and music videos, the team delivers visual effects and finishing for television and advertising.\n\nWe work as a partner from the idea onwards, helping makers plan shots that are practical, efficient and look their best on screen.",
+   "contacts": "Head of Post-Production (to be confirmed)",
+   "services": "Editing\nColour grading\nSound design & mix\nVFX & compositing\nTitles & motion graphics",
+   "linkLabel": "See our work",
+   "linkUrl": "/work",
+   "linkNote": "For more details visit:"
+  },
+  {
+   "title": "RSF Entertainment",
+   "slug": "entertainment",
+   "image": {
+    "src": "/samples/midnight-session.jpg",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Films, series and music made for streaming, television and the big screen.",
+   "overview": "RSF Entertainment is the content division of Rao & Sapru Films, dedicated to developing and producing stories (films, series and music) for Indian and international audiences, on any screen they choose.\n\nThe division grows out of the company's work across feature films and hundreds of music videos, including song picturisations for some of the biggest Hindi films of recent years.\n\nAhead, RSF Entertainment is developing web series, television shows and original formats with writers and new directors, and co-producing with platforms that want our production and music strengths behind their shows.",
+   "contacts": "Head – Content (to be confirmed)",
+   "services": "Feature films\nWeb series\nTV shows & specials\nOriginal formats\nCo-productions",
+   "socials": true,
+   "hideContactButton": true
+  },
+  {
+   "title": "Marketing",
+   "slug": "marketing",
+   "image": {
+    "src": "/samples/promo-campaign.jpg",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Positioning every film, song and artist for the audience it was made for.",
+   "overview": "An audience's most valuable currency is its time, and it chooses carefully where to spend it. Creating buzz is no longer enough: every release needs a compelling reason for people to watch.\n\nThe marketing team plans how each release meets its audience: positioning, trailers and posters, media plans, launch events and the campaign that runs through release.\n\nCreative, media and analytics work together so every rupee spent is measured, and what we learn on one release shapes the next.",
+   "contacts": "Head – Marketing (to be confirmed)",
+   "services": "Campaign strategy\nTrailers & creatives\nMedia planning\nLaunch events\nAudience analytics",
+   "hideContactButton": true
+  },
+  {
+   "title": "Merchandising",
+   "slug": "merchandising",
+   "image": {
+    "src": "/samples/festival-promo.jpg",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Products that let audiences take a film or song home.",
+   "overview": "The merchandising team turns our films, music and characters into products, from apparel and collectibles to limited editions for premieres and live shows.\n\nWe work with manufacturers and retail partners, online and offline, and keep every product true to the work it comes from.",
+   "contacts": "",
+   "services": "Apparel & collectibles\nLimited editions\nRetail partnerships\nE-commerce",
+   "contactEmail": true,
+   "hideContactButton": true
+  },
+  {
+   "title": "Licensing",
+   "slug": "licensing",
+   "image": {
+    "src": "/work/posters-collage.webp",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Our catalogue of films, songs and footage, licensed for use.",
+   "overview": "The licensing team protects the Rao & Sapru catalogue (films, songs, scripts, titles, artwork and footage) and licenses it for television, radio, streaming, advertising, events and other films.\n\nUse of any of this material by an individual, a company or a public body needs a licence from Rao & Sapru Films in advance, on commercially acceptable terms. Public performance of our songs in shops, hotels, restaurants and events is licensed too.\n\nIf you want to use a song, a clip or a still from our work, write to us with the details of the use and we will come back with terms.",
+   "contacts": "Head – Licensing (to be confirmed)",
+   "services": "Music licensing\nFilm & clip licensing\nBroadcast & streaming rights\nPublic performance",
+   "hideContactButton": true
+  },
+  {
+   "title": "Digital & New Media",
+   "slug": "digital-new-media",
+   "image": {
+    "src": "/samples/city-motion.jpg",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Our channels, our audience, and the platforms where they watch.",
+   "overview": "Rao & Sapru Films has grown up alongside digital video. Our music videos have found millions of viewers online, and digital has become both how we talk to our audience and an important source of revenue.\n\nThe digital division manages the distribution of Rao & Sapru content across every key digital touchpoint: music management on streaming services, films on streaming platforms, digital rights management and the licensing of audio and video, along with building our community and audience on YouTube and social media.\n\nRSF Music, the company's music label, releases songs on all major audio and video streaming platforms in India and overseas.\n\nWe stay ready for what comes next, and will keep exploring new formats and platforms as they appear.",
+   "contacts": "Head – Digital & New Media (to be confirmed)",
+   "services": "YouTube & social channels\nDigital music distribution\nStreaming licensing\nShort-form content",
+   "heroLogo": "RSF Digital",
+   "badge": "RSF Music",
+   "hideContactButton": true
+  },
+  {
+   "title": "RSF Talent",
+   "slug": "talent",
+   "image": {
+    "src": "/samples/founder-story.jpg",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Representing actors, singers, lyricists and composers.",
+   "overview": "RSF Talent manages and develops artists across film and music: actors, singers, lyric writers and composers, from first break to established careers.\n\nWe find the right projects, endorsements and appearances for each artist, and connect producers and brands with the talent they are looking for.",
+   "contacts": "Head – Talent Management (to be confirmed)",
+   "services": "Artist management\nCasting\nEndorsements\nAppearances",
+   "socials": true
+  },
+  {
+   "title": "Brand Partnerships",
+   "slug": "brand-partnerships",
+   "image": {
+    "src": "/samples/auto-launch.jpg",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Brands woven into stories audiences want to watch.",
+   "overview": "Brand Partnerships is the division of Rao & Sapru Films that unlocks value for clients, brands and partners across the films, music videos, commercials and live shows we produce, from big-screen song picturisations to content made for digital platforms.\n\nThe approach goes beyond one-off in-film or out-of-film placements. We bring together production, digital, distribution, talent, music and live events to create partnerships with the potential to become case studies: in-film and in-song integrations, co-branded campaigns, brand films and music tie-ins. Every partnership is planned with the director and the brand together, so it serves the story as well as the business.",
+   "contacts": "Head – Brand Partnerships (to be confirmed)",
+   "services": "In-film integration\nCo-branded campaigns\nBrand films\nMusic tie-ins",
+   "writeIn": "To explore partnerships for your brand, write in to",
+   "hideContactButton": true
+  },
+  {
+   "title": "Communications",
+   "slug": "communications",
+   "image": {
+    "src": "/samples/award-night.jpg",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Press, publicity and the story of the company.",
+   "overview": "The communications team is committed to accurate, honest messaging about the company's projects, talent and ventures.\n\nA lot of work happens behind the camera that is never known unless it is shared. The team presents the work of the Rao & Sapru family (our films, music videos, commercials, live shows and talent) to media across India and around the world, and to everyone inside the company.\n\nEvery release is followed closely by press and audiences. Communications makes sure what needs to be known is known, on the right platforms, with clarity and focus, and gives credit to the creative work of the cast and crew.\n\nFor RSF Talents, the team helps artists reach audiences and media as their careers grow, presenting a clear image across print, broadcast and digital.\n\nMedia queries are welcome and are answered quickly, so information flows correctly and nothing is misread. Journalists can reach the team through the enquiry form.",
+   "contacts": "Head – Communications (to be confirmed)",
+   "services": "Publicity\nMedia relations\nPress events\nCorporate communications",
+   "hideContactButton": true
+  },
+  {
+   "title": "Technical",
+   "slug": "technical",
+   "image": {
+    "src": "/samples/vision-film.jpg",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Mastering, delivery and the technical standards behind every release.",
+   "overview": "The technical division works with the distribution team to deliver every Rao & Sapru release to cinemas, broadcasters and platforms in India and overseas, coordinating the lab and digital intermediate work that is part of any film's post-production.\n\nThe team is digitising our older work and restoring it, so the catalogue can be seen and heard at today's standards and is ready for streaming and broadcast.\n\nFormat conversions, transfers and subtitle spotting are handled in-house wherever possible, and stock footage from our shoots is collected and archived for future use.\n\nA well-run archive is the backbone of the company: it lets every department find what it needs, quickly.\n\nThe team keeps pace with a field that changes constantly, ready for each new advance in the industry.",
+   "contacts": "Head – Technical Services (to be confirmed)",
+   "services": "Mastering & DCPs\nPlatform delivery\nArchiving & restoration\nQuality control",
+   "hideContactButton": true
+  },
+  {
+   "title": "Live Events",
+   "slug": "live-events",
+   "image": {
+    "src": "/work/ziryab-musiqa-festival.webp",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Concerts, festivals and stage shows, produced and filmed by Rao & Sapru Films.",
+   "overview": "Rao & Sapru Films produces live shows the way it makes films: with a director's eye for staging, light and music. Radhika Rao and Vinay Sapru have directed concerts, music festivals and live productions alongside their screen work.\n\nThe Ziryab Musiqa Festival (2017) celebrated timeless classical traditions in a production of artistry, passion and creativity on a grand stage. Amazon Mixtape, Season 2 blended genres and artists in a vibrant, eclectic series of live performances.\n\nFrom concept and booking to stage design and the night itself, the live events team runs every show, and multi-camera crews film it, so each event lives on as a broadcast or a release.",
+   "contacts": "",
+   "services": "Concerts & festivals\nAward nights\nMusic launches\nMulti-camera production",
+   "socials": true,
+   "hideContactButton": true,
+   "linkLabel": "Watch the festival",
+   "linkUrl": "https://www.youtube.com/watch?v=Wq59-Am3D4Q",
+   "linkNote": "For more details about the show, watch it on YouTube:",
+   "galleryTitle": "Gallery",
+   "gallery": [
+    {
+     "src": "/journey/17.webp",
+     "alt": "Rao & Sapru Films live events",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/18.webp",
+     "alt": "Rao & Sapru Films live events",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/19.webp",
+     "alt": "Rao & Sapru Films live events",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/20.webp",
+     "alt": "Rao & Sapru Films live events",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/21.webp",
+     "alt": "Rao & Sapru Films live events",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/22.webp",
+     "alt": "Rao & Sapru Films live events",
+     "width": 1200,
+     "height": 800
+    }
+   ]
+  },
+  {
+   "title": "Rao & Sapru Foundation",
+   "slug": "foundation",
+   "image": {
+    "src": "/samples/sangeet-night.jpg",
+    "alt": "",
+    "width": 1600,
+    "height": 900
+   },
+   "intro": "Giving back to the people who make films and music.",
+   "overview": "The Rao & Sapru Foundation is the philanthropic arm of Rao & Sapru Films Pvt. Ltd. It aims to improve the lives of the daily-wage workers and artists of the film and music industry: the crews, dancers, technicians and musicians our work depends on.\n\nThe foundation supports their livelihoods with help towards health care, children's education, ration and travel, and backs young filmmakers and musicians with workshops and mentoring from the people who make our work.\n\nSupport is planned to be consistent and dignified, delivered through partner organisations and simple processes, so help reaches people when they need it.\n\nIn the years ahead the foundation will widen its scope and keep working towards a better future for the daily-wage workers of the industry.",
+   "contacts": "Foundation office (to be confirmed)",
+   "services": "Welfare support\nEducation\nHealthcare\nWorkshops & mentoring",
+   "heroLogo": "Rao & Sapru Foundation",
+   "socials": true,
+   "hideContactButton": true,
+   "galleryTitle": "Gallery",
+   "gallery": [
+    {
+     "src": "/journey/23.webp",
+     "alt": "Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/24.webp",
+     "alt": "Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/25.webp",
+     "alt": "Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/26.webp",
+     "alt": "Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/27.webp",
+     "alt": "Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/journey/28.webp",
+     "alt": "Rao & Sapru Films",
+     "width": 1200,
+     "height": 800
+    }
+   ]
+  }
+ ]
 }

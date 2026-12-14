@@ -11,7 +11,8 @@ import { Tilt } from "@/components/Tilt";
 import { VideoReel } from "@/components/VideoReel";
 import { site } from "@/config/site";
 import { getStory, stories, type Story } from "@/data/journey";
-import { projectVideos, projects, videoStills } from "@/data/projects";
+import { getData } from "@/data/getData";
+import { projectVideos, videoStills, type Project } from "@/data/projects";
 import s from "./story.module.css";
 
 export function generateStaticParams() {
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/journey/[slug]">)
 const norm = (x: string) => ` ${x.toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9]+/g, " ").trim()} `;
 
 // Projects a story talks about: their title or one of their song titles (punctuation ignored) appears in the story.
-const projectsIn = (j: Story) => {
+const projectsIn = (projects: Project[], j: Story) => {
   const text = norm(`${j.title} ${j.body.join(" ")}`);
   return projects.filter((p) => [p.title, ...(p.videos ?? []).map((v) => v.title)].some((t) => text.includes(norm(t))));
 };
@@ -42,7 +43,7 @@ const divisionLinks = { films: { href: "/films/journey", label: "Films journey" 
 export default async function StoryPage({ params }: PageProps<"/journey/[slug]">) {
   const j = getStory((await params).slug);
   if (!j) notFound();
-  const related = projectsIn(j);
+  const related = projectsIn((await getData()).projects, j);
   const videos = related.flatMap(projectVideos).slice(0, 8);
   // the story's own picture, then its projects' artwork and video frames
   const shots = [

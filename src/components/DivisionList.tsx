@@ -1,9 +1,10 @@
 import NextLink from "next/link";
-import { divisions } from "@/data/divisions";
+import { getData } from "@/data/getData";
 import s from "./DivisionList.module.css";
 
 // The header's Divisions dropdown as a page section: two columns of links, the current one marked.
-export function DivisionList({ current }: { current?: string }) {
+export async function DivisionList({ current }: { current?: string }) {
+  const { divisions } = await getData();
   return (
     <ul className={s.list}>
       {divisions.map((d) => (

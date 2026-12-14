@@ -7,15 +7,17 @@ import { ReleaseHero } from "@/components/ReleaseHero";
 import { Reveal } from "@/components/Reveal";
 import { TextZoom } from "@/components/TextZoom";
 import { WorkTabs } from "@/components/WorkTabs";
-import { divisionProjects, projects } from "@/data/projects";
+import { getData } from "@/data/getData";
+import { divisionProjects } from "@/data/projects";
 import s from "./home.module.css";
 
 // Landing page: new release → Films / Music doors → promos → zoom into Films & Music tabs → team → contact.
-export default function Home() {
+export default async function Home() {
+  const { projects, newRelease } = await getData();
   const promos = projects.filter((p) => p.category === "promo");
   return (
     <>
-      <ReleaseHero />
+      <ReleaseHero release={newRelease} />
       <DivisionDoors />
 
       <section className="section" aria-labelledby="promo-title">
@@ -44,8 +46,8 @@ export default function Home() {
           </h2>
           <WorkTabs
             tabs={[
-              { value: "films", label: "Films", projects: divisionProjects("films") },
-              { value: "music", label: "Music", projects: divisionProjects("music") },
+              { value: "films", label: "Films", projects: divisionProjects(projects, "films") },
+              { value: "music", label: "Music", projects: divisionProjects(projects, "music") },
             ]}
           />
         </div>

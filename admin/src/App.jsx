@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import { NavLink, Navigate, Route, Routes } from "react-router";
+import { NavLink, Navigate, Route, Routes, useLocation } from "react-router";
 import { api } from "./api.js";
 import { Admins } from "./pages/Admins.jsx";
 import { Auth } from "./pages/Auth.jsx";
 import { ContentPage } from "./pages/Content.jsx";
 import { Dashboard } from "./pages/Dashboard.jsx";
 import { Leads } from "./pages/Leads.jsx";
-import { publishView } from "./publishView.js";
+import { publishView, warmPages } from "./publishView.js";
 
 export function App() {
   const [admin, setAdmin] = useState(undefined); // undefined = checking, null = logged out
@@ -16,9 +16,11 @@ export function App() {
   useEffect(() => {
     api("/auth/me").then((d) => setAdmin(d.admin), () => setAdmin(null));
   }, []);
+  // reloaded on every page change, so the sidebar's Divisions list follows added or renamed divisions
+  const { pathname } = useLocation();
   useEffect(() => {
-    if (admin) api("/admin/types").then(setMeta);
-  }, [admin]);
+    if (admin) api("/admin/types").then(setMeta, () => {});
+  }, [admin, pathname]);
 
   const logout = useCallback(async () => {
     await api("/auth/logout", { method: "POST" });
@@ -42,8 +44,19 @@ export function App() {
     setPublish({ busy: true });
     try {
       const r = await api("/admin/publish", { method: "POST" });
-      setPublish({ ok: r.message });
-      refreshStatus();
+      if (!r.instant) {
+        setPublish({ ok: r.message });
+        return refreshStatus();
+      }
+      // content is live; now open every page once so visitors get the rebuilt pages straight away
+      const step = (done, total) => setPublish({ busy: true, pct: 10 + Math.round((90 * done) / total), text: `Updating pages… ${done} of ${total}` });
+      step(0, r.paths.length || 1);
+      const failed = meta?.siteUrl ? await warmPages(meta.siteUrl, r.paths, step) : 0;
+      setPublish(
+        failed
+          ? { pct: 100, ok: `Published. ${failed} page${failed > 1 ? "s" : ""} didn't load; they update on their first visit.` }
+          : { pct: 100, ok: "Published. The website shows the latest content." },
+      );
     } catch (e) {
       setPublish({ error: e.message });
     }
@@ -92,6 +105,12 @@ export function App() {
           <p className="muted small">Content changes go live on the website after you publish.</p>
           <div className="publish">
             <span role="status" className="small">
+              {shown?.pct != null && (
+                <span className="progress" role="progressbar" aria-label="Publishing" aria-valuenow={shown.pct} aria-valuemin={0} aria-valuemax={100}>
+                  <span style={{ width: `${shown.pct}%` }} />
+                  <b>{shown.pct}%</b>
+                </span>
+              )}
               {shown?.text && <span className="muted">{shown.text}</span>}
               {shown?.ok && <span className="ok">{shown.ok}</span>}
               {shown?.error && <span className="err">{shown.error}</span>}

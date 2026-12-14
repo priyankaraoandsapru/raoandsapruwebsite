@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { TextZoom } from "@/components/TextZoom";
 import { Tilt } from "@/components/Tilt";
 import { services } from "@/data/content";
-import { projects } from "@/data/projects";
+import { getData } from "@/data/getData";
 import s from "@/components/Division.module.css";
 
 export const metadata: Metadata = {
@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/commercials" },
 };
 
-export default function CommercialsPage() {
+export default async function CommercialsPage() {
+  const { projects } = await getData();
   const offers = services.filter((sv) => sv.id === "commercials" || sv.id === "corporate");
   const work = projects.filter((p) => p.category === "commercials" || p.category === "corporate");
 

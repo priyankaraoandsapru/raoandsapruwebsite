@@ -2,7 +2,8 @@ import { Box, CardBody, CardRoot, Heading, Link, SimpleGrid, Stack, Text } from 
 import NextLink from "next/link";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Reveal } from "@/components/Reveal";
-import { contact, socials } from "@/config/site";
+import { contact } from "@/config/site";
+import { getData } from "@/data/getData";
 
 const panel = {
   bg: "linear-gradient(160deg, rgb(179 159 121 / 0.10), rgb(255 255 255 / 0.02) 60%)",
@@ -17,7 +18,8 @@ const panel = {
 const linkStyle = { color: "gold", py: "1.5", overflowWrap: "anywhere", textDecoration: "none", _hover: { color: "ivory", textDecoration: "underline" } } as const;
 
 // Enquiry form + direct contact details; used on the Contact page and at the end of the home page.
-export function ContactPanel() {
+export async function ContactPanel() {
+  const { socials } = await getData();
   const liveSocials = socials.filter((x) => x.href);
   return (
     <SimpleGrid columns={{ base: 1, lg: 3 }} gap="8" alignItems="start">

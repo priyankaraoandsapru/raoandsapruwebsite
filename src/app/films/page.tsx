@@ -5,6 +5,7 @@ import { MarqueeGrid } from "@/components/MarqueeGrid";
 import { Reveal } from "@/components/Reveal";
 import { TextZoom } from "@/components/TextZoom";
 import { Tilt } from "@/components/Tilt";
+import { getData } from "@/data/getData";
 import { categories, divisionProjects, divisions } from "@/data/projects";
 import s from "@/components/Division.module.css";
 
@@ -15,8 +16,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/films" },
 };
 
-export default function FilmsPage() {
-  const all = divisionProjects("films");
+export default async function FilmsPage() {
+  const { projects } = await getData();
+  const all = divisionProjects(projects, "films");
   const features = all.filter((p) => p.category === "feature-films").sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
   const others = categories.filter((c) => c.id !== "feature-films" && (divisions.films as readonly string[]).includes(c.id));
   const years = features.map((p) => p.year).filter((y): y is number => !!y);

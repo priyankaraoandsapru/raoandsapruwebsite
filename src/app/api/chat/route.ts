@@ -1,8 +1,9 @@
 import { convertToModelMessages, createUIMessageStreamResponse, streamText, toUIMessageStream, type UIMessage } from "ai";
 import { google } from "@ai-sdk/google";
 import { site } from "@/config/site";
-import { awards, founders, services } from "@/data/content";
-import { categoryLabel, projects } from "@/data/projects";
+import { services } from "@/data/content";
+import { getData, type SiteData } from "@/data/getData";
+import { categoryLabel } from "@/data/projects";
 import { clientIp, rateLimited } from "@/lib/rateLimit";
 
 // Google Gemini when GOOGLE_GENERATIVE_AI_API_KEY is set (the VPS); otherwise Claude through the Vercel AI Gateway.
@@ -11,7 +12,7 @@ const MAX_MESSAGES = 20;
 const MAX_CHARS = 12_000; // whole conversation, so one request can't run up a large bill
 
 // Everything the assistant may say comes from the site's own data.
-const SYSTEM = `You are "Rao & Sapru AI", the assistant on the website of ${site.legalName}.
+const system = ({ founders, awards, projects }: SiteData) => `You are "Rao & Sapru AI", the assistant on the website of ${site.legalName}.
 ${site.description}
 
 Rules:
@@ -56,7 +57,7 @@ export async function POST(request: Request) {
 
   const result = streamText({
     model: MODEL,
-    system: SYSTEM,
+    system: system(await getData()),
     messages: await convertToModelMessages(clean),
     maxOutputTokens: 600,
   });

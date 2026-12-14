@@ -1,4 +1,4 @@
-import { awards } from "@/data/content";
+import { getData } from "@/data/getData";
 import { SnakeTimeline } from "./SnakeTimeline";
 
 const Trophy = () => (
@@ -8,7 +8,8 @@ const Trophy = () => (
   </svg>
 );
 
-export function AwardsTimeline() {
+export async function AwardsTimeline() {
+  const { awards } = await getData();
   return (
     <SnakeTimeline
       label="Awards, in date order"

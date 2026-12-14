@@ -24,7 +24,21 @@ const validId = (id) => mongoose.isValidObjectId(id);
 const out = (i) => ({ id: String(i._id), data: i.data, order: i.order, updatedAt: i.updatedAt });
 
 // ---- content ----
-adminRoutes.get("/types", (req, res) => res.json({ types: contentTypes, sections, siteUrl: siteUrl() }));
+// The sidebar, plus a Divisions group: "All Divisions" and one link per division page (from the database).
+adminRoutes.get(
+  "/types",
+  asyncRoute(async (req, res) => {
+    const divs = await Item.find({ type: "divisions" }).sort({ order: 1, createdAt: 1 }).lean();
+    const divisionSection = {
+      title: "Divisions",
+      items: [
+        { id: "divisions", label: "All Divisions", type: "divisions" },
+        ...divs.map((d) => ({ id: `division-${d.data.slug}`, label: d.data.title, type: "divisions", filter: { slug: [d.data.slug] } })),
+      ],
+    };
+    res.json({ types: contentTypes, sections: [...sections, divisionSection], siteUrl: siteUrl() });
+  }),
+);
 
 adminRoutes.get(
   "/content/:type",
@@ -85,10 +99,26 @@ adminRoutes.patch(
 
 adminRoutes.post("/upload", uploadMiddleware, uploadImage);
 
-// Rebuilds the public website with the latest content (Vercel deploy hook).
+// Puts the latest content on the public website.
+// WEBSITE_URL set (VPS): the website drops its cached content at once (/api/revalidate) and returns its pages,
+// which the admin then opens one by one to show progress. Otherwise: a full rebuild (deploy hook or flag file).
 adminRoutes.post(
   "/publish",
   asyncRoute(async (req, res) => {
+    const site = process.env.WEBSITE_URL?.replace(/\/$/, "");
+    if (site) {
+      const r = await fetch(`${site}/api/revalidate`, {
+        method: "POST",
+        headers: { "x-site-key": process.env.SITE_API_KEY ?? "" },
+        signal: AbortSignal.timeout(30_000),
+      }).catch(() => null);
+      const body = await r?.json().catch(() => null);
+      if (!r?.ok || !Array.isArray(body?.paths)) {
+        console.error("publish: website revalidate failed", r?.status, body?.error);
+        return res.status(502).json({ error: body?.error ?? "The website didn't respond. Check that it's running, then publish again." });
+      }
+      return res.json({ ok: true, instant: true, paths: body.paths, message: "Published. The website shows the latest content." });
+    }
     const hook = process.env.DEPLOY_HOOK_URL;
     const flag = process.env.PUBLISH_FLAG_FILE;
     // self-hosted (VPS): leave a flag; deploy/publish-watcher.sh (cron) rebuilds the website when it sees it,
@@ -110,7 +140,7 @@ adminRoutes.get(
   "/publish",
   asyncRoute(async (req, res) => {
     const flag = process.env.PUBLISH_FLAG_FILE;
-    if (!flag) return res.json({ tracked: false });
+    if (!flag || process.env.WEBSITE_URL) return res.json({ tracked: false }); // instant publish has no build to track
     const dir = path.dirname(flag);
     const since = await stat(flag).then((s) => s.mtime.toISOString(), () => null);
     const building = await stat(path.join(dir, "building")).then(() => true, () => false);

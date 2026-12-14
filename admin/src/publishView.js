@@ -15,3 +15,21 @@ export function publishView(s, now = Date.now()) {
     return { error: `The last publish failed (${time(s.last.at)}). The website still shows the previous version. Details: /var/log/rsf-publish.log on the server.` };
   return null;
 }
+
+// Instant publish: opens each website page once so it's rebuilt with the new content, a few at a time,
+// calling onProgress(done, total) after each. Returns how many pages didn't load.
+export async function warmPages(siteUrl, paths, onProgress, fetchPage = (url) => fetch(url, { cache: "no-store", credentials: "omit" }), concurrency = 4) {
+  let next = 0;
+  let done = 0;
+  let failed = 0;
+  const worker = async () => {
+    while (next < paths.length) {
+      const url = siteUrl.replace(/\/$/, "") + paths[next++];
+      const ok = await fetchPage(url).then((r) => r.ok, () => false);
+      if (!ok) failed++;
+      onProgress(++done, paths.length);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, paths.length) }, worker));
+  return failed;
+}

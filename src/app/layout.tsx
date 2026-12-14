@@ -1,6 +1,7 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Suspense } from "react";
 import { ChakraProvider } from "@/components/ChakraProvider";
 import { EnquiryDialog } from "@/components/Enquiry";
 import { ChatWidget } from "@/components/ChatWidget";
@@ -13,8 +14,9 @@ import { ReelCursor } from "@/components/ReelCursor";
 import { SocialDock } from "@/components/SocialDock";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Splash } from "@/components/Splash";
-import { site, socials } from "@/config/site";
-import { awards, founders, services } from "@/data/content";
+import { site } from "@/config/site";
+import { services } from "@/data/content";
+import { getData, type SiteData } from "@/data/getData";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
 
 // Only facts stated on the existing public site. Rich entity data helps search and AI answer engines (GEO).
-const orgJsonLd = {
+const orgJsonLd = ({ socials, awards, founders }: SiteData) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -78,9 +80,10 @@ const orgJsonLd = {
       publisher: { "@id": `${site.url}/#org` },
     },
   ],
-};
+});
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const data = await getData();
   return (
     <html lang="en" className={`dark ${cormorant.variable} ${manrope.variable}`}>
       <body>
@@ -88,23 +91,37 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <ChakraProvider>
-          <Header />
+          {/* Suspense around everything that reads the URL: pages added after the build (a new singer, division…) are
+              rendered from a shell where the URL isn't known yet, and Publish rebuilds those shells */}
+          <Suspense>
+            <Header divisionLinks={data.divisions.map((d) => ({ href: `/divisions/${d.slug}`, label: d.title }))} />
+          </Suspense>
           <main id="main">{children}</main>
           <Footer />
-          <FloatingCta />
-          <SocialDock />
+          <Suspense>
+            <FloatingCta />
+          </Suspense>
+          <SocialDock socials={data.socials} imdb={data.founders[0]?.imdb} />
           <ChatWidget />
-          <EnquiryDialog />
+          <Suspense>
+            <EnquiryDialog />
+          </Suspense>
         </ChakraProvider>
         <Splash />
-        <SmoothScroll />
+        <Suspense>
+          <SmoothScroll />
+        </Suspense>
         <ReelCursor />
-        <JsonLd data={orgJsonLd} />
+        <JsonLd data={orgJsonLd(data)} />
       </body>
       {/* Google Analytics 4: only when a measurement ID is set at build time (NEXT_PUBLIC_GA_ID) */}
       {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
       {/* Meta Pixel: only when a pixel ID is set at build time (NEXT_PUBLIC_META_PIXEL_ID) */}
-      {process.env.NEXT_PUBLIC_META_PIXEL_ID && <MetaPixel id={process.env.NEXT_PUBLIC_META_PIXEL_ID} />}
+      {process.env.NEXT_PUBLIC_META_PIXEL_ID && (
+        <Suspense>
+          <MetaPixel id={process.env.NEXT_PUBLIC_META_PIXEL_ID} />
+        </Suspense>
+      )}
     </html>
   );
 }

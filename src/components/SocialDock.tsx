@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { socials, type Social } from "@/config/site";
-import { founders } from "@/data/content";
+import type { Social } from "@/config/site";
 import s from "./SocialDock.module.css";
 
 const icon = (d: string, fill = false) => (
@@ -23,17 +22,16 @@ const brands: Record<string, { cls: string; icon: React.ReactNode; name: string 
 
 // IMDb: the admin's "IMDb" social link, else Radhika Rao's profile (it lists the duo's directed work)
 const ORDER = ["Instagram", "Facebook", "YouTube", "IMDb", "LinkedIn", "X"];
-const links: Social[] = [
-  ...ORDER.flatMap((label) => {
-    const href = socials.find((x) => x.label === label)?.href ?? (label === "IMDb" ? founders[0]?.imdb : undefined);
-    return href ? [{ label, href }] : [];
-  }),
-  // networks added in the admin as "Other": their own name, icon and colour
-  ...socials.filter((x) => !ORDER.includes(x.label) && x.href),
-];
-
 // Social links bottom-left, tucked behind a toggle button; they fan out upward when opened.
-export function SocialDock() {
+export function SocialDock({ socials, imdb }: { socials: Social[]; imdb?: string }) {
+  const links: Social[] = [
+    ...ORDER.flatMap((label) => {
+      const href = socials.find((x) => x.label === label)?.href ?? (label === "IMDb" ? imdb : undefined);
+      return href ? [{ label, href }] : [];
+    }),
+    // networks added in the admin as "Other": their own name, icon and colour
+    ...socials.filter((x) => !ORDER.includes(x.label) && x.href),
+  ];
   const [open, setOpen] = useState(false);
 
   useEffect(() => {

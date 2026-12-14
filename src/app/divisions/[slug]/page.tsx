@@ -8,20 +8,20 @@ import { EnquiryButton } from "@/components/Enquiry";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ShotsGallery } from "@/components/ShotsGallery";
 import { TalentGrid } from "@/components/TalentGrid";
-import { contact, site, socials } from "@/config/site";
-import { divisionBySlug, divisions } from "@/data/divisions";
-import { singers } from "@/data/people";
-import { projects } from "@/data/projects";
+import { contact, site } from "@/config/site";
+import { divisionBySlug } from "@/data/divisions";
+import { getData } from "@/data/getData";
+import type { Project } from "@/data/projects";
 import s from "./division.module.css";
 
-export function generateStaticParams() {
-  return divisions.map((d) => ({ slug: d.slug }));
+export async function generateStaticParams() {
+  return (await getData()).divisions.map((d) => ({ slug: d.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/divisions/[slug]">): Promise<Metadata> {
-  const d = divisionBySlug((await params).slug);
+  const d = divisionBySlug((await getData()).divisions, (await params).slug);
   if (!d) return {};
   return {
     title: `${d.title} · Divisions`,
@@ -32,7 +32,7 @@ export async function generateMetadata({
 
 const idOf = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-const projectsOf = (slugs: string[]) =>
+const projectsOf = (projects: Project[], slugs: string[]) =>
   slugs
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p) => p !== undefined);
@@ -40,9 +40,10 @@ const projectsOf = (slugs: string[]) =>
 export default async function DivisionPage({
   params,
 }: PageProps<"/divisions/[slug]">) {
-  const d = divisionBySlug((await params).slug);
+  const { divisions, projects, singers, socials } = await getData();
+  const d = divisionBySlug(divisions, (await params).slug);
   if (!d) notFound();
-  const posters = projectsOf(d.heroFilms ?? []).filter((p) => p.image);
+  const posters = projectsOf(projects, d.heroFilms ?? []).filter((p) => p.image);
   const roster = singers.filter((p) => p.photo);
   const wall =
     d.heroGrid === "talent"
@@ -237,7 +238,7 @@ export default async function DivisionPage({
         <section key={set.title} className="section container">
           <h2 className={s.secTitle}>{set.title}</h2>
           <ul className={s.grid4}>
-            {projectsOf(set.slugs).map((p) => (
+            {projectsOf(projects, set.slugs).map((p) => (
               <li key={p.slug}>
                 <ProjectCard project={p} />
               </li>

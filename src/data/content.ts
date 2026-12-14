@@ -1,6 +1,5 @@
 // Editorial copy. Text marked SAMPLE was written to fill the layout and must be approved or replaced before launch
 // (tracked in CONTENT_NEEDED.md).
-import { cms } from "./cmsContent";
 import type { Img } from "./projects";
 
 export const hero = {
@@ -39,7 +38,7 @@ type Founder = {
   linkedin?: string;
 };
 
-export const founders: Founder[] = cms.team ?? [
+export const builtinFounders: Founder[] = [
   {
     name: "Radhika Rao",
     role: "Director & Co-founder",
@@ -148,7 +147,8 @@ export const recognition = {
 };
 
 // Best Director awards as listed on the old Bio page.
-export const awards: { award: string; body: string; year: number; work: string }[] = cms.awards ?? [
+export type Award = { award: string; body: string; year: number; work: string };
+export const builtinAwards: Award[] = [
   { award: "Best Director", body: "Channel V Awards", year: 1998, work: "Gabbar Mix" },
   { award: "Best Director", body: "Zee Cinema Awards", year: 1999, work: "Maine Payal Hai Chhankai" },
   { award: "Best Director", body: "Screen Videocon Awards", year: 1999, work: "Yaad Piya Ki Aane Lagi" },
@@ -168,7 +168,7 @@ export const clients: { name: string; logo: string }[] = [
 ];
 
 // Milestones built from dates stated on the old site (Bio, Feature Films, Live Events and Our Journey pages).
-export const timeline: { year: number; text: string }[] = cms.timeline ?? [
+export const builtinTimeline: { year: number; text: string }[] = [
   { year: 1990, text: "Radhika Rao and Vinay Sapru begin making music videos." },
   { year: 1998, text: "Channel V Award for Best Director, for Gabbar Mix." },
   { year: 2000, text: "MTV Video Music Award for Best Director, for Maine Payal Hai Chhankai." },

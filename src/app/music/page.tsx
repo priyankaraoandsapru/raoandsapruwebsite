@@ -5,6 +5,7 @@ import { MarqueeGrid } from "@/components/MarqueeGrid";
 import { Reveal } from "@/components/Reveal";
 import { ProjectMarquee } from "@/components/ProjectMarquee";
 import { TextZoom } from "@/components/TextZoom";
+import { getData } from "@/data/getData";
 import { categoryLabel, divisionProjects, youtubeId } from "@/data/projects";
 import s from "@/components/Division.module.css";
 
@@ -15,8 +16,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/music" },
 };
 
-export default function MusicPage() {
-  const all = divisionProjects("music");
+export default async function MusicPage() {
+  const { projects } = await getData();
+  const all = divisionProjects(projects, "music");
   // Every song with a YouTube link in the portfolio, newest project first.
   const songs = [...all]
     .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))

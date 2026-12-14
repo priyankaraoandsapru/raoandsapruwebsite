@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { MarqueeGrid } from "@/components/MarqueeGrid";
 import { PortfolioGrid } from "@/components/PortfolioGrid";
-import { projects } from "@/data/projects";
+import { getData } from "@/data/getData";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -11,7 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work" },
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const { projects } = await getData();
   return (
     <div className="container page-top section">
       <p className="eyebrow">Portfolio</p>
@@ -20,7 +21,7 @@ export default function WorkPage() {
       <hr className="rule" />
       {/* fallback = full portfolio in the static HTML, so crawlers see every project before the filter hydrates */}
       <Suspense fallback={<MarqueeGrid projects={projects} headingLevel="h2" />}>
-        <PortfolioGrid />
+        <PortfolioGrid projects={projects} />
       </Suspense>
     </div>
   );

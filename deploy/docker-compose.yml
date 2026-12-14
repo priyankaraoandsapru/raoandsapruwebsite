@@ -10,7 +10,8 @@ services:
       dockerfile: deploy/Dockerfile
     env_file: ../server/.env
     environment:
-      - PUBLISH_FLAG_FILE=/publish/requested # the admin's Publish button; see publish-watcher.sh
+      - WEBSITE_URL=http://web:3000 # the admin's Publish button updates the website at once (/api/revalidate)
+      - PUBLISH_FLAG_FILE=/publish/requested # used only without WEBSITE_URL; see publish-watcher.sh
     volumes:
       - ./publish:/publish
     ports:
@@ -29,7 +30,8 @@ services:
         NEXT_PUBLIC_META_PIXEL_ID: ${NEXT_PUBLIC_META_PIXEL_ID:-} # Meta (Facebook) Pixel ID, from deploy/.env
     env_file: ../.env.production
     environment:
-      - CMS_URL=http://api:4000 # leads and analytics, over the internal network
+      - CMS_URL=http://api:4000 # content, leads and analytics, over the internal network
+      - CMS_PUBLIC_URL=https://www.raoandsapru.com/data-admin # uploaded images are shown from here
     depends_on:
       - api
     restart: unless-stopped

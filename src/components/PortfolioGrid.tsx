@@ -2,11 +2,11 @@
 
 import { Button, Wrap } from "@chakra-ui/react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { categories, isCategory, projects } from "@/data/projects";
+import { categories, isCategory, type Project } from "@/data/projects";
 import { MarqueeGrid } from "./MarqueeGrid";
 import s from "./PortfolioGrid.module.css";
 
-export function PortfolioGrid() {
+export function PortfolioGrid({ projects }: { projects: Project[] }) {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();

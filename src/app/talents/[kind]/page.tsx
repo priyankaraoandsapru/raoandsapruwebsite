@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TalentGrid } from "@/components/TalentGrid";
-import { kindByPath, kinds, peopleOf } from "@/data/people";
+import { getData } from "@/data/getData";
+import { kindByPath, kinds } from "@/data/people";
 import { talentIntro } from "@/data/talent";
 
 const intro = {
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/talents/[kind]">)
   if (!k) return {};
   return {
     title: `${kinds[k].title} · RSF Talents`,
-    description: `${kinds[k].title} who have worked with Rao & Sapru Films: ${peopleOf[k].map((p) => p.name).join(", ")}.`,
+    description: `${kinds[k].title} who have worked with Rao & Sapru Films: ${(await getData()).peopleOf[k].map((p) => p.name).join(", ")}.`,
     alternates: { canonical: `/talents/${kinds[k].path}` },
   };
 }
@@ -35,7 +36,7 @@ export default async function KindPage({ params }: PageProps<"/talents/[kind]">)
       <p className="lead">{intro[k]}</p>
       {k === "singer" && <p className="pending">Roster and representation to be confirmed by the company</p>}
       <hr className="rule" />
-      <TalentGrid people={peopleOf[k]} />
+      <TalentGrid people={(await getData()).peopleOf[k]} />
     </div>
   );
 }

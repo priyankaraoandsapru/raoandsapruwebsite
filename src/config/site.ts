@@ -1,7 +1,5 @@
 // Single source of truth for brand, navigation and contact details.
 // Every value marked `approved: false` must be confirmed by the company before launch (see CONTENT_NEEDED.md).
-import { cms } from "@/data/cmsContent";
-import { divisions } from "@/data/divisions";
 
 export const site = {
   name: "Rao & Sapru Films",
@@ -16,23 +14,29 @@ export const site = {
     height: 124,
     alt: "Rao & Sapru Films logo",
   },
-  // Home page "Our New Release" video (YouTube id = the part after youtu.be/ or ?v= in the URL).
-  newRelease: {
-    youtubeId: "Qa38JZ82Kck",
-    title: "Monster & Dulhan · Ye Raat Khaas Hai",
-    // left of the big player: earlier releases (play in the big player when clicked)
-    previous: [
-      { title: "Naina Lade Ke · Dabangg 3", youtubeId: "33kMv2VsD2c" },
-      { title: "Dagabaaz Re · Dabangg 2", youtubeId: "0KozfDYK1EU" },
-    ],
-    // right of the big player: promo images (empty = frames from the new release video)
-    promoImages: [] as { src: string; alt?: string }[],
-    ...cms.newRelease,
-  },
 } as const;
 
+// Home page "Our New Release" video (YouTube id = the part after youtu.be/ or ?v= in the URL).
+// The admin's "New Release Videos" replaces it (see getData).
+export type NewRelease = {
+  youtubeId: string;
+  title: string;
+  previous?: { title: string; youtubeId: string }[]; // left of the big player: earlier releases
+  promoImages?: { src: string; alt?: string }[]; // right of the big player (empty = frames from the video)
+};
+export const builtinNewRelease: NewRelease = {
+  youtubeId: "Qa38JZ82Kck",
+  title: "Monster & Dulhan · Ye Raat Khaas Hai",
+  previous: [
+    { title: "Naina Lade Ke · Dabangg 3", youtubeId: "33kMv2VsD2c" },
+    { title: "Dagabaaz Re · Dabangg 2", youtubeId: "0KozfDYK1EU" },
+  ],
+  promoImages: [],
+};
+
 export type Division = "films" | "music" | "talents";
-export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
+export type NavLink = { href: string; label: string };
+export type NavItem = NavLink & { children?: NavLink[] };
 
 const films = [
   { href: "/films", label: "Story" },
@@ -54,19 +58,16 @@ const talents = [
   { href: "/talents/composers", label: "Composers" },
 ];
 
-// Header menus: the home page links the three divisions; inside a division the header shows its own pages.
-export const divisionNav = {
-  films,
-  music,
-  talents,
-  home: [
-    { href: "/films", label: "Rao & Sapru Films" },
-    { href: "/music", label: "RSF Music" },
-    { href: "/talents", label: "RSF Talents" },
-    { href: "/divisions", label: "Divisions", children: divisions.map((d) => ({ href: `/divisions/${d.slug}`, label: d.title })) },
-    { href: "/contact", label: "Contact Us" },
-  ] as NavItem[],
-};
+// Header menus: inside a division the header shows its own pages; the home menu links the three divisions and
+// the company Divisions (its dropdown lists the current division pages, passed in from the layout).
+export const divisionNav: Record<Division, NavItem[]> = { films, music, talents };
+export const homeNav = (divisionLinks: NavLink[]): NavItem[] => [
+  { href: "/films", label: "Rao & Sapru Films" },
+  { href: "/music", label: "RSF Music" },
+  { href: "/talents", label: "RSF Talents" },
+  { href: "/divisions", label: "Divisions", children: divisionLinks },
+  { href: "/contact", label: "Contact Us" },
+];
 
 // Footer "Explore": one column per division.
 export const footerNav = [
@@ -93,7 +94,7 @@ export const contact = {
 // The old site also links two other YouTube channels (@raosaprumusicsnfilms and channel/UC0KWv6q1mZMGjY4vUXJ0sDA);
 // the company should confirm which one is canonical.
 export type Social = { label: string; href: string; name?: string; icon?: { src: string }; color?: string };
-export const socials: Social[] = cms.socials ?? [
+export const builtinSocials: Social[] = [
   { label: "YouTube", href: "https://www.youtube.com/@raosapru" },
   { label: "Instagram", href: "https://www.instagram.com/sapruandrao/" },
   { label: "Facebook", href: "https://www.facebook.com/raoandsapru/" },

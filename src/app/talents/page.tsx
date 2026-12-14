@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TalentGrid } from "@/components/TalentGrid";
-import { kinds, peopleOf, type Kind } from "@/data/people";
+import { getData } from "@/data/getData";
+import { kinds, type Kind } from "@/data/people";
 import { talentIntro } from "@/data/talent";
 
 export const metadata: Metadata = {
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
 
 const order: Kind[] = ["actor", "singer", "lyricist", "composer"];
 
-export default function TalentsPage() {
+export default async function TalentsPage() {
+  const { peopleOf } = await getData();
   return (
     <div className="container page-top section">
       <p className="eyebrow">RSF Talents</p>

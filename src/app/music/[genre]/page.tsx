@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MarqueeGrid } from "@/components/MarqueeGrid";
+import { getData } from "@/data/getData";
 import { genreProjects, genres } from "@/data/projects";
 
 const intro: Record<string, string> = {
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/music/[genre]">):
 export default async function GenrePage({ params }: PageProps<"/music/[genre]">) {
   const g = await genreOf(params);
   if (!g) notFound();
-  const items = genreProjects(g.id);
+  const items = genreProjects((await getData()).projects, g.id);
   return (
     <div className="container page-top section">
       <p className="eyebrow">RSF Music</p>

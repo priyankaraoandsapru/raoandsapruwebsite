@@ -61,7 +61,15 @@ docker compose up -d --build web caddy                # website (pulls content f
 Check before switching the domain: `curl -s localhost:4000/api/health` → `{"ok":true}`, and
 `docker compose exec web wget -qO- localhost:3000 | head -c 300` → the site's HTML.
 
-**Publish button:** add the watcher to cron (`crontab -e`):
+**Publish button:** works out of the box: `WEBSITE_URL=http://web:3000` (in `docker-compose.yml`) lets the API tell the
+website to show the latest admin content at once, and the admin shows a progress bar while every page is refreshed
+(a few seconds; no rebuild). If it says the website didn't respond, check `docker compose ps` and
+`docker compose logs --tail 50 web`. The website and the API must share the same `SITE_API_KEY` (`.env.production`
+and `server/.env`).
+
+Code changes (a `git pull`) still need `docker compose up -d --build web api`.
+
+*Old rebuild-on-publish (only if `WEBSITE_URL` is removed from docker-compose.yml):* add the watcher to cron (`crontab -e`):
 ```
 * * * * * flock -n /tmp/rsf-publish.lock /opt/rao_and_sapru/deploy/publish-watcher.sh >> /var/log/rsf-publish.log 2>&1
 ```

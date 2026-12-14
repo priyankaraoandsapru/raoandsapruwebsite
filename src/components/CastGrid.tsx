@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { castPhotos } from "@/data/cast";
-import { actorsList } from "@/data/people";
+import { getData } from "@/data/getData";
 import { Reveal } from "./Reveal";
 import { Tilt } from "./Tilt";
 import s from "./CastGrid.module.css";
@@ -14,7 +13,8 @@ const initials = (name: string) =>
     .join("");
 
 // The actors in a project, each with a portrait (or initials when no licensed photo exists), linking to their profile.
-export function CastGrid({ names }: { names: string[] }) {
+export async function CastGrid({ names }: { names: string[] }) {
+  const { castPhotos, actorsList } = await getData();
   return (
     <ul className={s.grid}>
       {names.map((n, i) => {

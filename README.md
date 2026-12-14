@@ -48,12 +48,12 @@ Content is edited in the admin panel, stored in MongoDB, and pulled into the web
 
 **Accounts:** sign up needs email + password + the **admin access key** (`ADMIN_ACCESS_KEY`); log in needs only email + password. Admins can also add other admins from the Admins page.
 
-**How edits reach the website:** press **Publish to website** in the admin. It rebuilds the website (on the VPS via `deploy/publish-watcher.sh`; on Vercel via a deploy hook); the build runs `scripts/pull-content.mjs`, which fetches `CMS_URL/api/content` into `src/data/cms.json` (generated, git-ignored). Anything not in the admin falls back to the built-in content in `src/data/`. Leads and analytics are live (no publish needed).
+**How edits reach the website:** press **Publish to website** in the admin. The website reads `CMS_URL/api/content` at run time and keeps it cached (`getCms()` in `src/data/cmsContent.ts`, tag `cms`); Publish calls the website's `/api/revalidate` (the API's `WEBSITE_URL`, key `SITE_API_KEY`), which drops that cache, and the admin then opens every page once with a progress bar. No rebuild: it takes seconds. Without `WEBSITE_URL` Publish falls back to a full rebuild (deploy hook or `deploy/publish-watcher.sh`). The build's `scripts/pull-content.mjs` still saves a snapshot to `src/data/cms.json` (git-ignored), used when the API can't be reached. Anything not in the admin falls back to the built-in content in `src/data/`. Leads and analytics are live (no publish needed).
 
 ### First-time setup
 Production runs entirely on the Hostinger VPS (KVM 2) (website + API/admin + HTTPS, MongoDB Atlas): follow
 **[docs/DEPLOY-HOSTINGER.md](docs/DEPLOY-HOSTINGER.md)**, including the GoDaddy DNS switch. On the VPS the admin's
-**Publish** button rebuilds the website through `deploy/publish-watcher.sh` (no Vercel deploy hook needed).
+**Publish** button updates the website at once (`WEBSITE_URL=http://web:3000` in `deploy/docker-compose.yml`).
 
 ### Local development
 ```bash

@@ -1,5 +1,8 @@
-// Content edited in the admin panel, pulled into cms.json before each build (scripts/pull-content.mjs).
+// Content edited in the admin panel. The site fetches it while running (getCms, cached under the "cms" tag) and
+// the admin's Publish button clears that cache (/api/revalidate), so edits show in seconds without a rebuild.
+// cms.json (pulled before each build, scripts/pull-content.mjs) is only the fallback when the API can't be reached.
 // Each data file uses these values when present and its built-in content otherwise ({} = nothing pulled yet).
+import { cacheLife, cacheTag } from "next/cache";
 import raw from "./cms.json";
 import type { Img, Project } from "./projects";
 import type { Talent } from "./talent";
@@ -18,6 +21,7 @@ export type Cms = Partial<{
   awards: { award: string; body: string; year: number; work: string }[];
   timeline: { year: number; text: string }[];
   newRelease: { youtubeId: string; title: string; previous?: { title: string; youtubeId: string }[]; promoImages?: Image[] } | null;
+  divisions: CmsDivision[];
   homeCards: {
     filmsKicker: string;
     filmsName: string;
@@ -34,4 +38,60 @@ export type Cms = Partial<{
   } | null;
 }>;
 
-export const cms = raw as Cms;
+export type CmsDivision = {
+  title: string;
+  slug: string;
+  image?: Image;
+  intro: string;
+  overview?: string; // paragraphs separated by a blank line
+  contacts?: string; // one per line
+  services?: string; // one per line
+  heroLogo?: string;
+  badge?: string;
+  writeIn?: string;
+  contactEmail?: boolean;
+  socials?: boolean;
+  hideContactButton?: boolean;
+  linkLabel?: string;
+  linkUrl?: string;
+  linkNote?: string;
+  galleryTitle?: string;
+  gallery?: Image[];
+};
+
+const snapshot = raw as Cms;
+
+// Uploaded images live on the API server: make their paths absolute for the website (same as pull-content.mjs).
+const publicBase = (process.env.CMS_PUBLIC_URL || process.env.CMS_URL || "").replace(/\/$/, "");
+const abs = (v: unknown): unknown =>
+  Array.isArray(v)
+    ? v.map(abs)
+    : v && typeof v === "object"
+      ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "src" && typeof x === "string" && x.startsWith("/api/files/") ? publicBase + x : abs(x)]))
+      : v;
+
+/** The admin content, fetched from the API and cached until the next Publish (or the last snapshot on failure). */
+export async function getCms(): Promise<Cms> {
+  "use cache";
+  cacheTag("cms");
+  const base = process.env.CMS_URL?.replace(/\/$/, "");
+  if (!base) {
+    cacheLife("max");
+    return snapshot;
+  }
+  try {
+    const res = await fetch(`${base}/api/content`, { signal: AbortSignal.timeout(10000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const content = abs(await res.json()) as Cms;
+    if (!Array.isArray(content.talent)) throw new Error("unexpected response");
+    // fields the site's types require
+    content.projects = content.projects?.map((p) => ({ ...p, gallery: p.gallery ?? [], credits: p.credits ?? [], verified: p.verified ?? false }));
+    content.talent = content.talent?.map((t) => ({ ...t, instagram: t.instagram ?? "" }));
+    cacheLife("max"); // until the admin publishes again
+    return content;
+  } catch (e) {
+    console.error(`[cms] could not load ${base}/api/content, using the last snapshot:`, e);
+    cacheLife("minutes"); // try again soon
+    return snapshot;
+  }
+}

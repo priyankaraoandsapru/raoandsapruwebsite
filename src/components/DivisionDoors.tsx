@@ -1,45 +1,44 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cms } from "@/data/cmsContent";
-import { peopleOf } from "@/data/people";
+import { getData } from "@/data/getData";
 import { divisionProjects } from "@/data/projects";
 import { Reveal } from "./Reveal";
 import { Tilt } from "./Tilt";
 import s from "./DivisionDoors.module.css";
 
-const hc = cms.homeCards;
-const doors = [
-  {
-    href: "/films",
-    kicker: hc?.filmsKicker ?? "Feature films",
-    name: hc?.filmsName ?? "Rao & Sapru Films",
-    line: hc?.filmsLine ?? "Films written and directed by Radhika Rao & Vinay Sapru.",
-    image: { src: hc?.filmsImage.src ?? "/work/sanam-teri-kasam.webp", alt: "" },
-    count: divisionProjects("films").length,
-    unit: "films",
-  },
-  {
-    href: "/music",
-    kicker: hc?.musicKicker ?? "Music videos & live",
-    name: hc?.musicName ?? "RSF Music",
-    line: hc?.musicLine ?? "Chart-topping music videos, film songs, live events and promos.",
-    image: { src: hc?.musicImage.src ?? "/work/lut-gaye.webp", alt: "" },
-    count: divisionProjects("music").length,
-    unit: "music projects",
-  },
-  {
-    href: "/talents",
-    kicker: hc?.talentsKicker ?? "Actors · Singers · Writers",
-    name: hc?.talentsName ?? "RSF Talents",
-    line: hc?.talentsLine ?? "The actors, singers, lyric writers and composers behind our stories.",
-    image: { src: hc?.talentsImage?.src ?? "/talent/shreya-awasthi.webp", alt: "" },
-    count: Object.values(peopleOf).flat().length,
-    unit: "artists",
-  },
-];
-
 // The three cards under the release video: Films, Music and Talents.
-export function DivisionDoors() {
+export async function DivisionDoors() {
+  const { homeCards, projects, peopleOf } = await getData();
+  const hc = homeCards;
+  const doors = [
+    {
+      href: "/films",
+      kicker: hc?.filmsKicker ?? "Feature films",
+      name: hc?.filmsName ?? "Rao & Sapru Films",
+      line: hc?.filmsLine ?? "Films written and directed by Radhika Rao & Vinay Sapru.",
+      image: { src: hc?.filmsImage.src ?? "/work/sanam-teri-kasam.webp", alt: "" },
+      count: divisionProjects(projects, "films").length,
+      unit: "films",
+    },
+    {
+      href: "/music",
+      kicker: hc?.musicKicker ?? "Music videos & live",
+      name: hc?.musicName ?? "RSF Music",
+      line: hc?.musicLine ?? "Chart-topping music videos, film songs, live events and promos.",
+      image: { src: hc?.musicImage.src ?? "/work/lut-gaye.webp", alt: "" },
+      count: divisionProjects(projects, "music").length,
+      unit: "music projects",
+    },
+    {
+      href: "/talents",
+      kicker: hc?.talentsKicker ?? "Actors · Singers · Writers",
+      name: hc?.talentsName ?? "RSF Talents",
+      line: hc?.talentsLine ?? "The actors, singers, lyric writers and composers behind our stories.",
+      image: { src: hc?.talentsImage?.src ?? "/talent/shreya-awasthi.webp", alt: "" },
+      count: Object.values(peopleOf).flat().length,
+      unit: "artists",
+    },
+  ];
   return (
     <section id="divisions" className={s.section} aria-labelledby="doors-title">
       <div className="container">

@@ -1,6 +1,10 @@
 // Company divisions: header "Divisions" dropdown, /divisions and /divisions/[slug].
+// Editable in the admin (Divisions): the admin's list wins, and each item keeps the extra sections defined here
+// for the same slug (offices, facility tabs, highlights…), which stay in code.
 // Draft copy written for Rao & Sapru: every division page shows a "to be confirmed" label until the company signs it off.
 // Sections after the overview are optional; a division shows only the ones it has.
+
+import type { CmsDivision } from "./cmsContent";
 
 type Pic = { src: string; alt: string };
 
@@ -45,7 +49,7 @@ const journey = (n: number[], alt: string): Pic[] => n.map((i) => ({ src: `/jour
 const tbc = "Partner: to be confirmed";
 const hq = ["Rao & Sapru Films Pvt. Ltd.", "Mumbai, Maharashtra", "Address: to be confirmed"];
 
-export const divisions: CompanyDivision[] = [
+export const builtinDivisions: CompanyDivision[] = [
   {
     slug: "film-production",
     title: "Film Production",
@@ -384,4 +388,35 @@ export const divisions: CompanyDivision[] = [
   },
 ];
 
-export const divisionBySlug = (slug: string) => divisions.find((d) => d.slug === slug);
+const paragraphs = (t?: string) => (t ?? "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+// on-site paths or web links only (the admin's "Button link" is free text)
+const safeHref = (u?: string) => (u && /^(\/(?!\/)|https?:\/\/)/i.test(u.trim()) ? u.trim() : undefined);
+const lines = (t?: string) => (t ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
+
+/** The divisions to show: the admin's list (in admin order) merged with the code-only sections, or the built-in list. */
+export function divisionsFrom(admin?: CmsDivision[]): CompanyDivision[] {
+  if (!admin?.length) return builtinDivisions;
+  return admin.map((a) => {
+    const base = builtinDivisions.find((d) => d.slug === a.slug);
+    return {
+      ...base, // sections that stay in code
+      slug: a.slug,
+      title: a.title,
+      image: a.image?.src ?? base?.image ?? "/samples/camera.jpg",
+      intro: a.intro,
+      overview: paragraphs(a.overview),
+      contacts: lines(a.contacts),
+      services: lines(a.services),
+      heroLogo: a.heroLogo,
+      badge: a.badge,
+      writeIn: a.writeIn,
+      contactEmail: !!a.contactEmail,
+      socials: !!a.socials,
+      overviewButton: a.hideContactButton ? false : undefined,
+      link: safeHref(a.linkUrl) ? { href: safeHref(a.linkUrl)!, label: a.linkLabel || "Learn more", note: a.linkNote } : undefined,
+      gallery: a.gallery?.length ? { title: a.galleryTitle || "Gallery", shots: a.gallery.map((g) => ({ src: g.src, alt: g.alt || a.title })) } : undefined,
+    };
+  });
+}
+
+export const divisionBySlug = (divisions: CompanyDivision[], slug: string) => divisions.find((d) => d.slug === slug);

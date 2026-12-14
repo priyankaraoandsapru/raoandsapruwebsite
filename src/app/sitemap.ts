@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
-import { divisions } from "@/data/divisions";
+import { getData } from "@/data/getData";
 import { stories } from "@/data/journey";
-import { kinds, peopleOf, personUrl } from "@/data/people";
-import { genres, projects } from "@/data/projects";
+import { kinds, personUrl } from "@/data/people";
+import { genres } from "@/data/projects";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { divisions, projects, peopleOf } = await getData();
   const pages = ["", "/films", "/music", "/films/cast", "/films/journey", "/music/journey", ...genres.map((g) => `/music/${g.slug}`), "/talents", ...Object.values(kinds).map((k) => `/talents/${k.path}`), "/commercials", "/work", "/about", "/journey", "/services", "/divisions", ...divisions.map((d) => `/divisions/${d.slug}`), "/contact", "/privacy"];
   return [
     ...pages.map((p) => ({ url: `${site.url}${p}` })),
