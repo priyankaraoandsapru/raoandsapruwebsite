@@ -29,7 +29,7 @@ export default async function DivisionsPage() {
               <NextLink href={`/divisions/${d.slug}`}>
                 <Box position="relative" aspectRatio="16 / 9" overflow="hidden">
                   <Box position="absolute" inset="0" transition="transform 1s var(--ease)" _groupHover={{ transform: "scale(1.06)" }}>
-                    <Image src={d.image} alt="" fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" style={{ objectFit: "cover" }} />
+                    <Image src={d.image} alt="" fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" style={{ objectFit: "contain", background: "#0b0a09" }} />
                   </Box>
                 </Box>
                 <Box p="5">

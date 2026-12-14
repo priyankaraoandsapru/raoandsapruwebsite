@@ -78,7 +78,7 @@ function SnakeCard({ item: it, clamp, headingLevel }: { item: SnakeItem; clamp?:
       {it.image && (
         <Box position="relative" aspectRatio="16 / 10" overflow="hidden" bg="bg.panel">
           <Box position="absolute" inset="0" transition="transform 1s var(--ease)" _groupHover={{ transform: "scale(1.08)" }}>
-            <Image src={it.image.src} alt={it.image.alt} fill sizes="(min-width: 1024px) 30vw, 100vw" style={{ objectFit: "cover" }} />
+            <Image src={it.image.src} alt={it.image.alt} fill sizes="(min-width: 1024px) 30vw, 100vw" style={{ objectFit: "contain", background: "#0b0a09" }} />
           </Box>
           <Box position="absolute" inset="0" bg="linear-gradient(transparent 55%, rgb(0 0 0 / 0.6))" />
         </Box>

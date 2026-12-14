@@ -23,7 +23,8 @@
   transition: border-color 0.5s, box-shadow 0.6s var(--ease);
 }
 .portrait img {
-  object-fit: cover;
+  object-fit: contain; /* whole picture, never cropped */
+  background: #0b0a09;
   object-position: 50% 20%;
   filter: grayscale(0.35);
   transition: filter 0.6s, transform 1s var(--ease);

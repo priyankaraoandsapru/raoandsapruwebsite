@@ -67,7 +67,7 @@ export default async function DivisionPage({
   ].filter((t): t is string => !!t);
 
   return (
-    <>
+    <div className={s.page}>
       <section
         className={s.hero}
         data-posters={posters.length ? "" : undefined}
@@ -118,7 +118,7 @@ export default async function DivisionPage({
           )}
           {d.heroLogo && (
             <div className={s.heroLogo} aria-hidden="true">
-              <Image src={site.logo.src} alt="" width={110} height={110} />
+              <Image src={site.logo.divisionSrc} alt="" width={110} height={110} />
               <span>{d.heroLogo}</span>
             </div>
           )}
@@ -198,7 +198,7 @@ export default async function DivisionPage({
             </div>
             <div className={s.badge} aria-hidden="true">
               <span className={s.badgeLogo}>
-                <Image src={site.logo.src} alt="" width={110} height={110} />
+                <Image src={site.logo.divisionSrc} alt="" width={110} height={110} />
               </span>
               <span>{d.badge ?? d.title}</span>
             </div>
@@ -274,7 +274,7 @@ export default async function DivisionPage({
           <div className={s.highlights}>
             {d.highlights.items.map((h) => (
               <div key={h.src} className={s.highlight}>
-                <Image src={h.src} alt={h.alt} fill sizes="100vw" />
+                <Image src={h.src} alt={h.alt} width={0} height={0} sizes="(min-width: 701px) 440px, 100vw" className={s.natural} />
                 <p>{h.text}</p>
               </div>
             ))}
@@ -372,7 +372,7 @@ export default async function DivisionPage({
         <section className="section">
           <h2 className={`container ${s.secTitle}`}>{d.banner.title}</h2>
           <div className={s.banner}>
-            <Image src={d.banner.src} alt="" fill sizes="100vw" />
+            <Image src={d.banner.src} alt="" width={0} height={0} sizes="(min-width: 701px) 440px, 100vw" className={s.natural} />
             <div className={s.bannerText}>
               <h3>{d.banner.heading}</h3>
               <p>{d.banner.text}</p>
@@ -440,6 +440,6 @@ export default async function DivisionPage({
           <EnquiryButton>Contact Us</EnquiryButton>
         </section>
       )}
-    </>
+    </div>
   );
 }

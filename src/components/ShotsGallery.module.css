@@ -56,7 +56,8 @@
   transition: opacity 0.4s, border-color 0.4s, transform 0.5s var(--ease);
 }
 .thumb img {
-  object-fit: cover;
+  object-fit: contain; /* whole picture, never cropped */
+  background: #0b0a09;
 }
 .thumb:hover,
 .thumb:focus-visible {

@@ -105,4 +105,17 @@ if (!(await Item.exists(RENAME))) {
   await swap("companyInfo", {}, [["talentIntro", "our talent pool", "our roster"]]);
   await Item.create({ type: "_migration", data: { name: "talents-to-artists" } });
 }
+// Once: the release section's side videos asked for on 2026-12-14 (left: Vaaste, Lut Gaye; right: Leja Re,
+// Yaad Piya Ki Aane Lagi). Later admin edits are kept, since this runs only once.
+const SIDE_VIDEOS = { type: "_migration", "data.name": "release-side-videos-2026-12" };
+if (!(await Item.exists(SIDE_VIDEOS))) {
+  const release = await Item.findOne({ type: "newRelease" });
+  if (release) {
+    release.data = { ...release.data, previous: [{"title": "Vaaste", "youtubeId": "BBAyRBTfsOU"}, {"title": "Lut Gaye", "youtubeId": "sCbbMZ-q4-I"}], more: [{"title": "Leja Re", "youtubeId": "NNqLB7znMLU"}, {"title": "Yaad Piya Ki Aane Lagi", "youtubeId": "eN6AYHAT8UM"}] };
+    release.markModified("data");
+    await release.save();
+    console.log("newRelease: side videos set");
+  }
+  await Item.create({ type: "_migration", data: { name: "release-side-videos-2026-12" } });
+}
 await mongoose.disconnect();

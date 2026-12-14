@@ -47,11 +47,13 @@ export function ReleaseHero({ release }: { release: NewRelease }) {
         aria-pressed={current.id === v.youtubeId}
         onClick={() => setCurrent({ id: v.youtubeId, title: v.title, sound: true })}
       >
-        <Image src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} alt="" fill sizes="(min-width: 1024px) 16vw, 45vw" />
-        <span className={s.play} aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-            <path d="M8 5.5v13l10.5-6.5z" />
-          </svg>
+        <span className={s.thumbImg}>
+          <Image src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} alt="" fill sizes="(min-width: 1024px) 16vw, 45vw" />
+          <span className={s.play} aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M8 5.5v13l10.5-6.5z" />
+            </svg>
+          </span>
         </span>
         <span className={s.thumbTitle}>
           <span className="sr-only">Play </span>

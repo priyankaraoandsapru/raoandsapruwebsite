@@ -51,7 +51,8 @@
   box-shadow: 0 50px 120px -40px rgb(0 0 0 / 0.9), 0 0 80px -20px rgb(179 159 121 / 0.35);
 }
 .portrait img {
-  object-fit: cover;
+  object-fit: contain; /* whole picture, never cropped */
+  background: #0b0a09;
   object-position: 50% 20%;
 }
 .initials {

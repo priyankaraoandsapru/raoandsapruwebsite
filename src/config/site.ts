@@ -7,10 +7,11 @@ export const site = {
   description:
     "Rao & Sapru Films is a production house co-founded by directors Radhika Rao and Vinay Sapru, creating feature films, music videos, TV commercials and live events.",
   logo: {
-    // shortcut: 124×124 raster pulled from the brief, swap for the SVG/hi-res master when supplied
-    src: "/brand/logo-temp.png",
-    width: 124,
-    height: 124,
+    src: "/brand/logo.png",
+    // the division pages use the other artwork the company supplied
+    divisionSrc: "/brand/logo-division.png",
+    width: 400,
+    height: 400,
     alt: "Rao & Sapru Films logo",
   },
 } as const;

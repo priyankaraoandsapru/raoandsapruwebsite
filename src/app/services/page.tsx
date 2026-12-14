@@ -43,7 +43,7 @@ export default async function ServicesPage() {
                 >
                   <Box position="relative" aspectRatio="16 / 10" overflow="hidden">
                     <Box position="absolute" inset="0" transition="transform 1s var(--ease)" _groupHover={{ transform: "scale(1.08)" }}>
-                      <Image src={sv.image.src} alt="" fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" style={{ objectFit: "cover" }} />
+                      <Image src={sv.image.src} alt="" fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" style={{ objectFit: "contain", background: "#0b0a09" }} />
                     </Box>
                     <Box position="absolute" inset="0" bg="linear-gradient(transparent 40%, #0b0a09)" />
                     <Text

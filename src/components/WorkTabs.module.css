@@ -60,7 +60,8 @@
   box-shadow: 0 30px 60px -35px rgb(18 16 13 / 0.6);
 }
 .media img {
-  object-fit: cover;
+  object-fit: contain; /* whole picture, never cropped */
+  background: #0b0a09;
   transition: transform 1.2s var(--ease);
 }
 .slide:hover .media img,

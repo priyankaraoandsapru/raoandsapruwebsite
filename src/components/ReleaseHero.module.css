@@ -3,7 +3,7 @@
   min-height: 100svh;
   display: grid;
   align-items: center;
-  padding-block: var(--space-4);
+  padding-block: clamp(5.5rem, 9vh, 7rem) var(--space-5);
   overflow-x: clip; /* vertical stays open so the screen's glow isn't cut off */
   background:
     radial-gradient(ellipse 60% 45% at 50% 62%, rgb(179 159 121 / 0.16), transparent 70%),
@@ -59,24 +59,25 @@
 
 /* earlier releases | big player | more releases */
 .stage {
-  width: min(96vw, 1800px);
+  width: min(94vw, 1500px);
   display: grid;
-  gap: clamp(0.75rem, 1.4vw, 1.5rem);
+  gap: clamp(1rem, 2.5vw, 2.75rem);
+  padding: clamp(0.5rem, 1.5vw, 1.5rem);
   align-items: center;
 }
 @media (min-width: 900px) {
   .stage {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.8fr) minmax(0, 1fr);
   }
 }
 .screen {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 72svh;
+  max-height: 60svh;
   margin-inline: auto;
   border: 1px solid var(--gold-soft);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   background: var(--surface);
   box-shadow:
@@ -106,21 +107,27 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+/* a release: its video frame, then its name below (never on the picture) */
 .thumb {
+  display: grid;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--ivory);
+  transition: transform 0.5s var(--ease);
+}
+.thumbImg {
   position: relative;
   display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9; /* YouTube's frame: the thumbnail's letterbox bars are trimmed, the picture is not */
   border: 1px solid var(--line);
   border-radius: 6px;
   overflow: hidden;
   background: var(--surface);
-}
-.thumb {
-  padding: 0;
-  cursor: pointer;
-  color: var(--ivory);
-  transition: border-color 0.4s, transform 0.5s var(--ease);
+  transition: border-color 0.4s;
 }
 .thumb img {
   object-fit: cover;
@@ -132,8 +139,15 @@
 .thumb:hover,
 .thumb:focus-visible,
 .thumb[aria-pressed="true"] {
-  border-color: var(--gold);
   transform: translateY(-3px);
+}
+.thumb:hover .thumbImg,
+.thumb:focus-visible .thumbImg,
+.thumb[aria-pressed="true"] .thumbImg {
+  border-color: var(--gold);
+}
+.thumb[aria-pressed="true"] .thumbTitle {
+  color: var(--gold);
 }
 .thumb:hover img,
 .thumb:focus-visible img {
@@ -142,7 +156,7 @@
 }
 .play {
   position: absolute;
-  top: 42%;
+  top: 50%;
   left: 50%;
   translate: -50% -50%;
   display: grid;
@@ -157,15 +171,10 @@
   margin-left: 3px;
 }
 .thumbTitle {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 1.2rem 0.6rem 0.5rem;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   letter-spacing: 0.06em;
+  line-height: 1.35;
   text-align: left;
-  background: linear-gradient(transparent, rgb(0 0 0 / 0.85));
 }
 .caption {
   margin: var(--space-2) 0 0;
