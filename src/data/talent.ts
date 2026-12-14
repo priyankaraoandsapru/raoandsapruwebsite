@@ -12,7 +12,8 @@ export type Talent = {
   instagram: string;
   image: Img;
   bio?: string;
-  since?: number;
+  since?: number; // the year they started, or (under 100) their years of experience
+  rsfProjects?: number; // projects with Rao & Sapru, when set in the admin (else the videos are counted)
   videos?: { title: string; url: string }[];
 };
 

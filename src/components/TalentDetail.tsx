@@ -63,10 +63,15 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
               <div>
                 <dt>Experience</dt>
                 <dd>
-                  {p.since ? (
+                  {/* the admin takes the start year (2015) or a number of years (5) */}
+                  {p.since && p.since >= 1900 ? (
                     <>
                       <span className={s.big}>{YEAR - p.since}+</span> years
                       <span className={s.small}>since {p.since}</span>
+                    </>
+                  ) : p.since ? (
+                    <>
+                      <span className={s.big}>{p.since}+</span> {p.since === 1 ? "year" : "years"}
                     </>
                   ) : (
                     <span className="pending">To confirm</span>
@@ -76,10 +81,16 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
               <div>
                 <dt>With Rao &amp; Sapru</dt>
                 <dd>
-                  {p.work.length || p.videos.length ? (
+                  {p.work.length || p.rsfProjects || p.videos.length ? (
                     <>
-                      <span className={s.big}>{p.work.length || p.videos.length}</span>{" "}
-                      {p.work.length ? (p.work.length === 1 ? "project" : "projects") : p.videos.length === 1 ? "video" : "videos"}
+                      <span className={s.big}>{p.work.length || p.rsfProjects || p.videos.length}</span>{" "}
+                      {p.work.length || p.rsfProjects
+                        ? (p.work.length || p.rsfProjects) === 1
+                          ? "project"
+                          : "projects"
+                        : p.videos.length === 1
+                          ? "video"
+                          : "videos"}
                     </>
                   ) : (
                     <span className="pending">To confirm</span>

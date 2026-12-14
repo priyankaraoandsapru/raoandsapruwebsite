@@ -59,8 +59,9 @@ export const contentTypes = {
       ] },
       { key: "image", label: "Portrait", type: "image", required: true },
       { key: "bio", label: "Description", type: "textarea" },
-      { key: "since", label: "Singing professionally since (year)", type: "number" },
+      { key: "since", label: "Experience (singing)", type: "number", experience: true, help: "The year they started (e.g. 2015) or the number of years (e.g. 5)." },
       { key: "instagram", label: "Instagram URL", type: "url" },
+      { key: "rsfProjects", label: "Projects with Rao & Sapru (number)", type: "number", help: "Shown as “With Rao & Sapru”. Leave empty to count the videos below." },
       { ...video, label: "YouTube videos shot with Rao & Sapru" },
     ],
   },
@@ -77,7 +78,7 @@ export const contentTypes = {
       { key: "photo", label: "Photo", type: "image" },
       { key: "photoSource", label: "Photo credit link (if required by its licence)", type: "url" },
       { key: "bio", label: "Description", type: "textarea" },
-      { key: "since", label: "Acting since (year)", type: "number" },
+      { key: "since", label: "Experience (acting)", type: "number", experience: true, help: "The year they started (e.g. 2015) or the number of years (e.g. 5)." },
       { key: "instagram", label: "Instagram URL", type: "url" },
       { key: "wikipedia", label: "Wikipedia URL", type: "url" },
     ],
@@ -91,7 +92,7 @@ export const contentTypes = {
       { key: "photo", label: "Photo", type: "image" },
       { key: "photoSource", label: "Photo credit link (if required by its licence)", type: "url" },
       { key: "bio", label: "Description", type: "textarea" },
-      { key: "since", label: "Writing since (year)", type: "number" },
+      { key: "since", label: "Experience (writing)", type: "number", experience: true, help: "The year they started (e.g. 2015) or the number of years (e.g. 5)." },
       { key: "instagram", label: "Instagram URL", type: "url" },
       { key: "wikipedia", label: "Wikipedia URL", type: "url" },
     ],
@@ -105,7 +106,7 @@ export const contentTypes = {
       { key: "photo", label: "Photo", type: "image" },
       { key: "photoSource", label: "Photo credit link (if required by its licence)", type: "url" },
       { key: "bio", label: "Description", type: "textarea" },
-      { key: "since", label: "Composing since (year)", type: "number" },
+      { key: "since", label: "Experience (composing)", type: "number", experience: true, help: "The year they started (e.g. 2015) or the number of years (e.g. 5)." },
       { key: "instagram", label: "Instagram URL", type: "url" },
       { key: "wikipedia", label: "Wikipedia URL", type: "url" },
     ],
@@ -304,6 +305,8 @@ export function clean(typeName, input, depth = 0) {
       case "number":
         v = raw === "" || raw == null ? undefined : Number(raw);
         if (v !== undefined && (!Number.isFinite(v) || v < 0 || v > 9999)) errors[f.key] = "Enter a valid number.";
+        else if (f.experience && v !== undefined && !(Number.isInteger(v) && (v <= 80 || (v >= 1900 && v <= new Date().getFullYear()))))
+          errors[f.key] = "Enter the year they started (e.g. 2015) or the number of years (e.g. 5).";
         break;
       case "boolean":
         v = raw === true || raw === "true" ? true : undefined;

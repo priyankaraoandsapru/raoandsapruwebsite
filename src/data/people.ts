@@ -26,6 +26,7 @@ export type Person = {
   bioSource?: string; // where the bio text comes from, credited on the page
   since?: number;
   instagram?: string;
+  rsfProjects?: number;
   videos: { title: string; id: string }[]; // shot with Rao & Sapru
   work: Project[]; // Rao & Sapru projects they appear in
 };
@@ -44,6 +45,7 @@ export function buildPeople(projects: Project[], talent: Talent[], cms: Cms) {
     bio: t.bio,
     since: t.since,
     instagram: t.instagram,
+    rsfProjects: t.rsfProjects,
     videos: (t.videos ?? []).map((v) => ({ title: v.title, id: youtubeId(v.url) })).filter((v): v is { title: string; id: string } => !!v.id),
     work: [],
   }));
