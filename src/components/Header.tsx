@@ -5,7 +5,7 @@ import Image from "next/image";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { divisionNav, site, type Division } from "@/config/site";
+import { divisionNav, site, type Division, type NavItem } from "@/config/site";
 import { EnquiryButton } from "./Enquiry";
 
 const KEY = "rsf-division";
@@ -26,7 +26,8 @@ function useDivision(pathname: string): Division | null {
   useEffect(() => {
     if (fromRoute) sessionStorage.setItem(KEY, fromRoute);
   }, [fromRoute]);
-  if (pathname === "/") return null;
+  // the company Divisions pages belong to the home menu, where their dropdown lives
+  if (pathname === "/" || pathname.startsWith("/divisions")) return null;
   return fromRoute ?? stored;
 }
 
@@ -36,7 +37,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [pastLanding, setPastLanding] = useState(false);
   const division = useDivision(pathname);
-  const nav = divisionNav[division ?? "home"];
+  const nav: NavItem[] = divisionNav[division ?? "home"];
   // The home page opens as a full-screen landing with no header; it slides in once the visitor scrolls on.
   const hidden = pathname === "/" && !pastLanding;
 
@@ -102,7 +103,7 @@ export function Header() {
             {nav.map((item) => {
               const active = isActive(item.href);
               return (
-                <li key={item.href}>
+                <Box as="li" key={item.href} position="relative" className={item.children ? "group" : undefined}>
                   <Box
                     asChild
                     position="relative"
@@ -132,9 +133,54 @@ export function Header() {
                   >
                     <NextLink href={item.href} aria-current={active ? "page" : undefined}>
                       {item.label}
+                      {item.children && <span aria-hidden="true"> ▾</span>}
                     </NextLink>
                   </Box>
-                </li>
+                  {item.children && (
+                    // opens on hover and on keyboard focus (focus-within), two columns like a mega menu
+                    <Box
+                      position="absolute"
+                      top="100%"
+                      left="50%"
+                      w="max-content"
+                      bg="rgb(0 0 0 / 0.94)"
+                      border="1px solid"
+                      borderColor="border"
+                      borderTop="2px solid"
+                      borderTopColor="gold"
+                      rounded="sm"
+                      p="6"
+                      opacity="0"
+                      visibility="hidden"
+                      transform="translate(-50%, 8px)"
+                      transition="opacity 0.3s, transform 0.3s var(--ease), visibility 0.3s"
+                      _groupHover={{ opacity: 1, visibility: "visible", transform: "translate(-50%, 0)" }}
+                      _groupFocusWithin={{ opacity: 1, visibility: "visible", transform: "translate(-50%, 0)" }}
+                    >
+                      <Box as="ul" listStyleType="none" m="0" p="0" css={{ columnCount: 2, columnGap: "2.5rem" }}>
+                        {item.children.map((c) => (
+                          <Box as="li" key={c.href} breakInside="avoid">
+                            <Box
+                              asChild
+                              display="block"
+                              py="1.5"
+                              fontSize="sm"
+                              textDecoration="none"
+                              color={pathname === c.href ? "gold" : "ivory"}
+                              transition="color 0.3s, padding 0.3s var(--ease)"
+                              _hover={{ color: "gold", pl: "1" }}
+                            >
+                              <NextLink href={c.href} aria-current={pathname === c.href ? "page" : undefined}>
+                                <span aria-hidden="true">▸ </span>
+                                {c.label}
+                              </NextLink>
+                            </Box>
+                          </Box>
+                        ))}
+                      </Box>
+                    </Box>
+                  )}
+                </Box>
               );
             })}
           </HStack>
@@ -185,6 +231,19 @@ export function Header() {
                               {item.label}
                             </NextLink>
                           </Text>
+                          {item.children && (
+                            <Box as="ul" listStyleType="none" m="0" p="0" pl="1" pb="2" css={{ columnCount: 2, columnGap: "1.5rem" }}>
+                              {item.children.map((c) => (
+                                <Box as="li" key={c.href} breakInside="avoid">
+                                  <Text asChild display="block" py="1.5" fontSize="sm" textDecoration="none" color={pathname === c.href ? "gold" : "ivoryMuted"} _hover={{ color: "gold" }}>
+                                    <NextLink href={c.href} aria-current={pathname === c.href ? "page" : undefined} onClick={() => setOpen(false)}>
+                                      {c.label}
+                                    </NextLink>
+                                  </Text>
+                                </Box>
+                              ))}
+                            </Box>
+                          )}
                         </Box>
                       ))}
                     </Stack>

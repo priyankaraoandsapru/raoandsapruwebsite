@@ -1,0 +1,28 @@
+.list {
+  columns: 2 16rem;
+  column-gap: 3rem;
+  list-style: none;
+  margin: 0;
+  padding: 1.5rem 2rem;
+  border: 1px solid var(--gold-soft);
+  border-top: 2px solid var(--gold);
+  background: rgb(255 255 255 / 0.03);
+}
+.list li {
+  break-inside: avoid;
+}
+.list a {
+  display: block;
+  padding: 0.45rem 0;
+  color: var(--ivory);
+  text-decoration: none;
+  transition: color 0.3s, padding 0.3s var(--ease);
+}
+.list a:hover {
+  color: var(--gold);
+  padding-left: 0.25rem;
+}
+.list a[aria-current="page"] {
+  color: var(--gold);
+  font-weight: 600;
+}

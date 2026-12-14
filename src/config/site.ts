@@ -1,6 +1,7 @@
 // Single source of truth for brand, navigation and contact details.
 // Every value marked `approved: false` must be confirmed by the company before launch (see CONTENT_NEEDED.md).
 import { cms } from "@/data/cmsContent";
+import { divisions } from "@/data/divisions";
 
 export const site = {
   name: "Rao & Sapru Films",
@@ -31,6 +32,7 @@ export const site = {
 } as const;
 
 export type Division = "films" | "music" | "talents";
+export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
 
 const films = [
   { href: "/films", label: "Story" },
@@ -61,8 +63,9 @@ export const divisionNav = {
     { href: "/films", label: "Rao & Sapru Films" },
     { href: "/music", label: "RSF Music" },
     { href: "/talents", label: "RSF Talents" },
+    { href: "/divisions", label: "Divisions", children: divisions.map((d) => ({ href: `/divisions/${d.slug}`, label: d.title })) },
     { href: "/contact", label: "Contact Us" },
-  ],
+  ] as NavItem[],
 };
 
 // Footer "Explore": one column per division.
