@@ -137,6 +137,82 @@
    "aboutUrl": "https://en.wikipedia.org/wiki/Lucky%3A_No_Time_for_Love"
   },
   {
+   "title": "Leja Re",
+   "slug": "leja-re",
+   "category": "music-videos",
+   "genre": "love",
+   "year": 2018,
+   "image": {
+    "src": "/work/leja-re.webp",
+    "alt": "Leja Re",
+    "width": 1280,
+    "height": 720
+   },
+   "logline": "Dhvani Bhanushali's breakout love song, directed by Radhika Rao & Vinay Sapru.",
+   "synopsis": "Leja Re is a love song sung by Dhvani Bhanushali, composed by Tanishk Bagchi and written by Rashmi Virag, released by T-Series. The music video was directed by Radhika Rao & Vinay Sapru.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Singer",
+     "name": "Dhvani Bhanushali"
+    },
+    {
+     "role": "Music",
+     "name": "Tanishk Bagchi"
+    },
+    {
+     "role": "Lyrics",
+     "name": "Rashmi Virag"
+    },
+    {
+     "role": "Label",
+     "name": "T-Series (Bhushan Kumar)"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Leja Re",
+     "url": "https://www.youtube.com/watch?v=NNqLB7znMLU"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "title": "Ye Raat Khaas Hai",
+   "slug": "ye-raat-khaas-hai",
+   "category": "music-videos",
+   "image": {
+    "src": "/work/ye-raat-khaas-hai.webp",
+    "alt": "Monster & Dulhan: Ye Raat Khaas Hai",
+    "width": 1280,
+    "height": 720
+   },
+   "logline": "From Monster & Dulhan: the new release from RSF Music.",
+   "synopsis": "Ye Raat Khaas Hai is the official video from Monster & Dulhan, presented by RSF Music and directed by Radhika Rao & Vinay Sapru.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Label",
+     "name": "RSF Music"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Monster & Dulhan · Ye Raat Khaas Hai",
+     "url": "https://www.youtube.com/watch?v=Qa38JZ82Kck"
+    }
+   ],
+   "featured": true
+  },
+  {
    "slug": "dabangg-songs",
    "title": "Dabangg: Tere Mast Mast Do Nain",
    "category": "music-videos",
@@ -423,7 +499,13 @@
     "height": 482
    },
    "gallery": [],
-   "featured": true
+   "featured": true,
+   "videos": [
+    {
+     "title": "Lut Gaye",
+     "url": "https://www.youtube.com/watch?v=sCbbMZ-q4-I"
+    }
+   ]
   },
   {
    "slug": "vaaste",
@@ -465,7 +547,13 @@
    "featured": true,
    "about": "\"Vaaste\" is a Hindi song composed by Tanishk Bagchi with lyrics by Arafat Mehmood, performed by Dhvani Bhanushali and Nikhil D'Souza.\n\nThe song was released by T-Series on 6 April 2019 and produced by Bhushan Kumar. Its music video was directed by Radhika Rao and Vinay Sapru; features Siddharth Gupta.",
    "aboutTitle": "Vaaste",
-   "aboutUrl": "https://en.wikipedia.org/wiki/Vaaste"
+   "aboutUrl": "https://en.wikipedia.org/wiki/Vaaste",
+   "videos": [
+    {
+     "title": "Vaaste",
+     "url": "https://www.youtube.com/watch?v=BBAyRBTfsOU"
+    }
+   ]
   },
   {
    "slug": "nayan",
@@ -631,7 +719,13 @@
     "width": 731,
     "height": 574
    },
-   "gallery": []
+   "gallery": [],
+   "videos": [
+    {
+     "title": "Yaad Piya Ki Aane Lagi",
+     "url": "https://www.youtube.com/watch?v=eN6AYHAT8UM"
+    }
+   ]
   },
   {
    "slug": "yaad-piya-ki-aane-lagi",

@@ -22,6 +22,7 @@ export type NewRelease = {
   title: string;
   previous?: { title: string; youtubeId: string }[]; // left of the big player: earlier releases
   more?: { title: string; youtubeId: string }[]; // right of the big player
+  pages?: Record<string, string>; // YouTube id → the song's page, for every release that has one
 };
 
 export type Division = "films" | "music" | "talents";

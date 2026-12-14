@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { NewRelease } from "@/config/site";
 import { gsap } from "@/lib/gsap";
@@ -17,7 +18,7 @@ const subscribe = (cb: () => void) => {
 // Home hero: brand line, "Our New Releases", the new release playing (muted autoplay) in the centre,
 // more releases on both sides: click one to play it in the centre.
 export function ReleaseHero({ release }: { release: NewRelease }) {
-  const { youtubeId, title, previous = [], more = [] } = release;
+  const { youtubeId, title, previous = [], more = [], pages = {} } = release;
   const [current, setCurrent] = useState({ id: youtubeId, title, sound: false });
   // reduced motion: no autoplay, the poster + play button instead
   const reduce = useSyncExternalStore(subscribe, () => matchMedia(REDUCE).matches, () => false);
@@ -60,6 +61,11 @@ export function ReleaseHero({ release }: { release: NewRelease }) {
           {v.title}
         </span>
       </button>
+      {pages[v.youtubeId] && (
+        <Link href={pages[v.youtubeId]} className={s.pageLink}>
+          Song page<span className="sr-only">: {v.title}</span> →
+        </Link>
+      )}
     </li>
   );
 
@@ -114,6 +120,15 @@ export function ReleaseHero({ release }: { release: NewRelease }) {
         </div>
         <p className={s.caption} data-fade>
           Now playing: {current.title}
+          {pages[current.id] && (
+            <>
+              {" "}
+              <span aria-hidden="true">·</span>{" "}
+              <Link href={pages[current.id]} className={s.pageLink}>
+                Song page →
+              </Link>
+            </>
+          )}
         </p>
 
         <a href="#divisions" className={s.cue} data-fade>

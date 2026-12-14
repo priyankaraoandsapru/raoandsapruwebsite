@@ -118,4 +118,23 @@ if (!(await Item.exists(SIDE_VIDEOS))) {
   }
   await Item.create({ type: "_migration", data: { name: "release-side-videos-2026-12" } });
 }
+// Once: pages for the release section's songs that had none (Ye Raat Khaas Hai, Leja Re), taken from seed/content.json.
+// A page deleted in the admin later stays deleted, since this runs only once.
+const SONG_PAGES = { type: "_migration", "data.name": "release-song-pages-2026-12" };
+if (!(await Item.exists(SONG_PAGES))) {
+  for (const slug of ["leja-re", "ye-raat-khaas-hai"]) { // each goes first, so Ye Raat Khaas Hai ends up on top
+    const row = seed.projects.find((p) => p.slug === slug);
+    if (!row || (await Item.exists({ type: "projects", "data.slug": slug }))) continue;
+    const { data, errors } = clean("projects", row);
+    if (Object.keys(errors).length) {
+      console.warn(`projects ${slug} skipped:`, errors);
+      continue;
+    }
+    // first among the music videos, so the new songs lead the music pages
+    const first = await Item.findOne({ type: "projects", "data.category": "music-videos" }).sort({ order: 1 });
+    await Item.create({ type: "projects", data, order: first ? first.order - 1 : await Item.countDocuments({ type: "projects" }) });
+    console.log(`projects: added ${slug}`);
+  }
+  await Item.create({ type: "_migration", data: { name: "release-song-pages-2026-12" } });
+}
 await mongoose.disconnect();

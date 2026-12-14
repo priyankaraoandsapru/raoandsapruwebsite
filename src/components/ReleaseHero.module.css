@@ -176,6 +176,24 @@
   line-height: 1.35;
   text-align: left;
 }
+/* link to the song's own page, under a release and in the "now playing" line */
+.pageLink {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+}
+.pageLink:hover,
+.pageLink:focus-visible {
+  text-decoration: underline;
+}
+li > .pageLink {
+  display: block;
+  text-align: left;
+}
 .caption {
   margin: var(--space-2) 0 0;
   font-size: var(--step--1);

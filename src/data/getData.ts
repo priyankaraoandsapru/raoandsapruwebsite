@@ -5,6 +5,7 @@ import { getCms } from "./cmsContent";
 import { divisionsFrom } from "./divisions";
 import { storiesFrom } from "./journey";
 import { buildPeople } from "./people";
+import { projectVideos } from "./projects";
 
 const lines = (t?: string) => (t ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
 
@@ -21,7 +22,10 @@ export const getData = cache(async () => {
     awards: cms.awards ?? [],
     timeline: cms.timeline ?? [],
     socials: cms.socials ?? [],
-    newRelease: cms.newRelease ?? null,
+    // each release links to the project page that has the same YouTube video
+    newRelease: cms.newRelease
+      ? { ...cms.newRelease, pages: Object.fromEntries(projects.flatMap((p) => projectVideos(p).map((v) => [v.id, `/work/${p.slug}`])).reverse()) }
+      : null,
     homeCards: cms.homeCards ?? null,
     divisions: divisionsFrom(cms.divisions ?? []),
     services: (cms.services ?? []).map((s) => ({ ...s, deliverables: lines(s.deliverables) })),
