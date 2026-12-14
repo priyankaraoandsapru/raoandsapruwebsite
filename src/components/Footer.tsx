@@ -86,11 +86,13 @@ export async function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href={`mailto:${contact.emails[0].address}`} {...linkStyle}>
-                {contact.emails[0].address}
-              </Link>
-            </li>
+            {contact.email && (
+              <li>
+                <Link href={`mailto:${contact.email}`} {...linkStyle}>
+                  {contact.email}
+                </Link>
+              </li>
+            )}
             {[
               { href: "/contact", label: "Contact Us" },
               { href: "/about", label: "About Us" },

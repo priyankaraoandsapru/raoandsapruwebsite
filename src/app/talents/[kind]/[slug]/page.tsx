@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TalentDetail } from "@/components/TalentDetail";
-import { getData } from "@/data/getData";
+import { atLeastOne, getData } from "@/data/getData";
 import { kindByPath, kinds, type Kind } from "@/data/people";
 
 export async function generateStaticParams() {
   const { peopleOf } = await getData();
-  return (Object.keys(kinds) as Kind[]).flatMap((k) => peopleOf[k].map((p) => ({ kind: kinds[k].path, slug: p.slug })));
+  return atLeastOne((Object.keys(kinds) as Kind[]).flatMap((k) => peopleOf[k].map((p) => ({ kind: kinds[k].path, slug: p.slug }))), { kind: "actors", slug: "none" });
 }
 
 const find = async (params: PageProps<"/talents/[kind]/[slug]">["params"]) => {

@@ -40,3 +40,7 @@ export const getData = cache(async () => {
 });
 
 export type SiteData = Awaited<ReturnType<typeof getData>>;
+
+// Cache Components needs at least one param per dynamic route at build time. When a list is empty (everything
+// deleted in the admin, or a new section not filled yet) build one placeholder page, which shows "not found".
+export const atLeastOne = <T extends Record<string, string>>(params: T[], placeholder: T) => (params.length ? params : [placeholder]);

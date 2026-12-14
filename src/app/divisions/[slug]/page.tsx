@@ -10,12 +10,12 @@ import { ShotsGallery } from "@/components/ShotsGallery";
 import { TalentGrid } from "@/components/TalentGrid";
 import { site } from "@/config/site";
 import { divisionBySlug } from "@/data/divisions";
-import { getData } from "@/data/getData";
+import { atLeastOne, getData } from "@/data/getData";
 import type { Project } from "@/data/projects";
 import s from "./division.module.css";
 
 export async function generateStaticParams() {
-  return (await getData()).divisions.map((d) => ({ slug: d.slug }));
+  return atLeastOne((await getData()).divisions.map((d) => ({ slug: d.slug })), { slug: "none" });
 }
 
 export async function generateMetadata({
@@ -162,7 +162,7 @@ export default async function DivisionPage({
               <p>
                 <strong>What we do:</strong> {d.services.join(", ")}.
               </p>
-              {d.writeIn && (
+              {d.writeIn && email && (
                 <p>
                   {d.writeIn}{" "}
                   <a className={s.mail} href={`mailto:${email}`}>
@@ -176,7 +176,7 @@ export default async function DivisionPage({
                   {d.contacts.map((c) => (
                     <div key={c}>{c}</div>
                   ))}
-                  {d.contactEmail && (
+                  {d.contactEmail && email && (
                     <a className={s.mail} href={`mailto:${email}`}>
                       {email}
                     </a>

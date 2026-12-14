@@ -11,12 +11,12 @@ import { Tilt } from "@/components/Tilt";
 import { VideoReel } from "@/components/VideoReel";
 import { site } from "@/config/site";
 import { getStory, type Story } from "@/data/journey";
-import { getData } from "@/data/getData";
+import { atLeastOne, getData } from "@/data/getData";
 import { projectVideos, videoStills, type Project } from "@/data/projects";
 import s from "./story.module.css";
 
 export async function generateStaticParams() {
-  return (await getData()).stories.map((j) => ({ slug: j.slug }));
+  return atLeastOne((await getData()).stories.map((j) => ({ slug: j.slug })), { slug: "none" });
 }
 
 export async function generateMetadata({ params }: PageProps<"/journey/[slug]">): Promise<Metadata> {

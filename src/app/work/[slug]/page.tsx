@@ -11,12 +11,12 @@ import { TextZoom } from "@/components/TextZoom";
 import { Tilt } from "@/components/Tilt";
 import { VideoReel } from "@/components/VideoReel";
 import { site } from "@/config/site";
-import { getData } from "@/data/getData";
+import { atLeastOne, getData } from "@/data/getData";
 import { castOf, categoryLabel, divisions, getProject, projectVideos, relatedProjects, videoStills } from "@/data/projects";
 import s from "./project.module.css";
 
 export async function generateStaticParams() {
-  return (await getData()).projects.map((p) => ({ slug: p.slug }));
+  return atLeastOne((await getData()).projects.map((p) => ({ slug: p.slug })), { slug: "none" });
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {

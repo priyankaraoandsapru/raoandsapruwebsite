@@ -10,7 +10,10 @@ if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] && [ "${1:-}" !=
 echo "$(date -Is) deploying $(git log -1 --format='%h %s' origin/main)"
 git reset -q --hard origin/main
 cd deploy
-docker compose up -d --build api web
-docker compose exec -T api npm run seed # only fills empty sections; never overwrites admin edits
+# API first and seed it, so the website build below already reads any new admin sections
+docker compose up -d --build api
+sleep 5
+docker compose exec -T api npm run seed # only fills empty sections and missing fields; never overwrites admin edits
+docker compose up -d --build web
 docker image prune -f > /dev/null
 echo "$(date -Is) deployed"
