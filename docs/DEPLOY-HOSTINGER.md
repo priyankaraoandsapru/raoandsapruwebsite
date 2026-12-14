@@ -61,6 +61,14 @@ docker compose up -d --build web caddy                # website (pulls content f
 Check before switching the domain: `curl -s localhost:4000/api/health` → `{"ok":true}`, and
 `docker compose exec web wget -qO- localhost:3000 | head -c 300` → the site's HTML.
 
+**Automatic updates from GitHub:** add the auto-deploy job to cron once (`crontab -e`):
+```
+* * * * * flock -n /tmp/rsf-deploy.lock /opt/rao_and_sapru/deploy/auto-deploy.sh >> /var/log/rsf-deploy.log 2>&1
+```
+Every push to `main` then goes live within a few minutes (pull, rebuild `api` and `web`, seed new admin sections).
+Edits made directly on the server are discarded. Log: `tail -50 /var/log/rsf-deploy.log`; deploy now:
+`/opt/rao_and_sapru/deploy/auto-deploy.sh force`.
+
 **Publish button:** works out of the box: `WEBSITE_URL=http://web:3000` (in `docker-compose.yml`) lets the API tell the
 website to show the latest admin content at once, and the admin shows a progress bar while every page is refreshed
 (a few seconds; no rebuild). If it says the website didn't respond, check `docker compose ps` and
