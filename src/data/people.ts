@@ -57,7 +57,12 @@ export function buildPeople(projects: Project[], talent: Talent[], cms: Cms) {
         bioSource: e.wikipedia,
         since: e.since,
         instagram: e.instagram,
-        videos: work.flatMap(projectVideos),
+        rsfProjects: e.rsfProjects,
+        // the admin's own videos for them first, then those of the projects that credit them (no repeats)
+        videos: [
+          ...(e.videos ?? []).map((v) => ({ title: v.title, id: youtubeId(v.url) })).filter((v): v is { title: string; id: string } => !!v.id),
+          ...work.flatMap(projectVideos),
+        ].filter((v, i, all) => all.findIndex((x) => x.id === v.id) === i),
         work,
       };
     });

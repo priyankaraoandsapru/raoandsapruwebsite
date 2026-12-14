@@ -81,11 +81,11 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
               <div>
                 <dt>With Rao &amp; Sapru</dt>
                 <dd>
-                  {p.work.length || p.rsfProjects || p.videos.length ? (
+                  {p.rsfProjects || p.work.length || p.videos.length ? (
                     <>
-                      <span className={s.big}>{p.work.length || p.rsfProjects || p.videos.length}</span>{" "}
-                      {p.work.length || p.rsfProjects
-                        ? (p.work.length || p.rsfProjects) === 1
+                      <span className={s.big}>{p.rsfProjects || p.work.length || p.videos.length}</span>{" "}
+                      {p.rsfProjects || p.work.length
+                        ? (p.rsfProjects || p.work.length) === 1
                           ? "project"
                           : "projects"
                         : p.videos.length === 1

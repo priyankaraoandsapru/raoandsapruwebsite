@@ -86,6 +86,7 @@ const sectionsFor = (mail: ReactNode): { title: string; body: ReactNode[]; list?
       ...(process.env.NEXT_PUBLIC_GA_ID
         ? ["We use Google Analytics to understand how visitors use the website (pages viewed, approximate location, device type). It sets cookies in your browser; you can block them in your browser settings or with Google's opt-out add-on (tools.google.com/dlpage/gaoptout)."]
         : []),
+      "We use Google AdSense to show ads. Google and its partners use cookies to serve ads based on your visits to this and other websites. You can turn off personalised ads in Google's Ads Settings (adssettings.google.com), or opt out of other vendors' cookies at aboutads.info.",
       ...(process.env.NEXT_PUBLIC_META_PIXEL_ID
         ? ["We use the Meta Pixel (Facebook / Instagram) to measure visits and enquiries from our ads and social posts. It sets cookies; you can manage this in your Facebook ad settings or block it in your browser."]
         : []),

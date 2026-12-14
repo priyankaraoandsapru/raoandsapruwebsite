@@ -12,8 +12,11 @@ const initials = (name: string) =>
     .slice(0, 2)
     .join("");
 
+// the admin's number, else the projects that credit them
+const count = (p: Person) => p.rsfProjects || p.work.length;
+
 const label = (p: Person) =>
-  p.kind === "singer" ? "Singer" : `${p.gender === "female" ? "Actress" : "Actor"} · ${p.work.length} ${p.work.length === 1 ? "project" : "projects"} with us`;
+  p.kind === "singer" ? "Singer" : `${p.gender === "female" ? "Actress" : "Actor"} · ${count(p)} ${count(p) === 1 ? "project" : "projects"} with us`;
 
 // Portrait cards linking to each artist's page; the name sits below the photo, never on it.
 export function TalentGrid({ people }: { people: Person[] }) {

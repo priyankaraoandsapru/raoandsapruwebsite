@@ -1,4 +1,5 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
+import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { Suspense } from "react";
@@ -112,6 +113,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <ReelCursor />
         <JsonLd data={orgJsonLd(data)} />
+        {/* Google AdSense (publisher ca-pub-3907321037521152); public/ads.txt names the same account */}
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3907321037521152"
+          crossOrigin="anonymous"
+        />
       </body>
       {/* Google Analytics 4: only when a measurement ID is set at build time (NEXT_PUBLIC_GA_ID) */}
       {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}

@@ -85,6 +85,8 @@ export const contentTypes = {
       { key: "since", label: "Experience (acting)", type: "number", experience: true, help: "The year they started (e.g. 2015) or the number of years (e.g. 5)." },
       { key: "instagram", label: "Instagram URL", type: "url" },
       { key: "wikipedia", label: "Wikipedia URL", type: "url" },
+      { key: "rsfProjects", label: "Projects with Rao & Sapru (number)", type: "number", help: "Shown as “With Rao & Sapru” and on their card. Leave empty to count the projects that credit them as Cast." },
+      { ...video, label: "YouTube videos shot with Rao & Sapru", help: "Shown on their page, before the videos of the projects they are in." },
     ],
   },
   team: {

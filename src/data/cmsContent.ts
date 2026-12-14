@@ -12,7 +12,7 @@ export type Image = Partial<Img> & { src: string };
 export type Cms = Partial<{
   projects: Project[];
   talent: Talent[];
-  actors: { name: string; gender?: string; photo?: Image; photoSource?: string; bio?: string; since?: number; instagram?: string; wikipedia?: string }[];
+  actors: { name: string; gender?: string; photo?: Image; photoSource?: string; bio?: string; since?: number; instagram?: string; wikipedia?: string; rsfProjects?: number; videos?: { title: string; url: string }[] }[];
   team: { name: string; role: string; summary: string; bio?: string; portrait: Img; imdb?: string; instagram?: string; linkedin?: string }[];
   socials: { label: string; href: string; name?: string; icon?: Image; color?: string }[];
   awards: { award: string; body: string; year: number; work: string }[];
