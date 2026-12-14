@@ -26,11 +26,10 @@ npm run dev                  # http://localhost:3000
 | Name | Required | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | yes (prod) | Canonical URLs, sitemap, Open Graph |
-| `RESEND_API_KEY` | for the form | Resend API key, server-only |
-| `CONTACT_TO_EMAIL` | for the form | Approved recipient(s), comma-separated |
-| `CONTACT_FROM_EMAIL` | for the form | Sender on a domain verified in Resend |
+| `CMS_URL` | for the form | Backend address; enquiries are saved to the admin panel's Leads |
+| `SITE_API_KEY` | for the form | Same value as `SITE_API_KEY` in `server/.env` |
 
-Without the three form variables, `/api/contact` validates the enquiry and then returns `503` with a message telling visitors to email or call. It never pretends a message was sent.
+Enquiries go only to the backend (admin panel → Leads); nothing is emailed. Without both variables, `/api/contact` validates the enquiry and then returns `503` with a "please try again" message. It never pretends a message was sent.
 
 ## Admin panel & backend (`server/` + `admin/`)
 

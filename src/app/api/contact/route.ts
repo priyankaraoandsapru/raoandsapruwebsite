@@ -25,48 +25,28 @@ export async function POST(request: Request) {
   const { data, errors } = validateEnquiry(body);
   if (!data) return json({ error: "Please correct the highlighted fields.", errors }, 422);
 
-  const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL, CMS_URL, SITE_API_KEY } = process.env;
-  const emailOn = !!(RESEND_API_KEY && CONTACT_TO_EMAIL && CONTACT_FROM_EMAIL);
-  const leadsOn = !!(CMS_URL && SITE_API_KEY);
-  if (!emailOn && !leadsOn) {
+  // Every enquiry goes to the admin panel's Leads, nowhere else.
+  const { CMS_URL, SITE_API_KEY } = process.env;
+  if (!CMS_URL || !SITE_API_KEY) {
     // Never pretend a message was delivered.
-    console.error("Contact form: neither email delivery nor the admin leads API is configured (see README).");
-    return json({ error: "Online enquiries are not available yet. Please email or call us directly." }, 503);
+    console.error("Contact form: CMS_URL and SITE_API_KEY must be set to save enquiries (see README).");
+    return json({ error: "Sorry, we couldn't send your message right now. Please try again in a little while." }, 503);
   }
 
-  // Saved to the admin panel's Leads and/or emailed; delivered if either configured channel succeeds.
-  const saveLead = async () => {
-    try {
-      const r = await fetch(`${CMS_URL!.replace(/\/$/, "")}/api/leads`, {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-site-key": SITE_API_KEY! },
-        body: JSON.stringify({ name: data.name, email: data.email, phone: data.phone, type: data.type, message: data.message }),
-        signal: AbortSignal.timeout(10000),
-      });
-      if (!r.ok) console.error("Contact form: saving lead failed", r.status);
-      return r.ok;
-    } catch (e) {
-      console.error("Contact form: leads API unreachable", e);
-      return false;
-    }
-  };
-  const sendEmail = async () => {
-    const res = await fetch("https://api.resend.com/emails", {
+  try {
+    const r = await fetch(`${CMS_URL.replace(/\/$/, "")}/api/leads`, {
       method: "POST",
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: CONTACT_FROM_EMAIL,
-        to: CONTACT_TO_EMAIL!.split(",").map((s) => s.trim()),
-        reply_to: data.email,
-        subject: `Website enquiry: ${data.type} from ${data.name}`,
-        text: [`Name: ${data.name}`, `Email: ${data.email}`, `Phone: ${data.phone || "-"}`, `Enquiry type: ${data.type}`, "", data.message].join("\n"),
-      }),
-    }).catch(() => null);
-    if (!res?.ok) console.error("Contact form: email delivery failed", res?.status, await res?.text());
-    return !!res?.ok;
-  };
-
-  const [saved, sent] = await Promise.all([leadsOn ? saveLead() : false, emailOn ? sendEmail() : false]);
-  if (!saved && !sent) return json({ error: "We couldn't send your message. Please try again or email us directly." }, 502);
+      headers: { "content-type": "application/json", "x-site-key": SITE_API_KEY },
+      body: JSON.stringify({ name: data.name, email: data.email, phone: data.phone, type: data.type, message: data.message }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!r.ok) {
+      console.error("Contact form: saving lead failed", r.status);
+      return json({ error: "Sorry, we couldn't send your message right now. Please try again in a little while." }, 502);
+    }
+  } catch (e) {
+    console.error("Contact form: leads API unreachable", e);
+    return json({ error: "Sorry, we couldn't send your message right now. Please try again in a little while." }, 502);
+  }
   return json({ ok: true }, 200);
 }

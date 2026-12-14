@@ -43,7 +43,8 @@ export async function POST(request: Request) {
   } catch {
     return json({ error: "Invalid request." }, 400);
   }
-  if (!Array.isArray(messages) || !messages.length || messages.length > MAX_MESSAGES || JSON.stringify(messages).length > MAX_CHARS) {
+  if (!Array.isArray(messages) || !messages.length) return json({ error: "Invalid request." }, 400);
+  if (messages.length > MAX_MESSAGES || JSON.stringify(messages).length > MAX_CHARS) {
     return json({ error: "That conversation is too long. Please start a new chat." }, 413);
   }
   // Needs a Gemini key, an AI Gateway key, or Vercel (whose gateway authenticates with the per-request OIDC token).

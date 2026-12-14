@@ -72,7 +72,7 @@ export function EnquiryForm() {
       // conversion events for Meta Pixel and Google Analytics (no-ops when they aren't installed)
       window.fbq?.("track", "Lead", { content_category: v.data?.type });
       window.gtag?.("event", "generate_lead", { enquiry_type: v.data?.type });
-      setMessage("Thank you. Your enquiry has been sent and we'll be in touch soon.");
+      setMessage("Message sent. Our team will contact you soon.");
       form.reset();
     } catch (err) {
       setStatus("error");

@@ -19,7 +19,7 @@ const CO = "Rao And Sapru Films Pvt.Ltd";
 
 // Text of the old raoandsapru.com privacy policy, verbatim apart from: the two missing email addresses
 // ("raoandsapru.com" and "[insert email address here]") filled in, "you accepts" → "you accept",
-// and section 07, added because the new site sends enquiries by email and chat messages to an AI service.
+// and section 07, added because the new site stores enquiries in its admin system and sends chat messages to an AI service.
 const sections: { title: string; body: ReactNode[]; list?: ReactNode[]; after?: ReactNode[]; added?: boolean }[] = [
   {
     title: "Legal Disclaimer",
@@ -80,7 +80,7 @@ const sections: { title: string; body: ReactNode[]; list?: ReactNode[]; after?: 
     title: "Enquiry Form & AI Chat",
     added: true,
     body: [
-      "Messages sent through the enquiry form (your name, email, optional phone number, enquiry type and message) are delivered to us by email through our email delivery provider, and are used only to reply to your enquiry.",
+      "Messages sent through the enquiry form (your name, email, optional phone number, enquiry type and message) are stored securely in our website's admin system, seen only by our team, and used only to reply to your enquiry.",
       "When you use “Chat with Rao & Sapru AI”, the messages you type are sent through Vercel’s AI Gateway to an AI model provider to generate a reply. We do not store chat conversations. Please do not share sensitive personal information in the chat.",
       "To prevent abuse, the website briefly keeps your IP address in memory to limit how many enquiries and chat messages can be sent in a short time.",
       ...(process.env.NEXT_PUBLIC_GA_ID
