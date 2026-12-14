@@ -8,14 +8,11 @@ import type { Img, Project } from "./projects";
 import type { Talent } from "./talent";
 
 export type Image = Partial<Img> & { src: string };
-type CmsPerson = { name: string; photo?: Image; photoSource?: string; bio?: string; since?: number; instagram?: string; wikipedia?: string };
 
 export type Cms = Partial<{
   projects: Project[];
   talent: Talent[];
   actors: { name: string; gender?: string; photo?: Image; photoSource?: string; bio?: string; since?: number; instagram?: string; wikipedia?: string }[];
-  lyricists: CmsPerson[];
-  composers: CmsPerson[];
   team: { name: string; role: string; summary: string; bio?: string; portrait: Img; imdb?: string; instagram?: string; linkedin?: string }[];
   socials: { label: string; href: string; name?: string; icon?: Image; color?: string }[];
   awards: { award: string; body: string; year: number; work: string }[];

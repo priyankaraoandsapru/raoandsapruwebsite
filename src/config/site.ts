@@ -20,7 +20,7 @@ export type NewRelease = {
   youtubeId: string;
   title: string;
   previous?: { title: string; youtubeId: string }[]; // left of the big player: earlier releases
-  promoImages?: { src: string; alt?: string }[]; // right of the big player (empty = frames from the video)
+  more?: { title: string; youtubeId: string }[]; // right of the big player
 };
 
 export type Division = "films" | "music" | "talents";
@@ -41,10 +41,8 @@ const music = [
   { href: "/music/journey", label: "Journey" },
 ];
 const talents = [
-  { href: "/talents/actors", label: "Actors" },
-  { href: "/talents/singers", label: "Singers" },
-  { href: "/talents/lyricists", label: "Lyric Writers" },
-  { href: "/talents/composers", label: "Composers" },
+  { href: "/artists/actors", label: "Actors" },
+  { href: "/artists/singers", label: "Singers" },
 ];
 
 // Header menus: inside a division the header shows its own pages; the home menu links the three divisions and
@@ -53,7 +51,7 @@ export const divisionNav: Record<Division, NavItem[]> = { films, music, talents 
 export const homeNav = (divisionLinks: NavLink[]): NavItem[] => [
   { href: "/films", label: "Rao & Sapru Films" },
   { href: "/music", label: "RSF Music" },
-  { href: "/talents", label: "RSF Talents" },
+  { href: "/artists", label: "RSF Artists" },
   { href: "/divisions", label: "Divisions", children: divisionLinks },
   { href: "/contact", label: "Contact Us" },
 ];
@@ -62,7 +60,7 @@ export const homeNav = (divisionLinks: NavLink[]): NavItem[] => [
 export const footerNav = [
   { title: "Rao & Sapru Films", href: "/films", links: films },
   { title: "RSF Music", href: "/music", links: music },
-  { title: "RSF Talents", href: "/talents", links: talents },
+  { title: "RSF Artists", href: "/artists", links: talents },
 ];
 
 

@@ -20,7 +20,7 @@ export type CompanyDivision = {
   contactEmail?: boolean; // show the general enquiries address under Point of Contact
   footnote?: { text: string; strong: string; href: string }; // centred "for more on X, click here" line
   filmSets?: { title: string; slugs: string[] }[]; // project slugs from data/projects
-  talent?: boolean; // "Our Talent" grid of the RSF Talents roster
+  talent?: boolean; // "Our Artists" grid of the singers
   socials?: boolean; // "Connect with us" row
   heroLogo?: string; // logo + label badge over the hero photo
   heroHeadline?: { kicker: string; heading: string }; // show-style hero: big headline instead of the title bar

@@ -17,7 +17,7 @@ const YEAR = new Date().getFullYear();
 export function TalentDetail({ person: p, others }: { person: Person; others: Person[] }) {
   const isSinger = p.kind === "singer";
   const k = kinds[p.kind];
-  const base = `/talents/${k.path}`;
+  const base = `/artists/${k.path}`;
   const handle = p.instagram?.match(/instagram\.com\/([^/?]+)/)?.[1];
 
   return (
@@ -54,9 +54,9 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
 
           <div>
             <nav aria-label="Breadcrumb" className={s.crumbs}>
-              <Link href="/talents">RSF Talents</Link> <span aria-hidden="true">/</span> <Link href={base}>{k.title}</Link>
+              <Link href="/artists">RSF Artists</Link> <span aria-hidden="true">/</span> <Link href={base}>{k.title}</Link>
             </nav>
-            <p className="eyebrow">{isSinger ? "Singer · RSF Music" : `${k.one} · In our films & music`}</p>
+            <p className="eyebrow">{isSinger ? "Singer · RSF Music" : `${p.gender === "female" ? "Actress" : k.one} · In our films & music`}</p>
             <h1 className={"display display--detail"}>{p.name}</h1>
 
             <dl className={s.facts}>
@@ -129,7 +129,7 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
       </header>
 
       {/* Dark → ivory: fly through the "I" of SHINES into the bio. */}
-      <TextZoom lines={["Real", "Talent", "Sh[i]nes"]} color="#f5f1e9" />
+      <TextZoom lines={["Real", "Artists", "Sh[i]ne"]} color="#f5f1e9" />
       <section className="section section--ivory" aria-labelledby="about">
         <div className={`container ${s.about}`}>
           <div>
@@ -177,7 +177,7 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
         <section className="container section" aria-labelledby="more-title">
           <p className="eyebrow">{isSinger ? "RSF Music roster" : `More ${k.title.toLowerCase()}`}</p>
           <h2 id="more-title" className="h2">
-            More talent
+            More artists
           </h2>
           <TalentGrid people={others} />
         </section>
@@ -201,7 +201,7 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
             {
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "RSF Talents", item: `${site.url}/talents` },
+                { "@type": "ListItem", position: 1, name: "RSF Talents", item: `${site.url}/artists` },
                 { "@type": "ListItem", position: 2, name: k.title, item: `${site.url}${base}` },
                 { "@type": "ListItem", position: 3, name: p.name, item: `${site.url}${base}/${p.slug}` },
               ],

@@ -6,7 +6,7 @@ import { genres } from "@/data/projects";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { divisions, projects, peopleOf, stories } = await getData();
-  const pages = ["", "/films", "/music", "/films/cast", "/films/journey", "/music/journey", ...genres.map((g) => `/music/${g.slug}`), "/talents", ...Object.values(kinds).map((k) => `/talents/${k.path}`), "/commercials", "/work", "/about", "/journey", "/services", "/divisions", ...divisions.map((d) => `/divisions/${d.slug}`), "/contact", "/privacy"];
+  const pages = ["", "/films", "/music", "/films/cast", "/films/journey", "/music/journey", ...genres.map((g) => `/music/${g.slug}`), "/artists", ...Object.values(kinds).map((k) => `/artists/${k.path}`), "/commercials", "/work", "/about", "/journey", "/services", "/divisions", ...divisions.map((d) => `/divisions/${d.slug}`), "/contact", "/privacy"];
   return [
     ...pages.map((p) => ({ url: `${site.url}${p}` })),
     ...projects.map((p) => ({ url: `${site.url}/work/${p.slug}` })),

@@ -23,7 +23,7 @@ export async function CastGrid({ names }: { names: string[] }) {
         return (
           <li key={n}>
             <Reveal delay={(i % 4) * 0.08}>
-              <Link href={`/talents/actors/${slug}`} className={s.link}>
+              <Link href={`/artists/actors/${slug}`} className={s.link}>
               <Tilt max={8}>
                 <figure className={s.card}>
                   <span className={s.portrait}>

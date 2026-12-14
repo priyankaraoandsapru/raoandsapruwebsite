@@ -11,7 +11,7 @@ import { EnquiryButton } from "./Enquiry";
 const KEY = "rsf-division";
 const noop = () => () => {};
 
-// Which menu to show: Films, Music or Talents inside those sections; on shared pages (About, a story…) the one
+// Which menu to show: Films, Music or Artists inside those sections; on shared pages (About, a story…) the one
 // the visitor last came from, remembered for the tab's session.
 function useDivision(pathname: string): Division | null {
   const fromRoute: Division | null =
@@ -19,7 +19,7 @@ function useDivision(pathname: string): Division | null {
       ? "films"
       : pathname.startsWith("/music")
         ? "music"
-        : pathname.startsWith("/talents")
+        : pathname.startsWith("/artists")
           ? "talents"
           : null;
   const stored = useSyncExternalStore(noop, () => sessionStorage.getItem(KEY) as Division | null, () => null);
@@ -93,7 +93,7 @@ export function Header({ divisionLinks }: { divisionLinks: NavLink[] }) {
               <Image src={site.logo.src} alt="" fill sizes="48px" style={{ objectFit: "contain" }} preload />
             </Box>
             <Text as="span" fontFamily="heading" fontSize={{ base: "md", sm: "lg", xl: "xl" }} letterSpacing={{ base: "0.1em", sm: "0.18em" }} whiteSpace="nowrap" color="ivory">
-              {division === "music" ? "RSF MUSIC" : division === "talents" ? "RSF TALENTS" : "RAO & SAPRU FILMS"}
+              {division === "music" ? "RSF MUSIC" : division === "talents" ? "RSF ARTISTS" : "RAO & SAPRU FILMS"}
             </Text>
           </NextLink>
         </Flex>

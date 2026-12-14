@@ -5,25 +5,25 @@ import { getData } from "@/data/getData";
 import { kinds, type Kind } from "@/data/people";
 
 export const metadata: Metadata = {
-  title: "RSF Talents: Actors, Singers, Lyric Writers & Composers",
-  description: "RSF Talents by Rao & Sapru Films: the actors, singers, lyric writers and composers behind their films and music.",
-  alternates: { canonical: "/talents" },
+  title: "RSF Artists: Actors, Actresses & Singers",
+  description: "RSF Artists by Rao & Sapru Films: the actors, actresses and singers behind their films and music.",
+  alternates: { canonical: "/artists" },
 };
 
-const order: Kind[] = ["actor", "singer", "lyricist", "composer"];
+const order: Kind[] = ["actor", "singer"];
 
-export default async function TalentsPage() {
+export default async function ArtistsPage() {
   const { peopleOf, talentIntro } = await getData();
   return (
     <div className="container page-top section">
-      <p className="eyebrow">RSF Talents</p>
-      <h1 className="display">Our Talents</h1>
+      <p className="eyebrow">RSF Artists</p>
+      <h1 className="display">Our Artists</h1>
       <p className="lead">{talentIntro}</p>
       <hr className="rule" />
       {order.map((k) => (
         <section key={k} className="section" aria-labelledby={`t-${k}`} style={{ paddingTop: 0 }}>
           <h2 id={`t-${k}`} className="h2">
-            <Link href={`/talents/${kinds[k].path}`} style={{ textDecoration: "none", color: "inherit" }}>
+            <Link href={`/artists/${kinds[k].path}`} style={{ textDecoration: "none", color: "inherit" }}>
               {kinds[k].title} <span style={{ color: "var(--gold)" }}>→</span>
             </Link>
           </h2>

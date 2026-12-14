@@ -54,11 +54,10 @@
   transform-origin: 50% 100%;
 }
 .word:last-child {
-  font-style: italic;
   color: var(--gold);
 }
 
-/* earlier releases | big player | promo images */
+/* earlier releases | big player | more releases */
 .stage {
   width: min(96vw, 1800px);
   display: grid;
@@ -99,7 +98,7 @@
   gap: clamp(0.75rem, 1.4vw, 1.5rem);
 }
 @media (max-width: 899px) {
-  /* phones/tablets: the big player first, then earlier releases and promos side by side */
+  /* phones/tablets: the big player first, then the release lists side by side */
   .screen {
     order: -1;
   }
@@ -107,8 +106,7 @@
     grid-template-columns: 1fr 1fr;
   }
 }
-.thumb,
-.promo {
+.thumb {
   position: relative;
   display: block;
   width: 100%;
@@ -124,8 +122,7 @@
   color: var(--ivory);
   transition: border-color 0.4s, transform 0.5s var(--ease);
 }
-.thumb img,
-.promo img {
+.thumb img {
   object-fit: cover;
   transition: transform 1s var(--ease), filter 0.5s;
 }
@@ -142,9 +139,6 @@
 .thumb:focus-visible img {
   transform: scale(1.06);
   filter: brightness(0.8);
-}
-.promo:hover img {
-  transform: scale(1.06);
 }
 .play {
   position: absolute;

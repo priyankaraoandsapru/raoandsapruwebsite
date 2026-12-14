@@ -15,15 +15,14 @@ const subscribe = (cb: () => void) => {
 };
 
 // Home hero: brand line, "Our New Releases", the new release playing (muted autoplay) in the centre,
-// earlier releases on the left (click to play them in the centre) and promo images on the right.
+// more releases on both sides: click one to play it in the centre.
 export function ReleaseHero({ release }: { release: NewRelease }) {
-  const { youtubeId, title, previous = [], promoImages = [] } = release;
+  const { youtubeId, title, previous = [], more = [] } = release;
   const [current, setCurrent] = useState({ id: youtubeId, title, sound: false });
   // reduced motion: no autoplay, the poster + play button instead
   const reduce = useSyncExternalStore(subscribe, () => matchMedia(REDUCE).matches, () => false);
-  const promos = promoImages.length
-    ? promoImages.slice(0, 2)
-    : [1, 2].map((n) => ({ src: `https://i.ytimg.com/vi/${youtubeId}/maxres${n}.jpg`, alt: `Still from ${title}` }));
+  // right side: the admin's "more releases", else the next two earlier releases
+  const right = (more.length ? more : previous.slice(2)).slice(0, 2);
   const root = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -40,6 +39,28 @@ export function ReleaseHero({ release }: { release: NewRelease }) {
     return () => mm.revert();
   }, []);
 
+  const thumb = (v: { title: string; youtubeId: string }, side: "left" | "right") => (
+    <li key={v.youtubeId} data-side={side}>
+      <button
+        type="button"
+        className={s.thumb}
+        aria-pressed={current.id === v.youtubeId}
+        onClick={() => setCurrent({ id: v.youtubeId, title: v.title, sound: true })}
+      >
+        <Image src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} alt="" fill sizes="(min-width: 1024px) 16vw, 45vw" />
+        <span className={s.play} aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M8 5.5v13l10.5-6.5z" />
+          </svg>
+        </span>
+        <span className={s.thumbTitle}>
+          <span className="sr-only">Play </span>
+          {v.title}
+        </span>
+      </button>
+    </li>
+  );
+
   const autoplaySrc = (id: string, sound: boolean) =>
     `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1${sound ? "" : `&mute=1&loop=1&playlist=${id}`}`;
 
@@ -49,7 +70,7 @@ export function ReleaseHero({ release }: { release: NewRelease }) {
         <p className={s.brand} data-fade>
           <span className={s.brandName}>Rao &amp; Sapru</span>
           <span className={s.brandLine}>
-            Films <span aria-hidden="true">·</span> Music <span aria-hidden="true">·</span> Talents
+            Films <span aria-hidden="true">·</span> Music <span aria-hidden="true">·</span> Artists
           </span>
         </p>
         <h1 id="release-title" className={s.title}>
@@ -65,27 +86,7 @@ export function ReleaseHero({ release }: { release: NewRelease }) {
         <div className={s.stage}>
           {/* earlier releases: play in the big player */}
           <ul className={`${s.side} ${s.left}`} aria-label="Earlier releases">
-            {previous.slice(0, 2).map((v) => (
-              <li key={v.youtubeId} data-side="left">
-                <button
-                  type="button"
-                  className={s.thumb}
-                  aria-pressed={current.id === v.youtubeId}
-                  onClick={() => setCurrent({ id: v.youtubeId, title: v.title, sound: true })}
-                >
-                  <Image src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} alt="" fill sizes="(min-width: 1024px) 16vw, 45vw" />
-                  <span className={s.play} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                      <path d="M8 5.5v13l10.5-6.5z" />
-                    </svg>
-                  </span>
-                  <span className={s.thumbTitle}>
-                    <span className="sr-only">Play </span>
-                    {v.title}
-                  </span>
-                </button>
-              </li>
-            ))}
+            {previous.slice(0, 2).map((v) => thumb(v, "left"))}
           </ul>
 
           <div className={s.screen} data-screen>
@@ -104,15 +105,9 @@ export function ReleaseHero({ release }: { release: NewRelease }) {
             )}
           </div>
 
-          {/* promo images of the new release */}
-          <ul className={`${s.side} ${s.right}`} aria-label="Promo images">
-            {promos.map((img) => (
-              <li key={img.src} data-side="right">
-                <span className={s.promo}>
-                  <Image src={img.src} alt={img.alt ?? ""} fill sizes="(min-width: 1024px) 16vw, 45vw" />
-                </span>
-              </li>
-            ))}
+          {/* more releases: play in the big player */}
+          <ul className={`${s.side} ${s.right}`} aria-label="More releases">
+            {right.map((v) => thumb(v, "right"))}
           </ul>
         </div>
         <p className={s.caption} data-fade>

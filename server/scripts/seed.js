@@ -45,13 +45,13 @@ for (const [type, value] of Object.entries(seed)) {
   }
   console.log(`${type}: ${ok}/${rows.length} added`);
 }
-// Actors, lyric writers and composers are their own lists (the website no longer adds people from credits):
+// Actors are their own list (the website no longer adds people from credits):
 // once, add an entry for everyone credited on a project who has none, so nobody disappears from the site.
 // It runs only once, so people deleted in the admin later stay deleted.
 const MIGRATION = { type: "_migration", "data.name": "people-from-credits" };
 if (!(await Item.exists(MIGRATION))) {
   const projects = await Item.find({ type: "projects" }).lean();
-  const credited = { actors: { roles: ["Cast"], split: /,/ }, lyricists: { roles: ["Lyrics"], split: /,| & | and / }, composers: { roles: ["Music", "Composer"], split: /,| & | and / } };
+  const credited = { actors: { roles: ["Cast"], split: /,/ } };
   for (const [type, { roles, split }] of Object.entries(credited)) {
     const names = projects.flatMap((p) => (p.data.credits ?? []).filter((c) => roles.includes(c.role)).flatMap((c) => c.name.split(split)));
     const have = new Set((await Item.find({ type }).lean()).map((i) => i.data.name));
@@ -65,5 +65,44 @@ if (!(await Item.exists(MIGRATION))) {
     console.log(`${type}: ${added} added from project credits`);
   }
   await Item.create({ type: "_migration", data: { name: "people-from-credits" } });
+}
+// "Talents" became "Artists" and the lyric writer / composer pages were removed: once, update the starting texts
+// that said otherwise. Only exact starting values change; anything edited in the admin is left alone.
+const RENAME = { type: "_migration", "data.name": "talents-to-artists" };
+if (!(await Item.exists(RENAME))) {
+  const swap = async (type, match, changes) => {
+    for (const item of await Item.find({ type, ...match })) {
+      let changed = false;
+      for (const [key, from, to] of changes) {
+        const v = item.data[key];
+        if (typeof v !== "string") continue;
+        const next = from instanceof RegExp || v.includes(from) ? v.replace(from, to) : v;
+        if (next !== v) {
+          item.data[key] = next;
+          changed = true;
+        }
+      }
+      if (changed) {
+        item.markModified("data");
+        await item.save();
+        console.log(`${type}: renamed Talents to Artists`);
+      }
+    }
+  };
+  await swap("homeCards", {}, [
+    ["talentsKicker", /^Actors · Singers · Writers$/, "Actors · Actresses · Singers"],
+    ["talentsName", /^RSF Talents$/, "RSF Artists"],
+    ["talentsLine", /^The actors, singers, lyric writers and composers behind our stories\.$/, "The actors, actresses and singers behind our stories."],
+  ]);
+  await swap("divisions", { "data.slug": "talent" }, [
+    ["slug", /^talent$/, "artists"],
+    ["title", /^RSF Talent$/, "RSF Artists"],
+    ["intro", /^Representing actors, singers, lyricists and composers\.$/, "Representing actors, actresses and singers."],
+    ["overview", "RSF Talent manages and develops artists across film and music: actors, singers, lyric writers and composers,", "RSF Artists manages and develops artists across film and music: actors, actresses and singers,"],
+    ["overview", "with the talent they are looking for", "with the artists they are looking for"],
+    ["contacts", "Talent Management", "Artist Management"],
+  ]);
+  await swap("companyInfo", {}, [["talentIntro", "our talent pool", "our roster"]]);
+  await Item.create({ type: "_migration", data: { name: "talents-to-artists" } });
 }
 await mongoose.disconnect();

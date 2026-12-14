@@ -86,34 +86,6 @@ export const contentTypes = {
       { key: "wikipedia", label: "Wikipedia URL", type: "url" },
     ],
   },
-  lyricists: {
-    label: "Lyric Writers",
-    help: "Profiles for the Talents pages. A project links here when the name matches its “Lyrics” credit.",
-    titleField: "name",
-    fields: [
-      { key: "name", label: "Name (as in Lyrics credits)", type: "text", required: true },
-      { key: "photo", label: "Photo", type: "image" },
-      { key: "photoSource", label: "Photo credit link (if required by its licence)", type: "url" },
-      { key: "bio", label: "Description", type: "textarea" },
-      { key: "since", label: "Experience (writing)", type: "number", experience: true, help: "The year they started (e.g. 2015) or the number of years (e.g. 5)." },
-      { key: "instagram", label: "Instagram URL", type: "url" },
-      { key: "wikipedia", label: "Wikipedia URL", type: "url" },
-    ],
-  },
-  composers: {
-    label: "Composers",
-    help: "Profiles for the Talents pages. A project links here when the name matches its “Music” credit.",
-    titleField: "name",
-    fields: [
-      { key: "name", label: "Name (as in Music credits)", type: "text", required: true },
-      { key: "photo", label: "Photo", type: "image" },
-      { key: "photoSource", label: "Photo credit link (if required by its licence)", type: "url" },
-      { key: "bio", label: "Description", type: "textarea" },
-      { key: "since", label: "Experience (composing)", type: "number", experience: true, help: "The year they started (e.g. 2015) or the number of years (e.g. 5)." },
-      { key: "instagram", label: "Instagram URL", type: "url" },
-      { key: "wikipedia", label: "Wikipedia URL", type: "url" },
-    ],
-  },
   team: {
     label: "Meet the Team",
     titleField: "name",
@@ -169,7 +141,10 @@ export const contentTypes = {
         { key: "title", label: "Title", type: "text", required: true },
         { key: "youtubeId", label: "YouTube URL", type: "youtube", required: true },
       ] },
-      { key: "promoImages", label: "Promo images (right side, first two shown; empty = frames from the video)", type: "images" },
+      { key: "more", label: "More releases (right side, first two shown; empty = the 3rd and 4th earlier releases)", type: "list", fields: [
+        { key: "title", label: "Title", type: "text", required: true },
+        { key: "youtubeId", label: "YouTube URL", type: "youtube", required: true },
+      ] },
     ],
   },
   divisions: {
@@ -223,7 +198,7 @@ export const contentTypes = {
         { key: "title", label: "Title", type: "text", required: true },
         { key: "slugs", label: "Project URL slugs, one per line", type: "textarea", required: true },
       ] },
-      { key: "talent", label: "Show the “Our Talent” grid of singers", type: "boolean" },
+      { key: "talent", label: "Show the “Our Artists” grid of singers", type: "boolean" },
       { key: "highlightsTitle", label: "Highlights: title", type: "text" },
       { key: "highlights", label: "Highlights (picture + text)", type: "list", fields: [
         { key: "image", label: "Picture", type: "image", required: true },
@@ -301,13 +276,13 @@ export const contentTypes = {
       { key: "aboutBody", label: "About page: intro", type: "textarea", required: true },
       { key: "aboutMore", label: "About page: second paragraph", type: "textarea" },
       { key: "journeyIntro", label: "Our Journey page: intro", type: "textarea" },
-      { key: "talentIntro", label: "RSF Talents pages: intro", type: "textarea" },
+      { key: "talentIntro", label: "RSF Artists pages: intro", type: "textarea" },
     ],
   },
   homeCards: {
     label: "Home Page Cards",
     singleton: true,
-    help: "The three big cards under the new release video: Films, Music and Talents.",
+    help: "The three big cards under the new release video: Films, Music and Artists.",
     titleField: "filmsName",
     fields: [
       { key: "filmsKicker", label: "Films card: small label", type: "text", required: true },
@@ -318,10 +293,10 @@ export const contentTypes = {
       { key: "musicName", label: "Music card: title", type: "text", required: true },
       { key: "musicLine", label: "Music card: text", type: "textarea", required: true, max: 300 },
       { key: "musicImage", label: "Music card: image", type: "image", required: true },
-      { key: "talentsKicker", label: "Talents card: small label", type: "text" },
-      { key: "talentsName", label: "Talents card: title", type: "text" },
-      { key: "talentsLine", label: "Talents card: text", type: "textarea", max: 300 },
-      { key: "talentsImage", label: "Talents card: image", type: "image" },
+      { key: "talentsKicker", label: "Artists card: small label", type: "text" },
+      { key: "talentsName", label: "Artists card: title", type: "text" },
+      { key: "talentsLine", label: "Artists card: text", type: "textarea", max: 300 },
+      { key: "talentsImage", label: "Artists card: image", type: "image" },
     ],
   },
 };
@@ -334,7 +309,7 @@ export const sections = [
     title: "Home Page",
     items: [
       { id: "newRelease", label: "New Release Videos", type: "newRelease" },
-      { id: "homeCards", label: "Films / Music / Talents Cards", type: "homeCards" },
+      { id: "homeCards", label: "Films / Music / Artists Cards", type: "homeCards" },
       { id: "promos", label: "Promo Videos", type: "projects", filter: { category: ["promo"] } },
     ],
   },
@@ -358,12 +333,10 @@ export const sections = [
     ],
   },
   {
-    title: "Talents",
+    title: "Artists",
     items: [
       { id: "actors", label: "Actors & Actresses", type: "actors" },
       { id: "singers", label: "Singers", type: "talent" },
-      { id: "lyricists", label: "Lyric Writers", type: "lyricists" },
-      { id: "composers", label: "Composers", type: "composers" },
     ],
   },
   {

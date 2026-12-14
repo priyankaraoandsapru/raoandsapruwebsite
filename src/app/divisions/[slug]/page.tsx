@@ -249,10 +249,10 @@ export default async function DivisionPage({
 
       {d.talent && (
         <section className="section container">
-          <h2 className={s.secTitle}>Our Talent</h2>
+          <h2 className={s.secTitle}>Our Artists</h2>
           <TalentGrid people={roster.slice(0, 8)} />
           <p className={s.center}>
-            <NextLink className="btn btn--ghost" href="/talents">
+            <NextLink className="btn btn--ghost" href="/artists">
               All RSF Talents
             </NextLink>
           </p>

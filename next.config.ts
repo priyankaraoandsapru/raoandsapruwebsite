@@ -2,6 +2,13 @@ import type { NextConfig } from "next";
 
 // Legacy raoandsapru.com URLs → new routes (see docs/SEO_REDIRECTS.md for the full map and open items).
 const legacy: [string, string][] = [
+  // Talents became Artists; the lyric writer and composer pages were removed
+  ["/talents/lyricists/:path*", "/artists"],
+  ["/talents/composers/:path*", "/artists"],
+  ["/artists/lyricists/:path*", "/artists"],
+  ["/artists/composers/:path*", "/artists"],
+  ["/talents/:path*", "/artists/:path*"],
+  ["/divisions/talent", "/divisions/artists"],
   ["/bio", "/about"],
   ["/about-3", "/about"],
   ["/team-3-1", "/work?category=feature-films"],

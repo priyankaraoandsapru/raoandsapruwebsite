@@ -1429,6 +1429,16 @@
     "title": "Dagabaaz Re · Dabangg 2",
     "youtubeId": "0KozfDYK1EU"
    }
+  ],
+  "more": [
+   {
+    "title": "Naina Lade Ke · Dabangg 3",
+    "youtubeId": "33kMv2VsD2c"
+   },
+   {
+    "title": "Dagabaaz Re · Dabangg 2",
+    "youtubeId": "0KozfDYK1EU"
+   }
   ]
  },
  "divisions": [
@@ -1873,17 +1883,17 @@
    "hideContactButton": true
   },
   {
-   "title": "RSF Talent",
-   "slug": "talent",
+   "title": "RSF Artists",
+   "slug": "artists",
    "image": {
     "src": "/samples/founder-story.jpg",
     "alt": "",
     "width": 1600,
     "height": 900
    },
-   "intro": "Representing actors, singers, lyricists and composers.",
-   "overview": "RSF Talent manages and develops artists across film and music: actors, singers, lyric writers and composers, from first break to established careers.\n\nWe find the right projects, endorsements and appearances for each artist, and connect producers and brands with the talent they are looking for.",
-   "contacts": "Head – Talent Management (to be confirmed)",
+   "intro": "Representing actors, actresses and singers.",
+   "overview": "RSF Artists manages and develops artists across film and music: actors, actresses and singers, from first break to established careers.\n\nWe find the right projects, endorsements and appearances for each artist, and connect producers and brands with the artists they are looking for.",
+   "contacts": "Head – Artist Management (to be confirmed)",
    "services": "Artist management\nCasting\nEndorsements\nAppearances",
    "socials": true,
    "heroGrid": "talent",
@@ -2616,7 +2626,7 @@
   "aboutBody": "Rao & Sapru Films Pvt. Ltd. is a media company co-founded by Radhika Rao & Vinay Sapru, specialising in writing, directing and producing movies, TV series, advertising films (TVCs), music videos and live events. It has produced and/or directed 4 feature films and over 200 songs, song videos, TV commercials, events and multi-camera shoots.",
   "aboutMore": "The founder team is a rare mix of top-end media and financial talent, with consistency in their creative endeavours: an end-to-end media production house that spans the entire spectrum from content creation to content production to content aggregation.",
   "journeyIntro": "Dive into the inspiring journey of visionary directors Radhika Rao and Vinay Sapru through a collection of thoughtfully written blogs. Celebrating their exceptional body of work—from iconic films and chart-topping songs to breathtaking live events and promos—these writings offer a glimpse into their creative genius and the lasting impact they’ve made on the world of entertainment. Explore their stories, achievements, and the artistry that defines their legacy.",
-  "talentIntro": "At Rao & Sapru Films, we represent a carefully curated roster of male and female actors and singers across devotional, pop, and cinematic formats. From powerful screen performers with commanding presence to versatile vocalists and multi-hyphenate artists who act, sing, and perform live, our talent pool reflects both emerging promise and established excellence. Through a 360° development approach—spanning content creation, music production, visual storytelling, and brand positioning—we don’t just manage artists; we build enduring, scalable artistic identities."
+  "talentIntro": "At Rao & Sapru Films, we represent a carefully curated roster of male and female actors and singers across devotional, pop, and cinematic formats. From powerful screen performers with commanding presence to versatile vocalists and multi-hyphenate artists who act, sing, and perform live, our roster reflects both emerging promise and established excellence. Through a 360° development approach—spanning content creation, music production, visual storytelling, and brand positioning—we don’t just manage artists; we build enduring, scalable artistic identities."
  },
  "homeCards": {
   "filmsKicker": "Feature films",
@@ -2637,9 +2647,9 @@
    "width": 1280,
    "height": 720
   },
-  "talentsKicker": "Actors · Singers · Writers",
-  "talentsName": "RSF Talents",
-  "talentsLine": "The actors, singers, lyric writers and composers behind our stories.",
+  "talentsKicker": "Actors · Actresses · Singers",
+  "talentsName": "RSF Artists",
+  "talentsLine": "The actors, actresses and singers behind our stories.",
   "talentsImage": {
    "src": "/talent/shreya-awasthi.webp",
    "alt": "",

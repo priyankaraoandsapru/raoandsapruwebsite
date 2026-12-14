@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { kinds, personUrl, type Person } from "@/data/people";
+import { personUrl, type Person } from "@/data/people";
 import { Reveal } from "./Reveal";
 import { Tilt } from "./Tilt";
 import s from "./TalentGrid.module.css";
@@ -12,7 +12,10 @@ const initials = (name: string) =>
     .slice(0, 2)
     .join("");
 
-// Portrait cards linking to each person's talent page.
+const label = (p: Person) =>
+  p.kind === "singer" ? "Singer" : `${p.gender === "female" ? "Actress" : "Actor"} · ${p.work.length} ${p.work.length === 1 ? "project" : "projects"} with us`;
+
+// Portrait cards linking to each artist's page; the name sits below the photo, never on it.
 export function TalentGrid({ people }: { people: Person[] }) {
   return (
     <ul className={s.grid}>
@@ -29,12 +32,12 @@ export function TalentGrid({ people }: { people: Person[] }) {
                       {initials(p.name)}
                     </span>
                   )}
-                  <span className={s.meta} data-depth>
-                    <span className={s.kind}>{p.kind === "singer" ? "Singer" : `${kinds[p.kind].one} · ${p.work.length} ${p.work.length === 1 ? "project" : "projects"} with us`}</span>
-                    <span className={s.name}>{p.name}</span>
-                  </span>
                 </span>
               </Tilt>
+              <span className={s.meta}>
+                <span className={s.name}>{p.name}</span>
+                <span className={s.kind}>{label(p)}</span>
+              </span>
             </Link>
           </Reveal>
         </li>
