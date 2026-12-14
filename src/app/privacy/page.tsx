@@ -1,7 +1,8 @@
 import { CardBody, CardRoot, Heading, Link, Stack, Text } from "@chakra-ui/react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { contact, site } from "@/config/site";
+import { site } from "@/config/site";
+import { getData } from "@/data/getData";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -9,8 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const email = contact.emails[0].address;
-const mail = (
+const mailLink = (email: string) => (
   <Link href={`mailto:${email}`} color="gold">
     {email}
   </Link>
@@ -20,7 +20,7 @@ const CO = "Rao And Sapru Films Pvt.Ltd";
 // Text of the old raoandsapru.com privacy policy, verbatim apart from: the two missing email addresses
 // ("raoandsapru.com" and "[insert email address here]") filled in, "you accepts" → "you accept",
 // and section 07, added because the new site stores enquiries in its admin system and sends chat messages to an AI service.
-const sections: { title: string; body: ReactNode[]; list?: ReactNode[]; after?: ReactNode[]; added?: boolean }[] = [
+const sectionsFor = (mail: ReactNode): { title: string; body: ReactNode[]; list?: ReactNode[]; after?: ReactNode[]; added?: boolean }[] => [
   {
     title: "Legal Disclaimer",
     body: [
@@ -117,7 +117,8 @@ const sections: { title: string; body: ReactNode[]; list?: ReactNode[]; after?: 
 
 const para = { color: "ivoryMuted", m: "0", lineHeight: "1.75" } as const;
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const sections = sectionsFor(mailLink((await getData()).contact.email));
   return (
     <div className="container page-top section" style={{ maxWidth: "900px" }}>
       <p className="eyebrow">Legal</p>

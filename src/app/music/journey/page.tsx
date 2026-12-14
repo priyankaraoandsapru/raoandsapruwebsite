@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JourneyList } from "@/components/JourneyList";
+import { getData } from "@/data/getData";
 import { storiesFor } from "@/data/journey";
 
 export const metadata: Metadata = {
@@ -8,8 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/music/journey" },
 };
 
-export default function MusicJourneyPage() {
-  const list = storiesFor("music");
+export default async function MusicJourneyPage() {
+  const list = storiesFor((await getData()).stories, "music");
   return (
     <div className="container page-top section">
       <p className="eyebrow">RSF Music · Our journey</p>

@@ -1,13 +1,13 @@
 // Content edited in the admin panel. The site fetches it while running (getCms, cached under the "cms" tag) and
 // the admin's Publish button clears that cache (/api/revalidate), so edits show in seconds without a rebuild.
 // cms.json (pulled before each build, scripts/pull-content.mjs) is only the fallback when the API can't be reached.
-// Each data file uses these values when present and its built-in content otherwise ({} = nothing pulled yet).
+// All content comes from here: the website has no built-in copy (the admin's starting data is server/seed/content.json).
 import { cacheLife, cacheTag } from "next/cache";
 import raw from "./cms.json";
 import type { Img, Project } from "./projects";
 import type { Talent } from "./talent";
 
-type Image = Partial<Img> & { src: string };
+export type Image = Partial<Img> & { src: string };
 type CmsPerson = { name: string; photo?: Image; photoSource?: string; bio?: string; since?: number; instagram?: string; wikipedia?: string };
 
 export type Cms = Partial<{
@@ -22,6 +22,19 @@ export type Cms = Partial<{
   timeline: { year: number; text: string }[];
   newRelease: { youtubeId: string; title: string; previous?: { title: string; youtubeId: string }[]; promoImages?: Image[] } | null;
   divisions: CmsDivision[];
+  services: { title: string; id: string; body: string; detail: string; deliverables?: string; image: Img }[];
+  journey: { title: string; slug: string; showOn: "both" | "films" | "music"; image: Img; body: string }[];
+  companyInfo: {
+    showContacts?: boolean;
+    phones?: { number: string }[];
+    emails?: { label: string; address: string }[];
+    address?: string;
+    aboutHeading: string;
+    aboutBody: string;
+    aboutMore?: string;
+    journeyIntro?: string;
+    talentIntro?: string;
+  } | null;
   homeCards: {
     filmsKicker: string;
     filmsName: string;
@@ -57,6 +70,38 @@ export type CmsDivision = {
   linkNote?: string;
   galleryTitle?: string;
   gallery?: Image[];
+  heroFilms?: string; // project slugs, one per line
+  heroGrid?: "catalogue" | "talent";
+  heroKicker?: string;
+  heroHeading?: string;
+  subnav?: boolean;
+  overviewTitle?: string;
+  hideOverviewTitle?: boolean;
+  readMore?: number;
+  hidePointOfContact?: boolean;
+  footnoteText?: string;
+  footnoteLink?: string;
+  footnoteUrl?: string;
+  notices?: { title: string; text: string; buttonLabel?: string; buttonUrl?: string }[];
+  filmSets?: { title: string; slugs: string }[];
+  talent?: boolean;
+  highlightsTitle?: string;
+  highlights?: { image: Image; text: string }[];
+  officesTitle?: string;
+  offices?: { name: string; lines: string }[];
+  facilitiesTitle?: string;
+  facilities?: { name: string; detail: string; image?: Image }[];
+  photosTitle?: string;
+  photos?: Image[];
+  bannerTitle?: string;
+  bannerImage?: Image;
+  bannerHeading?: string;
+  bannerText?: string;
+  stepsTitle?: string;
+  stepsIntro?: string;
+  steps?: { title: string; text: string }[];
+  testimonials?: boolean;
+  noCta?: boolean;
 };
 
 const snapshot = raw as Cms;
@@ -85,7 +130,7 @@ export async function getCms(): Promise<Cms> {
     const content = abs(await res.json()) as Cms;
     if (!Array.isArray(content.talent)) throw new Error("unexpected response");
     // fields the site's types require
-    content.projects = content.projects?.map((p) => ({ ...p, gallery: p.gallery ?? [], credits: p.credits ?? [], verified: p.verified ?? false }));
+    content.projects = content.projects?.map((p) => ({ ...p, gallery: p.gallery ?? [], credits: p.credits ?? [] }));
     content.talent = content.talent?.map((t) => ({ ...t, instagram: t.instagram ?? "" }));
     cacheLife("max"); // until the admin publishes again
     return content;

@@ -17,7 +17,7 @@ export default async function Home() {
   const promos = projects.filter((p) => p.category === "promo");
   return (
     <>
-      <ReleaseHero release={newRelease} />
+      {newRelease && <ReleaseHero release={newRelease} />}
       <DivisionDoors />
 
       <section className="section" aria-labelledby="promo-title">

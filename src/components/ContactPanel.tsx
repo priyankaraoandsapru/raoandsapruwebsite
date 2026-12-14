@@ -2,7 +2,6 @@ import { Box, CardBody, CardRoot, Heading, Link, SimpleGrid, Stack, Text } from 
 import NextLink from "next/link";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Reveal } from "@/components/Reveal";
-import { contact } from "@/config/site";
 import { getData } from "@/data/getData";
 
 const panel = {
@@ -19,7 +18,7 @@ const linkStyle = { color: "gold", py: "1.5", overflowWrap: "anywhere", textDeco
 
 // Enquiry form + direct contact details; used on the Contact page and at the end of the home page.
 export async function ContactPanel() {
-  const { socials } = await getData();
+  const { socials, contact } = await getData();
   const liveSocials = socials.filter((x) => x.href);
   return (
     <SimpleGrid columns={{ base: 1, lg: 3 }} gap="8" alignItems="start">
@@ -27,7 +26,7 @@ export async function ContactPanel() {
         <Reveal>
           <CardRoot {...panel}>
             <CardBody p={{ base: 5, md: 10 }}>
-              <EnquiryForm />
+              <EnquiryForm email={contact.email} />
             </CardBody>
           </CardRoot>
         </Reveal>

@@ -1,7 +1,7 @@
 import { Box, Grid, Heading, Link, SimpleGrid, Stack, Text } from "@chakra-ui/react";
 import NextLink from "next/link";
 import { EnquiryButton } from "@/components/Enquiry";
-import { contact, footerNav, site } from "@/config/site";
+import { footerNav, site } from "@/config/site";
 import { getData } from "@/data/getData";
 
 const heading = {
@@ -27,7 +27,7 @@ const linkStyle = {
 } as const;
 
 export async function Footer() {
-  const { socials } = await getData();
+  const { socials, contact } = await getData();
   const liveSocials = socials.filter((x) => x.href);
   return (
     <Box as="footer" position="relative" borderTop="1px solid" borderColor="border" pt="20" overflow="hidden" fontSize="sm">

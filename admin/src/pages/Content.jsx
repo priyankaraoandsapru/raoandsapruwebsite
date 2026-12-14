@@ -273,10 +273,13 @@ function Field({ f, value, onChange, error, siteUrl, suggestSlug }) {
           {(value ?? []).map((row, i) => (
             <div key={i} className="listRow">
               {f.fields.map((sf) => (
-                <label key={sf.key} className="field">
-                  <span className="labelText">{sf.label}</span>
-                  <input value={row[sf.key] ?? ""} onChange={(e) => onChange(value.map((r, j) => (j === i ? { ...r, [sf.key]: e.target.value } : r)))} />
-                </label>
+                <Field
+                  key={sf.key}
+                  f={{ ...sf, key: `${f.key}-${i}-${sf.key}` }}
+                  value={row[sf.key]}
+                  siteUrl={siteUrl}
+                  onChange={(v) => onChange(value.map((r, j) => (j === i ? { ...r, [sf.key]: v } : r)))}
+                />
               ))}
               <button type="button" className="icon" aria-label="Remove row" onClick={() => onChange(value.filter((_, j) => j !== i))}>
                 ×

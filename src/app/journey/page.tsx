@@ -2,22 +2,26 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { JourneyList } from "@/components/JourneyList";
 import { site } from "@/config/site";
-import { journey, journeyIntro, stories } from "@/data/journey";
+import { getData } from "@/data/getData";
 
-export const metadata: Metadata = {
-  title: "Our Journey: Stories Behind the Songs",
-  description:
-    "Behind-the-scenes stories from Radhika Rao & Vinay Sapru: Kinna Sohna, Kaanta Laga, Yaad Piya Ki Aane Lagi, Vaaste, Lut Gaye, the Dabangg songs and more than 200 hit music videos.",
-  alternates: { canonical: "/journey" },
-  openGraph: { url: "/journey", images: [journey[0].image.src] },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { stories } = await getData();
+  return {
+    title: "Our Journey: Stories Behind the Songs",
+    description:
+      "Behind-the-scenes stories from Radhika Rao & Vinay Sapru: Kinna Sohna, Kaanta Laga, Yaad Piya Ki Aane Lagi, Vaaste, Lut Gaye, the Dabangg songs and more than 200 hit music videos.",
+    alternates: { canonical: "/journey" },
+    openGraph: { url: "/journey", images: stories[0] ? [stories[0].image.src] : undefined },
+  };
+}
 
 const directors = [
   { "@type": "Person", name: "Radhika Rao" },
   { "@type": "Person", name: "Vinay Sapru" },
 ];
 
-export default function JourneyPage() {
+export default async function JourneyPage() {
+  const { stories, journeyIntro } = await getData();
   return (
     <div className="container page-top section">
       <p className="eyebrow">Our journey</p>
@@ -32,7 +36,7 @@ export default function JourneyPage() {
           "@context": "https://schema.org",
           "@type": "ItemList",
           name: "Rao & Sapru Films: Our Journey",
-          itemListElement: journey.map((j, i) => ({
+          itemListElement: stories.map((j, i) => ({
             "@type": "ListItem",
             position: i + 1,
             item: {
@@ -40,7 +44,7 @@ export default function JourneyPage() {
               headline: j.title,
               articleBody: j.body.join(" "),
               image: new URL(j.image.src, site.url).toString(),
-              url: `${site.url}/journey/${stories[i].slug}`,
+              url: `${site.url}/journey/${j.slug}`,
               author: directors,
               publisher: { "@type": "Organization", name: site.legalName },
             },

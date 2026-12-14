@@ -34,7 +34,7 @@ export function EnquiryButton({
 }
 
 // Mounted once in the root layout. Chakra Dialog handles focus trap, Escape, backdrop click and scroll lock.
-export function EnquiryDialog() {
+export function EnquiryDialog({ email }: { email?: string }) {
   const pathname = usePathname();
   const [openOn, setOpenOn] = useState<string | null>(null); // the page it was opened on; navigating away closes it
   const [key, setKey] = useState(0); // fresh form every time it opens
@@ -71,7 +71,7 @@ export function EnquiryDialog() {
               <Dialog.Description color="ivoryMuted">Share a few details and the team will get back to you.</Dialog.Description>
             </Dialog.Header>
             <Dialog.Body px={{ base: 5, md: 10 }} pb="10">
-              <EnquiryForm key={key} />
+              <EnquiryForm key={key} email={email} />
             </Dialog.Body>
             <Dialog.CloseTrigger asChild top="4" insetEnd="4">
               <CloseButton size="md" aria-label="Close" />

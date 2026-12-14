@@ -1,7 +1,6 @@
 import { convertToModelMessages, createUIMessageStreamResponse, streamText, toUIMessageStream, type UIMessage } from "ai";
 import { google } from "@ai-sdk/google";
 import { site } from "@/config/site";
-import { services } from "@/data/content";
 import { getData, type SiteData } from "@/data/getData";
 import { categoryLabel } from "@/data/projects";
 import { clientIp, rateLimited } from "@/lib/rateLimit";
@@ -12,7 +11,7 @@ const MAX_MESSAGES = 20;
 const MAX_CHARS = 12_000; // whole conversation, so one request can't run up a large bill
 
 // Everything the assistant may say comes from the site's own data.
-const system = ({ founders, awards, projects }: SiteData) => `You are "Rao & Sapru AI", the assistant on the website of ${site.legalName}.
+const system = ({ founders, awards, projects, services }: SiteData) => `You are "Rao & Sapru AI", the assistant on the website of ${site.legalName}.
 ${site.description}
 
 Rules:

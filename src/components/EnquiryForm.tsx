@@ -3,7 +3,6 @@
 import { Box, Button, Checkbox, Field, Input, NativeSelect, SimpleGrid, Stack, Text, Textarea } from "@chakra-ui/react";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { contact } from "@/config/site";
 import { enquiryTypes, validateEnquiry, type Errors } from "@/lib/enquiry";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -32,7 +31,7 @@ function F({ label, error, children }: { label: string; error?: string; children
   );
 }
 
-export function EnquiryForm() {
+export function EnquiryForm({ email }: { email?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Errors>({});
@@ -152,11 +151,11 @@ export function EnquiryForm() {
 
         <Text role="status" aria-live="polite" color={status === "error" ? "red.300" : "gold"} minH="1.5em" m="0">
           {message}
-          {status === "error" && (
+          {status === "error" && email && (
             <>
               {" "}
-              <a className="text-link" href={`mailto:${contact.emails[0].address}`}>
-                {contact.emails[0].address}
+              <a className="text-link" href={`mailto:${email}`}>
+                {email}
               </a>
             </>
           )}

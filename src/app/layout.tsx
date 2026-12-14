@@ -15,7 +15,6 @@ import { SocialDock } from "@/components/SocialDock";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Splash } from "@/components/Splash";
 import { site } from "@/config/site";
-import { services } from "@/data/content";
 import { getData, type SiteData } from "@/data/getData";
 import "./globals.css";
 
@@ -46,7 +45,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
 
 // Only facts stated on the existing public site. Rich entity data helps search and AI answer engines (GEO).
-const orgJsonLd = ({ socials, awards, founders }: SiteData) => ({
+const orgJsonLd = ({ socials, awards, founders, services }: SiteData) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -104,7 +103,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <SocialDock socials={data.socials} imdb={data.founders[0]?.imdb} />
           <ChatWidget />
           <Suspense>
-            <EnquiryDialog />
+            <EnquiryDialog email={data.contact.email} />
           </Suspense>
         </ChakraProvider>
         <Splash />

@@ -1,7 +1,4 @@
-// Everyone with an RSF Talents page: the singers (talent.ts), plus the actors, lyric writers and composers
-// credited on Rao & Sapru projects.
-import { actorsFrom } from "./actors";
-import { castPhotosFrom } from "./cast";
+// Everyone with an RSF Talents page: the admin's singers, actors, lyric writers and composers.
 import type { Cms } from "./cmsContent";
 import { castOf, projectVideos, youtubeId, type Project } from "./projects";
 import type { Talent } from "./talent";
@@ -33,10 +30,16 @@ export type Person = {
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/** Everyone with a talents page, built from the current projects, singers and admin profiles (see getData). */
+// Credits list several people as "A, B" or "A & B"; a hyphenated duo (Sajid–Wajid) stays one name.
+const creditNames = (p: Project, roles: string[], split: RegExp) =>
+  p.credits
+    .filter((c) => roles.includes(c.role))
+    .flatMap((c) => c.name.split(split))
+    .map((n) => n.trim())
+    .filter(Boolean);
+
+/** Everyone with a talents page: the admin's entries, each linked to the projects that credit them (see getData). */
 export function buildPeople(projects: Project[], talent: Talent[], cms: Cms) {
-  const actors = actorsFrom(cms);
-  const castPhotos = castPhotosFrom(cms);
   const singers: Person[] = talent.map((t) => ({
     slug: slugify(t.name),
     name: t.name,
@@ -50,55 +53,27 @@ export function buildPeople(projects: Project[], talent: Talent[], cms: Cms) {
     work: [],
   }));
 
-  // Every actor named in a project's cast, in order of first appearance.
-  const castNames = [...new Set([...projects.flatMap(castOf), ...Object.keys(actors)])];
-  const actorsList: Person[] = castNames.map((name) => {
-    const work = projects.filter((p) => castOf(p).includes(name));
-    const a = actors[name];
-    const photo = castPhotos[name];
-    return {
-      slug: slugify(name),
-      name,
-      kind: "actor",
-      photo: photo && { src: photo.src, alt: `Portrait of ${name}`, source: photo.source },
-      bio: a?.bio,
-      bioSource: a?.wikipedia,
-      since: a?.since,
-      instagram: a?.instagram,
-      videos: work.flatMap(projectVideos),
-      work,
-    };
-  });
-
-  // Lyric writers and composers: everyone credited for "Lyrics" or "Music" on a project.
-  // Credits list several people as "A, B" or "A & B"; a hyphenated duo (Sajid–Wajid) stays one entry.
-  const creditedAs = (roles: string[], kind: Kind, profiles: NonNullable<Cms["lyricists"]> = []): Person[] => {
-    const of = (p: Project) =>
-      p.credits
-        .filter((c) => roles.includes(c.role))
-        .flatMap((c) => c.name.split(/,| & | and /))
-        .map((n) => n.trim())
-        .filter(Boolean);
-    // credited names first, then admin profiles not (yet) credited on any project
-    return [...new Set([...projects.flatMap(of), ...profiles.map((x) => x.name)])].map((name) => {
-      const work = projects.filter((p) => of(p).includes(name));
-      const pr = profiles.find((x) => x.name === name);
+  const fromEntries = (entries: NonNullable<Cms["lyricists"]>, kind: Kind, credited: (p: Project) => string[]): Person[] =>
+    entries.map((e) => {
+      const work = projects.filter((p) => credited(p).includes(e.name));
       return {
-        slug: slugify(name),
-        name,
+        slug: slugify(e.name),
+        name: e.name,
         kind,
-        photo: pr?.photo && { src: pr.photo.src, alt: `Portrait of ${name}`, source: pr.photoSource },
-        bio: pr?.bio,
-        bioSource: pr?.wikipedia,
-        since: pr?.since,
-        instagram: pr?.instagram,
+        photo: e.photo && { src: e.photo.src, alt: `Portrait of ${e.name}`, width: e.photo.width, height: e.photo.height, source: e.photoSource },
+        bio: e.bio,
+        bioSource: e.wikipedia,
+        since: e.since,
+        instagram: e.instagram,
         videos: work.flatMap(projectVideos),
         work,
       };
     });
-  };
-  const lyricists = creditedAs(["Lyrics"], "lyricist", cms.lyricists);
-  const composers = creditedAs(["Music", "Composer"], "composer", cms.composers);
+  const actorsList = fromEntries(cms.actors ?? [], "actor", castOf);
+  const lyricists = fromEntries(cms.lyricists ?? [], "lyricist", (p) => creditNames(p, ["Lyrics"], /,| & | and /));
+  const composers = fromEntries(cms.composers ?? [], "composer", (p) => creditNames(p, ["Music", "Composer"], /,| & | and /));
+  // actor portraits by name, for the cast lists on project pages
+  const castPhotos = Object.fromEntries(actorsList.flatMap((a) => (a.photo ? [[a.name, { src: a.photo.src, source: a.photo.source ?? "" }]] : [])));
 
   const peopleOf: Record<Kind, Person[]> = { actor: actorsList, singer: singers, lyricist: lyricists, composer: composers };
   return { singers, actorsList, lyricists, composers, peopleOf, castPhotos };

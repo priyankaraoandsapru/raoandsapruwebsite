@@ -30,7 +30,10 @@
     "height": 1000
    },
    "gallery": [],
-   "featured": true
+   "featured": true,
+   "about": "Yaariyan 2 is a 2023 Indian Hindi-language coming-of-age romantic drama film written and directed by Radhika Rao and Vinay Sapru and produced by Bhushan Kumar, Divya Khosla Kumar, Krishan Kumar and Aayush Maheshwari under T-Series Films, Rao and Sapru Films and BLM Motion Pictures. A spiritual successor to Khosla Kumar's 2014 directorial debut film Yaariyan and a remake of the 2014 Malayalam film Bangalore Days originally written and directed by Anjali Menon, it stars Divya Khosla Kumar alongside Yash Dasgupta, Pearl V Puri, Meezaan Jafri, Anaswara Rajan, Priya Prakash Varrier and Hira Warina. The film was a box-office bomb.",
+   "aboutTitle": "Yaariyan 2",
+   "aboutUrl": "https://en.wikipedia.org/wiki/Yaariyan_2"
   },
   {
    "slug": "sanam-teri-kasam",
@@ -66,7 +69,10 @@
     "height": 1000
    },
    "gallery": [],
-   "featured": true
+   "featured": true,
+   "about": "Sanam Teri Kasam (transl. Swear on you, my beloved) is a 2016 Indian Hindi-language romantic drama film written and directed by Radhika Rao and Vinay Sapru. Produced by Deepak Mukut, the film stars Harshvardhan Rane and Mawra Hocane in their Hindi film debuts, with Anurag Sinha, Manish Chaudhari, Murli Sharma and Sudesh Berry.\n\nThe film is a modern rendition of the legends of Shiva-Sati and novel Love Story by Eric Segal. It tells the story of a tough ex-convict, Inder, and a librarian, Saru. They fall in love and get married but a tragedy changes their lives forever.",
+   "aboutTitle": "Sanam Teri Kasam (2016 film)",
+   "aboutUrl": "https://en.wikipedia.org/wiki/Sanam_Teri_Kasam_(2016_film)"
   },
   {
    "slug": "i-love-ny",
@@ -94,7 +100,10 @@
     "height": 1000
    },
    "gallery": [],
-   "featured": true
+   "featured": true,
+   "about": "I Love NY, also known as I Love New Year, is a 2015 Indian Hindi-language romantic comedy film directed by Radhika Rao and Vinay Sapru starring Sunny Deol and Kangana Ranaut. It was produced by Bhushan Kumar and Krishan Kumar under the banner of T-Series. After numerous delays, the film released on 10 July 2015.",
+   "aboutTitle": "I Love New Year",
+   "aboutUrl": "https://en.wikipedia.org/wiki/I_Love_New_Year"
   },
   {
    "slug": "lucky-no-time-for-love",
@@ -122,7 +131,10 @@
     "height": 1000
    },
    "gallery": [],
-   "featured": true
+   "featured": true,
+   "about": "Lucky: No Time For Love, shortly known as Lucky is a 2005 Indian Hindi-language romantic drama film directed by Radhika Rao and Vijay Sapru. It depicts the story of two lovers in war-torn Russia. The film stars Salman Khan and Sneha Ullal.",
+   "aboutTitle": "Lucky: No Time for Love",
+   "aboutUrl": "https://en.wikipedia.org/wiki/Lucky%3A_No_Time_for_Love"
   },
   {
    "slug": "dabangg-songs",
@@ -159,7 +171,10 @@
     "height": 834
    },
    "gallery": [],
-   "featured": true
+   "featured": true,
+   "about": "Dabangg (transl. Fearless) is a 2010 Indian Hindi-language action comedy film directed by Abhinav Singh Kashyap and produced by Malaika Arora and Arbaaz Khan under Arbaaz Khan Productions with Dhilin Mehta under Shree Ashtavinayak Cine Vision. The film stars Salman Khan, Sonakshi Sinha, Arbaaz Khan and Sonu Sood in the lead roles, while Om Puri, Dimple Kapadia, Vinod Khanna, Anupam Kher, Mahesh Manjrekar and Mahie Gill feature in supporting roles. The film marks the debut of Sinha as an actress, Arbaaz Khan as a producer and Kashyap as a director. Arora makes a special appearance in the song \"Munni Badnaam Hui\".\n\nDabangg is set in the Indian state of Uttar Pradesh.",
+   "aboutTitle": "Dabangg",
+   "aboutUrl": "https://en.wikipedia.org/wiki/Dabangg"
   },
   {
    "slug": "dabangg-2-songs",
@@ -194,7 +209,10 @@
     "width": 666,
     "height": 1000
    },
-   "gallery": []
+   "gallery": [],
+   "about": "Dabangg 2 (transl. Fearless 2) is a 2012 Indian Hindi-language action comedy film directed and produced by Arbaaz Khan under Arbaaz Khan Productions. It is a sequel to Dabangg (2010), and the second installment of the Dabangg series. Salman Khan, Sonakshi Sinha, Arbaaz Khan, Mahie Gill and Vinod Khanna reprise their roles, while Prakash Raj, Nikitin Dheer, Pankaj Tripathi, Manoj Pahwa and Deepak Dobriyal appear in supporting roles.\n\nDabangg 2 was theatrically released in India on 21 December 2012 during the Christmas festival. It earned ₹58.3 crore (US$6.2 million) net in India within three days of its release to break the record of Ek Tha Tiger (2012), another film featuring Salman Khan.",
+   "aboutTitle": "Dabangg 2",
+   "aboutUrl": "https://en.wikipedia.org/wiki/Dabangg_2"
   },
   {
    "slug": "dabangg-3-songs",
@@ -229,7 +247,10 @@
     "width": 278,
     "height": 417
    },
-   "gallery": []
+   "gallery": [],
+   "about": "Dabangg 3 (transl. Fearless 3) is a 2019 Indian Hindi-language action drama film directed by Prabhu Deva and jointly produced by Salman Khan Films, Arbaaz Khan Productions and Saffron Broadcast & Media Limited. The third installment in the Dabangg film series, it is a prequel to Dabangg (2010) and Dabangg 2 (2012). The film stars Salman Khan, Sudeepa, Sonakshi Sinha, Saiee Manjrekar and Arbaaz Khan. It also features Pramod Khanna, Dimple Kapadia and Mahesh Manjrekar in supporting roles. Written by Salman, the story follows corrupt cop Chulbul Pandey's journey of conflict when he comes across an old ruffian, Bali Singh, whose plain sight refreshes his memory in a trudge down the past, unaware that this can affect the present and the future in more ways than one.",
+   "aboutTitle": "Dabangg 3",
+   "aboutUrl": "https://en.wikipedia.org/wiki/Dabangg_3"
   },
   {
    "slug": "prem-ratan-dhan-payo-songs",
@@ -256,7 +277,10 @@
     "width": 187,
     "height": 270
    },
-   "gallery": []
+   "gallery": [],
+   "about": "Prem Ratan Dhan Payo (transl. I found a jewel called love) is a 2015 Indian Hindi-language romantic family drama film written and directed by Sooraj Barjatya. Produced by Rajshri Productions, it stars Salman Khan and Sonam Kapoor. Neil Nitin Mukesh, Anupam Kher, Swara Bhaskar, Armaan Kohli, Deepak Dobriyal and Aashika Bhatia play supporting roles. It is the fourth collaboration between Barjatya and Khan after their previous films Maine Pyar Kiya (1989), Hum Aapke Hain Koun..! (1994), and Hum Saath Saath Hain (1999), and it is the second collaboration between Khan and Kapoor after Saawariya (2007).",
+   "aboutTitle": "Prem Ratan Dhan Payo",
+   "aboutUrl": "https://en.wikipedia.org/wiki/Prem_Ratan_Dhan_Payo"
   },
   {
    "slug": "jai-ho-songs",
@@ -291,12 +315,16 @@
     "width": 690,
     "height": 999
    },
-   "gallery": []
+   "gallery": [],
+   "about": "Jai Ho (transl. Let there be Victory) is a 2014 Indian Hindi-language political action drama film directed by Sohail Khan, who also produced the film under the banner Sohail Khan Productions and co-produced by Sunil Lulla under Eros International, which distributed the film. It is an official remake of the Telugu film Stalin, which is also inspired by the American-drama film Pay It Forward. The film stars Salman Khan, Tabu, Daisy Shah, Danny Denzongpa, Sana Khan and Aditya Pancholi, while Suniel Shetty and Genelia D'Souza make cameo appearances.\n\nJai Ho was released on 24 January 2014, during the Republic Day weekend, and received mixed reviews from critics. It became a commercial success grossing ₹195 crore (US$21 million) at the box office, becoming the sixth highest-grossing Bollywood film of 2014.",
+   "aboutTitle": "Jai Ho (film)",
+   "aboutUrl": "https://en.wikipedia.org/wiki/Jai_Ho_(film)"
   },
   {
    "slug": "ramaiya-vastavaiya-songs",
    "title": "Ramaiya Vastavaiya: Rang Jo Lagyo",
    "category": "music-videos",
+   "genre": "love",
    "logline": "The romance of Ramaiya Vastavaiya.",
    "synopsis": "Song sequences from Ramaiya Vastavaiya, directed by Radhika Rao & Vinay Sapru.",
    "role": "Song direction",
@@ -319,7 +347,9 @@
     "height": 1000
    },
    "gallery": [],
-   "genre": "love"
+   "about": "Ramaiya Vastavaiya (transl. Rama will you come? or \"Lord Rama, you will come\") is a 2013 Indian Hindi-language romantic comedy drama film directed by Prabhu Deva and produced by Kumar S. Taurani, under Tips Industries. The film stars debutant Girish Kumar alongside Shruti Haasan in lead roles. It is a remake of the director's own Telugu film Nuvvostanante Nenoddantana. The film was released on 19 July 2013.",
+   "aboutTitle": "Ramaiya Vastavaiya",
+   "aboutUrl": "https://en.wikipedia.org/wiki/Ramaiya_Vastavaiya"
   },
   {
    "slug": "junglee-songs",
@@ -346,12 +376,16 @@
     "width": 700,
     "height": 1000
    },
-   "gallery": []
+   "gallery": [],
+   "about": "Junglee (transl. Wild) is a 2019 Indian Hindi-language action adventure film directed by Chuck Russell in his directorial debut in Hindi cinema and produced by Junglee Pictures. It stars Vidyut Jammwal, Pooja Sawant, Asha Bhat and Atul Kulkarni. In the film, a veterinary doctor returns to his father's elephant reserve, where he encounters and clashes against an international poacher's racket. The film features martial arts and action choreography performed by Jammwal.\n\nThe initial release date was moved up a week to give a solo release to Romeo Akbar Walter.",
+   "aboutTitle": "Junglee (2019 film)",
+   "aboutUrl": "https://en.wikipedia.org/wiki/Junglee_(2019_film)"
   },
   {
    "slug": "lut-gaye",
    "title": "Lut Gaye",
    "category": "music-videos",
+   "genre": "love",
    "logline": "The first Indian single to reach 500 million YouTube views in 60 days.",
    "synopsis": "A story of love beyond death, conceptualised, directed and produced by Radhika Rao & Vinay Sapru. Starring Emraan Hashmi and Yukti Thareja, sung by Jubin Nautiyal, composed by Tanishk Bagchi and written by Manoj Muntashir. It became the first single to reach 500 million views on T-Series' YouTube channel within 60 days of release, and passed 700 million in just over 90 days.",
    "role": "Concept, direction & production",
@@ -389,8 +423,7 @@
     "height": 482
    },
    "gallery": [],
-   "featured": true,
-   "genre": "love"
+   "featured": true
   },
   {
    "slug": "vaaste",
@@ -429,12 +462,16 @@
     "height": 255
    },
    "gallery": [],
-   "featured": true
+   "featured": true,
+   "about": "\"Vaaste\" is a Hindi song composed by Tanishk Bagchi with lyrics by Arafat Mehmood, performed by Dhvani Bhanushali and Nikhil D'Souza.\n\nThe song was released by T-Series on 6 April 2019 and produced by Bhushan Kumar. Its music video was directed by Radhika Rao and Vinay Sapru; features Siddharth Gupta.",
+   "aboutTitle": "Vaaste",
+   "aboutUrl": "https://en.wikipedia.org/wiki/Vaaste"
   },
   {
    "slug": "nayan",
    "title": "Nayan",
    "category": "music-videos",
+   "genre": "love",
    "logline": "45 million views in a week; trended at No.7 on YouTube.",
    "synopsis": "A college love story set at the directors' Silver Leaf Valley School, starring their 'most favourite student' Dhvani Bhanushali. Sung by Dhvani Bhanushali and Jubin Nautiyal, music by Lijo George & DJ Chetas, lyrics by Manoj Muntashir. It trended at No.7 on YouTube and passed 55 million views.",
    "role": "Direction",
@@ -466,13 +503,13 @@
     "width": 915,
     "height": 513
    },
-   "gallery": [],
-   "genre": "love"
+   "gallery": []
   },
   {
    "slug": "teri-aankhon-mein",
    "title": "Teri Aankhon Mein",
    "category": "music-videos",
+   "genre": "love",
    "logline": "A love story on a magical rainy night: 170 million views.",
    "synopsis": "Starring Divya Khosla Kumar, Pearl V Puri and Rohit Suchanti, sung by Darshan Raval and Neha Kakkar, with music by Manan Bhardwaj and lyrics by Kumaar. The team reunited after the success of Yaad Piya Ki Aane Lagi; the video passed 170 million views on YouTube.",
    "role": "Direction",
@@ -508,13 +545,13 @@
     "width": 913,
     "height": 464
    },
-   "gallery": [],
-   "genre": "love"
+   "gallery": []
   },
   {
    "slug": "dil-hai-deewana",
    "title": "Dil Hai Deewana",
    "category": "music-videos",
+   "genre": "dance",
    "year": 2021,
    "logline": "A party song with Arjun Kapoor and Rakul Preet Singh.",
    "synopsis": "Written and directed by Radhika Rao & Vinay Sapru, featuring Arjun Kapoor and Rakul Preet Singh. Sung by Darshan Raval and Zara Khan, music by Tanishk Bagchi, lyrics by Shabbir Ahmed. Released 17 April 2021.",
@@ -551,13 +588,13 @@
     "width": 411,
     "height": 201
    },
-   "gallery": [],
-   "genre": "dance"
+   "gallery": []
   },
   {
    "slug": "yaad-piya-ki-aane-lagi-2020",
    "title": "Yaad Piya Ki Aane Lagi (2020)",
    "category": "music-videos",
+   "genre": "dance",
    "year": 2020,
    "logline": "The directors' own classic, recreated: 300 million+ views.",
    "synopsis": "Rao & Sapru directed 'Yaad Piya Ki Aane Lagi' a second time. The recreated version features Divya Khosla Kumar and Faisu, sung by Neha Kakkar, recreated by Tanishk Bagchi and penned by Jaani. It crossed 300 million views on YouTube, and drew 4 million+ videos and 440 million+ views on TikTok India. Saroj Khan's hook step from the original is still part of it.",
@@ -594,13 +631,13 @@
     "width": 731,
     "height": 574
    },
-   "gallery": [],
-   "genre": "dance"
+   "gallery": []
   },
   {
    "slug": "yaad-piya-ki-aane-lagi",
    "title": "Yaad Piya Ki Aane Lagi",
    "category": "music-videos",
+   "genre": "dance",
    "logline": "The original dandiya anthem, choreographed by Saroj Khan.",
    "synopsis": "First recorded by Lalit Sen and loved by Radhika & Vinay for its innocence and dance melody. The video launched Falguni Pathak as a teen-centric singer, introduced Ria Sen, and was choreographed by Saroj Khan, whose hook step still rocks the nation. Its climax featured 3,000 dancers. Winner of the Screen Videocon Award for Best Director.",
    "role": "Direction",
@@ -628,8 +665,7 @@
     "width": 817,
     "height": 458
    },
-   "gallery": [],
-   "genre": "dance"
+   "gallery": []
   },
   {
    "slug": "kanta-laga",
@@ -725,6 +761,7 @@
    "slug": "gabbar-mix",
    "title": "Gabbar Mix",
    "category": "music-videos",
+   "genre": "dance",
    "logline": "Channel V Award for Best Director, 1998.",
    "synopsis": "Winner of the Channel V Award for Best Director (1998).",
    "role": "Direction",
@@ -734,8 +771,7 @@
      "name": "Radhika Rao & Vinay Sapru"
     }
    ],
-   "gallery": [],
-   "genre": "dance"
+   "gallery": []
   },
   {
    "slug": "ziryab-musiqa-festival",
@@ -1395,35 +1431,6 @@
    }
   ]
  },
- "homeCards": {
-  "filmsKicker": "Feature films",
-  "filmsName": "Rao & Sapru Films",
-  "filmsLine": "Films written and directed by Radhika Rao & Vinay Sapru.",
-  "filmsImage": {
-   "src": "/work/sanam-teri-kasam.webp",
-   "alt": "",
-   "width": 1000,
-   "height": 1000
-  },
-  "musicKicker": "Music videos & live",
-  "musicName": "RSF Music",
-  "musicLine": "Chart-topping music videos, film songs, live events and promos.",
-  "musicImage": {
-   "src": "/work/lut-gaye.webp",
-   "alt": "",
-   "width": 1280,
-   "height": 720
-  },
-  "talentsKicker": "Actors · Singers · Writers",
-  "talentsName": "RSF Talents",
-  "talentsLine": "The actors, singers, lyric writers and composers behind our stories.",
-  "talentsImage": {
-   "src": "/talent/shreya-awasthi.webp",
-   "alt": "",
-   "width": 600,
-   "height": 750
-  }
- },
  "divisions": [
   {
    "title": "Film Production",
@@ -1502,6 +1509,36 @@
      "width": 1200,
      "height": 800
     }
+   ],
+   "highlightsTitle": "Quality of Production",
+   "highlights": [
+    {
+     "image": {
+      "src": "/work/yaariyan-2.webp",
+      "alt": "Yaariyan 2",
+      "width": 1200,
+      "height": 800
+     },
+     "text": "Our films stand out for their look, their music and the way they are shot, with songs that stay with audiences long after release."
+    },
+    {
+     "image": {
+      "src": "/work/sanam-teri-kasam.webp",
+      "alt": "Sanam Teri Kasam",
+      "width": 1200,
+      "height": 800
+     },
+     "text": "Love stories are what we shoot best: intimate, musical and made for the big screen."
+    },
+    {
+     "image": {
+      "src": "/work/dabangg-3-songs.webp",
+      "alt": "Dabangg 3 songs",
+      "width": 1200,
+      "height": 800
+     },
+     "text": "Song picturisations for some of the biggest films in Hindi cinema, staged on a scale few music-video teams attempt."
+    }
    ]
   },
   {
@@ -1516,7 +1553,49 @@
    "intro": "Getting our films, and films we believe in, onto screens across the country.",
    "overview": "The domestic distribution team plans release dates, screen counts and territory strategy for every Rao & Sapru release, working with exhibitors and circuits to give each film the right start in cinemas.\n\nApart from our own productions, we take on films from independent producers whose work fits our audience, bringing them the same release planning and marketing we give our own titles.\n\nWe release in Hindi and in dubbed versions for audiences across the country, and plan each language release with its own campaign.",
    "contacts": "Head – Distribution (to be confirmed)",
-   "services": "Theatrical release planning\nExhibitor relations\nTerritory sales\nAcquisitions"
+   "services": "Theatrical release planning\nExhibitor relations\nTerritory sales\nAcquisitions",
+   "heroFilms": "yaariyan-2\nsanam-teri-kasam\ni-love-ny\nlucky-no-time-for-love",
+   "filmSets": [
+    {
+     "title": "Latest Films",
+     "slugs": "yaariyan-2\nsanam-teri-kasam\ni-love-ny\nlucky-no-time-for-love"
+    }
+   ],
+   "officesTitle": "Distribution Territories",
+   "offices": [
+    {
+     "name": "Mumbai",
+     "lines": "Maharashtra, Gujarat, Goa\nPartner: to be confirmed"
+    },
+    {
+     "name": "Delhi – UP",
+     "lines": "Delhi, Uttar Pradesh, Uttarakhand\nPartner: to be confirmed"
+    },
+    {
+     "name": "East Punjab",
+     "lines": "Punjab, Haryana, Himachal Pradesh, J&K\nPartner: to be confirmed"
+    },
+    {
+     "name": "Rajasthan",
+     "lines": "Rajasthan\nPartner: to be confirmed"
+    },
+    {
+     "name": "Central India",
+     "lines": "Madhya Pradesh, Chhattisgarh\nPartner: to be confirmed"
+    },
+    {
+     "name": "East",
+     "lines": "West Bengal, Bihar, Jharkhand, Odisha, Assam\nPartner: to be confirmed"
+    },
+    {
+     "name": "South",
+     "lines": "Karnataka, Andhra Pradesh, Telangana, Tamil Nadu, Kerala\nPartner: to be confirmed"
+    },
+    {
+     "name": "Head Office",
+     "lines": "Rao & Sapru Films Pvt. Ltd.\nMumbai, Maharashtra\nAddress: to be confirmed"
+    }
+   ]
   },
   {
    "title": "Film Distribution – International",
@@ -1569,6 +1648,36 @@
      "width": 1200,
      "height": 800
     }
+   ],
+   "heroFilms": "i-love-ny\nyaariyan-2\nsanam-teri-kasam\nlucky-no-time-for-love",
+   "filmSets": [
+    {
+     "title": "Latest Films Released Overseas",
+     "slugs": "i-love-ny\nyaariyan-2\nsanam-teri-kasam"
+    }
+   ],
+   "officesTitle": "International Markets",
+   "offices": [
+    {
+     "name": "India (Mumbai)",
+     "lines": "Rao & Sapru Films Pvt. Ltd.\nMumbai, Maharashtra\nAddress: to be confirmed"
+    },
+    {
+     "name": "United Kingdom",
+     "lines": "Partner: to be confirmed"
+    },
+    {
+     "name": "USA & Canada",
+     "lines": "Partner: to be confirmed"
+    },
+    {
+     "name": "UAE & Middle East",
+     "lines": "Partner: to be confirmed"
+    },
+    {
+     "name": "Australia & New Zealand",
+     "lines": "Partner: to be confirmed"
+    }
    ]
   },
   {
@@ -1583,7 +1692,74 @@
    "intro": "Shooting floors, sound stages and recording rooms for our productions and yours.",
    "overview": "RSF Studios gives productions a place to shoot, record and finish. Floors and sets are available for films, commercials and music videos, with grip, lighting and camera support on hand.\n\nThe audio wing is used for songs, background scores and dubbing, and is open to outside artists and producers.\n\nThe talent and tools offered to film and music makers are kept up to date, with a team of technicians who know every corner of the floor.\n\nCustomer service and the comfort of every crew and artist who works here come first.",
    "contacts": "Studio Manager (to be confirmed)",
-   "services": "Shooting floors\nSet construction\nRecording & dubbing\nEquipment hire"
+   "services": "Shooting floors\nSet construction\nRecording & dubbing\nEquipment hire",
+   "facilitiesTitle": "Facilities",
+   "facilities": [
+    {
+     "name": "Rehearsal Hall",
+     "detail": "A large hall for rehearsing songs, dance numbers and events.",
+     "image": {
+      "src": "/samples/sangeet-night.jpg",
+      "alt": "Rehearsal Hall",
+      "width": 1200,
+      "height": 800
+     }
+    },
+    {
+     "name": "Make-up Room",
+     "detail": "Make-up and hair rooms for cast and dancers.",
+     "image": {
+      "src": "/samples/founder-story.jpg",
+      "alt": "Make-up Room",
+      "width": 1200,
+      "height": 800
+     }
+    },
+    {
+     "name": "Producer's Room",
+     "detail": "A private office for producers and directors during the shoot.",
+     "image": {
+      "src": "/samples/cinematographer.jpg",
+      "alt": "Producer's Room",
+      "width": 1200,
+      "height": 800
+     }
+    },
+    {
+     "name": "Artists' Lounge",
+     "detail": "A quiet lounge for artists between shots.",
+     "image": {
+      "src": "/samples/midnight-session.jpg",
+      "alt": "Artists' Lounge",
+      "width": 1200,
+      "height": 800
+     }
+    }
+   ],
+   "photosTitle": "Photo Gallery",
+   "photos": [
+    {
+     "src": "/work/studio.webp",
+     "alt": "RSF Studios",
+     "width": 1200,
+     "height": 800
+    },
+    {
+     "src": "/samples/midnight-session.jpg",
+     "alt": "Audio wing",
+     "width": 1200,
+     "height": 800
+    }
+   ],
+   "bannerTitle": "Made @ RSF Studios",
+   "bannerImage": {
+    "src": "/work/dabangg-3-songs.webp",
+    "alt": "Songs for the big screen",
+    "width": 1200,
+    "height": 800
+   },
+   "bannerHeading": "Songs for the big screen",
+   "bannerText": "Song shoots for some of the biggest Hindi films have been staged and finished by the Rao & Sapru team."
   },
   {
    "title": "Post-Production & VFX",
@@ -1616,7 +1792,18 @@
    "contacts": "Head – Content (to be confirmed)",
    "services": "Feature films\nWeb series\nTV shows & specials\nOriginal formats\nCo-productions",
    "socials": true,
-   "hideContactButton": true
+   "hideContactButton": true,
+   "heroFilms": "yaariyan-2\nsanam-teri-kasam\ndabangg-3-songs\nprem-ratan-dhan-payo-songs",
+   "filmSets": [
+    {
+     "title": "Films",
+     "slugs": "yaariyan-2\nsanam-teri-kasam\ni-love-ny\nlucky-no-time-for-love"
+    },
+    {
+     "title": "Music Videos",
+     "slugs": "dabangg-3-songs\nprem-ratan-dhan-payo-songs\njai-ho-songs\ndabangg-2-songs"
+    }
+   ]
   },
   {
    "title": "Marketing",
@@ -1662,7 +1849,11 @@
    "overview": "The licensing team protects the Rao & Sapru catalogue (films, songs, scripts, titles, artwork and footage) and licenses it for television, radio, streaming, advertising, events and other films.\n\nUse of any of this material by an individual, a company or a public body needs a licence from Rao & Sapru Films in advance, on commercially acceptable terms. Public performance of our songs in shops, hotels, restaurants and events is licensed too.\n\nIf you want to use a song, a clip or a still from our work, write to us with the details of the use and we will come back with terms.",
    "contacts": "Head – Licensing (to be confirmed)",
    "services": "Music licensing\nFilm & clip licensing\nBroadcast & streaming rights\nPublic performance",
-   "hideContactButton": true
+   "hideContactButton": true,
+   "heroGrid": "catalogue",
+   "footnoteText": "For more details / information on",
+   "footnoteLink": "Digital Licensing",
+   "footnoteUrl": "/divisions/digital-new-media"
   },
   {
    "title": "Digital & New Media",
@@ -1694,7 +1885,9 @@
    "overview": "RSF Talent manages and develops artists across film and music: actors, singers, lyric writers and composers, from first break to established careers.\n\nWe find the right projects, endorsements and appearances for each artist, and connect producers and brands with the talent they are looking for.",
    "contacts": "Head – Talent Management (to be confirmed)",
    "services": "Artist management\nCasting\nEndorsements\nAppearances",
-   "socials": true
+   "socials": true,
+   "heroGrid": "talent",
+   "talent": true
   },
   {
    "title": "Brand Partnerships",
@@ -1798,6 +1991,16 @@
      "width": 1200,
      "height": 800
     }
+   ],
+   "heroKicker": "Live on a grand stage",
+   "heroHeading": "Ziryab Musiqa Festival",
+   "hideOverviewTitle": true,
+   "hidePointOfContact": true,
+   "filmSets": [
+    {
+     "title": "Shows",
+     "slugs": "ziryab-musiqa-festival\namazon-mixtape-season-2"
+    }
    ]
   },
   {
@@ -1854,7 +2057,594 @@
      "width": 1200,
      "height": 800
     }
-   ]
+   ],
+   "subnav": true,
+   "overviewTitle": "About Us",
+   "readMore": 2,
+   "hidePointOfContact": true,
+   "notices": [
+    {
+     "title": "Enrolment 2027",
+     "text": "The Rao & Sapru Foundation plans to open enrolment for its support programme, aimed at consistent, dignified help for film and music industry workers facing financial stress, health problems or limited access to essentials.",
+     "buttonLabel": "Enquire about enrolment",
+     "buttonUrl": "/contact"
+    }
+   ],
+   "facilitiesTitle": "Support Programme",
+   "facilities": [
+    {
+     "name": "Education Support",
+     "detail": "Help towards school fees and stationery for workers' children.\nAmounts and eligibility: to be confirmed.",
+     "image": {
+      "src": "/samples/founder-story.jpg",
+      "alt": "Education Support",
+      "width": 1200,
+      "height": 800
+     }
+    },
+    {
+     "name": "Healthcare Support",
+     "detail": "Help with medical bills, check-ups and health camps.\nAmounts and eligibility: to be confirmed.",
+     "image": {
+      "src": "/samples/cinematographer.jpg",
+      "alt": "Healthcare Support",
+      "width": 1200,
+      "height": 800
+     }
+    },
+    {
+     "name": "Ration",
+     "detail": "Monthly ration support for workers' families in need.\nDetails: to be confirmed.",
+     "image": {
+      "src": "/samples/sangeet-night.jpg",
+      "alt": "Ration",
+      "width": 1200,
+      "height": 800
+     }
+    },
+    {
+     "name": "Travel",
+     "detail": "Help with travel costs to reach work, treatment or home.\nDetails: to be confirmed.",
+     "image": {
+      "src": "/samples/city-motion.jpg",
+      "alt": "Travel",
+      "width": 1200,
+      "height": 800
+     }
+    }
+   ],
+   "stepsTitle": "How to Apply",
+   "stepsIntro": "Steps to join the support programme (process to be confirmed).",
+   "steps": [
+    {
+     "title": "Step 1",
+     "text": "Contact the foundation through the enquiry form or by email."
+    },
+    {
+     "title": "Step 2",
+     "text": "Share your name, phone number and proof of work in the film or music industry."
+    },
+    {
+     "title": "Step 3",
+     "text": "Verify your details with the foundation team."
+    },
+    {
+     "title": "Step 4",
+     "text": "Receive your membership and start claiming support."
+    }
+   ],
+   "testimonials": true
   }
- ]
+ ],
+ "services": [
+  {
+   "title": "Film Production",
+   "id": "film",
+   "body": "Writing, directing and producing feature films and TV series.",
+   "detail": "From the first draft of a script to the final mix, we develop and produce feature films and series with the directors involved at every stage.",
+   "deliverables": "Script development\nDirection\nLine production\nPost-production supervision",
+   "image": {
+    "src": "/samples/projector.jpg",
+    "alt": "Film Production",
+    "width": 1200,
+    "height": 800
+   }
+  },
+  {
+   "title": "Music Videos",
+   "id": "music",
+   "body": "Music videos and feature-film song sequences, from concept to final grade.",
+   "detail": "Song sequences for films and independent music videos, from concept to choreography, shoot and grade, made to be watched again and again.",
+   "deliverables": "Concept & treatment\nChoreography coordination\nShoot\nEdit & colour",
+   "image": {
+    "src": "/samples/maine-payal.jpg",
+    "alt": "Music Videos",
+    "width": 1200,
+    "height": 800
+   }
+  },
+  {
+   "title": "TV Commercials & Ad Films",
+   "id": "commercials",
+   "body": "Advertising films and TVCs for brands.",
+   "detail": "Broadcast commercials and digital ad films with the craft of cinema and the clarity a brand needs, including cut-downs for every platform.",
+   "deliverables": "Creative development\nTVC production\nDigital cut-downs\nProduct & lifestyle shoots",
+   "image": {
+    "src": "/samples/auto-launch.jpg",
+    "alt": "TV Commercials & Ad Films",
+    "width": 1200,
+    "height": 800
+   }
+  },
+  {
+   "title": "Corporate & Promo Films",
+   "id": "corporate",
+   "body": "Corporate films and promotional videos.",
+   "detail": "Brand films, founder stories, film promos and campaign videos that make a message clear and memorable.",
+   "deliverables": "Brand films\nDocumentary portraits\nTrailers & promos\nSocial campaigns",
+   "image": {
+    "src": "/samples/vision-film.jpg",
+    "alt": "Corporate & Promo Films",
+    "width": 1200,
+    "height": 800
+   }
+  },
+  {
+   "title": "Live Events & Multi-camera",
+   "id": "events",
+   "body": "Live events and multi-camera shoots.",
+   "detail": "Concerts, celebrations and award nights: show direction, staging and multi-camera capture, delivered live or as a cinematic highlight film.",
+   "deliverables": "Show direction\nMulti-camera capture\nLive switching\nHighlight films",
+   "image": {
+    "src": "/samples/live-concert.jpg",
+    "alt": "Live Events & Multi-camera",
+    "width": 1200,
+    "height": 800
+   }
+  }
+ ],
+ "journey": [
+  {
+   "title": "Radhika Rao & Vinay Sapru Have Directed Maximum Number Of Love Songs For Their Mentor Salman Khan",
+   "slug": "radhika-rao-vinay-sapru-have-directed-maximum-number-of-love-songs-for",
+   "showOn": "both",
+   "image": {
+    "src": "/journey/01.webp",
+    "alt": "Radhika Rao & Vinay Sapru Have Directed Maximum Number Of Love Songs For Their Mentor Salman Khan",
+    "width": 601,
+    "height": 383
+   },
+   "body": "Radhika Rao & Vinay Sapru Have Directed Maximum Number Of Love Songs For Their Mentor Salman Khan… ‘Mast Mast Do Nain’, ‘Dagabaaz Re’, ‘Prem Ratan Dhan Payo’… etc etc…\n\nIt Started With ‘Lucky… No Time For Love’… The Immortal Love Song ‘Sun Zara’…\n\nBut The Film Also Had Another Special Love Song… ‘Shayad Yahi Toh Pyar Hai’ With Lata Mangeshkar… This Was The Third Time Radhika & Vinay Were Collaborating With Lata Ji… And It Was Pure Magic…\n\nBTW The First Shot Taken To Roll The Film ‘Lucky…’ Was The Opening Shot Of This Song… When Salman Khan & Sneha Ullal Roll Down The Snow Capped Mountain.. #raoandsaprumusicclub\n\nHere is the Video to Relive that experience …"
+  },
+  {
+   "title": "Yaad Piya Ki Aane Lagi Directed by Radhika Rao & Vinay Sapru crosses 250 Million Views on Youtube",
+   "slug": "yaad-piya-ki-aane-lagi-directed-by-radhika-rao-vinay-sapru-crosses-250",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/02.webp",
+    "alt": "Yaad Piya Ki Aane Lagi Directed by Radhika Rao & Vinay Sapru crosses 250 Million Views on Youtube",
+    "width": 731,
+    "height": 574
+   },
+   "body": "Presenting official music video of ” YAAD PIYA KI AANE LAGI ” featuring Divya Khosla Kumar and Faisu. Produced by T-Series & Bhushan Kumar. This romantic song is recreated by Tanishk Bagchi, the song is sung by Neha Kakkar, penned by Jaani. The video is directed by Radhika Rao & Vinay Sapru."
+  },
+  {
+   "title": "Kinna Sona",
+   "slug": "kinna-sona",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/03.webp",
+    "alt": "Kinna Sona",
+    "width": 655,
+    "height": 653
+   },
+   "body": "Radhika Rao and Vinay Sapru's journey began with Nusrat Fateh Ali Khan’s legendary “Kinna Sohna”, a blockbuster that also launched Arjun Rampal’s career. They discovered Arjun at Ashok Mehta’s home and cast him for his first-ever song. Directing for a maestro like Nusrat was a huge responsibility, but they nailed it, kickstarting their legacy of over 200+ hit songs. #RaoAndSapruMusicClub"
+  },
+  {
+   "title": "Jab Samne Tum Aa Jate Ho",
+   "slug": "jab-samne-tum-aa-jate-ho",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/04.webp",
+    "alt": "Jab Samne Tum Aa Jate Ho",
+    "width": 480,
+    "height": 270
+   },
+   "body": "And Here Is A Gem From Radhika Rao & Vinay Sapru… In The History Of Indian Cinema… Radhika & Vinay Are The Only Directors Who Have Recorded A Duet Song With Jagjit Singh & Asha Bhonsle… Yes.. Priceless..! Set By Them In An Innocent Tale Of Love Of Two Sisters… In Our World Of Fairy Tales…"
+  },
+  {
+   "title": "Yaad Piya Ki Aane Lagi",
+   "slug": "yaad-piya-ki-aane-lagi",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/05.webp",
+    "alt": "Yaad Piya Ki Aane Lagi",
+    "width": 817,
+    "height": 458
+   },
+   "body": "\"Yaad Piya Ki Aane Lagi\" (YPKAL) was first recorded by Lalit Sen and loved for its innocence and dance melody by Radhika & Vinay, despite initial doubts about its old-fashioned lyrics. In 2020, its revamped version became a blockbuster with over 300 million views. The song launched Falguni Pathak as a teen-centric singer and introduced Ria Sen, the granddaughter of legendary Suchitra Sen. Radhika & Vinay’s grand vision included a climax with 3,000 dancers, cementing YPKAL as a timeless hit for dandiya celebrations and marking their legacy of launching stars like Ayesha Takia and Malaika Arora."
+  },
+  {
+   "title": "Wrapping Up The Weeklong Celebrations Of 17 Years Of ‘Kaanta Laga’…",
+   "slug": "wrapping-up-the-weeklong-celebrations-of-17-years-of-kaanta-laga",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/06.webp",
+    "alt": "Wrapping Up The Weeklong Celebrations Of 17 Years Of ‘Kaanta Laga’…",
+    "width": 399,
+    "height": 315
+   },
+   "body": "Wrapping Up The Weeklong Celebrations Of 17 Years Of ‘Kaanta Laga’… What Overwhelmed Us As The Directors… Is The Great Fan Following ‘Kaanta Laga’ Still Enjoys Amongst All Our Fans.. May It Be Youngsters Or Celebrities… It Is Still Trending On Tik Tok’s And Other Social Media Platforms… We Are Truly Humbled That After 17 Years Everyone Still Love Our Creatives… Thanks To All Our Fans Out There Who Still Love Our Labour Of Love ‘Kaanta Laga’.. ’… So Long.. Till Next Year… In 18th Year… ‘Bangle Ke Peeche’…"
+  },
+  {
+   "title": "FPI Global Music Report 2020 – Data & Analysis For 2019",
+   "slug": "fpi-global-music-report-2020-data-analysis-for-2019",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/07.webp",
+    "alt": "FPI Global Music Report 2020 – Data & Analysis For 2019",
+    "width": 1000,
+    "height": 772
+   },
+   "body": "\"Vaaste,\" India's No.1 song, marks 15 years of Radhika & Vinay's musical journey with Bhushan Kumar and T-Series. Created with a dedicated newcomer cast led by Dhvani Bhanushali and a low-budget, faith-driven team, the song was shot in Mumbai's Xavier College over four days. With Radhika styling from her wardrobe and Tanishk Bagchi composing the hit, it became a testament to the power of belief and teamwork, achieving blockbuster success."
+  },
+  {
+   "title": "1.8 Billion Views & 15 Million Likes…. Whew…!!!",
+   "slug": "1-8-billion-views-15-million-likes-whew",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/08.webp",
+    "alt": "1.8 Billion Views & 15 Million Likes…. Whew…!!!",
+    "width": 484,
+    "height": 187
+   },
+   "body": "With 1.8 billion views and 15 million likes, Radhika & Vinay set records in non-film music with \"Vaaste,\" India’s No.1 song. Celebrating 20 years of blockbuster hits, they express gratitude for the love their creations continue to receive. Beyond the success and numbers, their top wishes remain God’s blessings and enduring audience support for their music."
+  },
+  {
+   "title": "Greatest Love Songs Of Radhika Rao & Vinay Sapru",
+   "slug": "greatest-love-songs-of-radhika-rao-vinay-sapru",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/09.webp",
+    "alt": "Greatest Love Songs Of Radhika Rao & Vinay Sapru",
+    "width": 1000,
+    "height": 477
+   },
+   "body": "‘Love Is The Most Fun Thing To Watch’ – A Collection Of Most Loved – Love Songs Of Directors Radhika Rao & Vinay Sapru… Who Shoots Love The Best.. #RaoAndSapruMusicClub"
+  },
+  {
+   "title": "Vaaste Directed by Radhika Rao & Vinay Sapru crosses 750 Million views on Youtube",
+   "slug": "vaaste-directed-by-radhika-rao-vinay-sapru-crosses-750-million-views-o",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/10.webp",
+    "alt": "Vaaste Directed by Radhika Rao & Vinay Sapru crosses 750 Million views on Youtube",
+    "width": 545,
+    "height": 255
+   },
+   "body": "Gulshan Kumar Presents latest Hindi Video Song of 2019 Bhushan Kumar’s ” Vaaste” In the voice of ” Dhvani Bhanushali & Nikhil D’Souza”, composed by ” Tanishk Bagchi ” and the lyrics of this new song are penned by ” Arafat Mehmood”. The Video Directed By Radhika Rao & Vinay Sapru."
+  },
+  {
+   "title": "Salman Khan ‘Naina’ Collection… All Songs Directed By Radhika Rao & Vinay Sapru. Music – Sajid & Wajid",
+   "slug": "salman-khan-naina-collection-all-songs-directed-by-radhika-rao-vinay-s",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/11.webp",
+    "alt": "Salman Khan ‘Naina’ Collection… All Songs Directed By Radhika Rao & Vinay Sapru. Music – Sajid & Wajid",
+    "width": 912,
+    "height": 513
+   },
+   "body": "Radhika & Vinay's journey with Sajid-Wajid began with \"Teri Jawani Badi Mast Mast,\" but their iconic collaboration started in 2010 with \"Mast Mast Do Nain\" for Dabangg, reshaped into a cult classic within a week under Salman Khan’s vision. This partnership created the \"Naina\" brand, producing six blockbuster songs across the Dabangg franchise. However, the journey feels incomplete without Wajid, whose infectious smile and creativity brought these songs to life. RIP, dear friend—you’ll always be missed."
+  },
+  {
+   "title": "#YaadPiyaKiAaneLagi Hits 4 Million + Videos And 440 Million + Views On TikTok India!",
+   "slug": "yaadpiyakiaanelagi-hits-4-million-videos-and-440-million-views-on-tikt",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/12.webp",
+    "alt": "#YaadPiyaKiAaneLagi Hits 4 Million + Videos And 440 Million + Views On TikTok India!",
+    "width": 270,
+    "height": 154
+   },
+   "body": "This is the second time that we directed the song ‘Yaad Piya Ki Aane Lagi..’…The first time it was a blockbuster cult song which of course led to us shooting it the 2nd time… We are really touched & humbled at the love given to our creatives… which has made our second time Directing ‘Yaad Piya Ki Aane Lagi’… A record breaking success…"
+  },
+  {
+   "title": "Mere Angane Mein Behind The Scenes…",
+   "slug": "mere-angane-mein-behind-the-scenes",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/13.webp",
+    "alt": "Mere Angane Mein Behind The Scenes…",
+    "width": 913,
+    "height": 511
+   },
+   "body": "Watch The Perfectionist Directors Radhika Rao & Vinay Sapru Correcting & Touching Up On Every Detail On The Set And Mastering Each & Every Shot With Their Actors. From Intricacies Of Shot Taking, To The Perfection Of The Choreography… It All Here. Have A Look & Transport Yourself To 1430 AD Into Our World Of Fairy Tales….. And Lots & Lots Of Behind The Scenes… With Princess Jaqueline Fernandes..Year 1430 AD… Welcome To Our World Of Fairy Tales…‍"
+  },
+  {
+   "title": "To Design The Song ‘Lucky Lips… ‘Lucky… No Time For Love…’",
+   "slug": "to-design-the-song-lucky-lips-lucky-no-time-for-love",
+   "showOn": "both",
+   "image": {
+    "src": "/journey/14.webp",
+    "alt": "To Design The Song ‘Lucky Lips… ‘Lucky… No Time For Love…’",
+    "width": 910,
+    "height": 422
+   },
+   "body": "‘Lucky Lips Are Meant To Be Kissing…… Yessss…Our All Time Favourite Cliff Richard Song From Our Childhood Memories..… So When We Were Finalising The Soundtrack Of Our First Film ‘Lucky… No Time For Love’ We Had To Have This Song.. And Moreso When The Most Luckiest Lips Of The Nation Was Our Hero.. So Here We Have… The School Girls Sing This Song Waiting For The Arrival Of The Luckiest Lips Of Them All.. Our Hero… Salman Khan..\n\n#RaoAndSapruMusicClub"
+  },
+  {
+   "title": "Tera Mera Pyar Sanam ….",
+   "slug": "tera-mera-pyar-sanam",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/15.webp",
+    "alt": "Tera Mera Pyar Sanam ….",
+    "width": 307,
+    "height": 230
+   },
+   "body": "Of The Many Remixes We Have Produced & Directed… The Most Favourite Of Them All… ‘Tera Mera Pyar Sanam’… For All The Broken Hearts… Who Are Still In Love… A Song Directed By Radhika Rao & Vinay Sapru #RaoAndSapruMusicClub"
+  },
+  {
+   "title": "Yaad Piya Ki Aane Lagi| Saroj Khan, Falguni Pathak, Riya Sen – Song Directed By Radhika Rao & Vinay Sapru",
+   "slug": "yaad-piya-ki-aane-lagi-saroj-khan-falguni-pathak-riya-sen-song-directe",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/16.webp",
+    "alt": "Yaad Piya Ki Aane Lagi| Saroj Khan, Falguni Pathak, Riya Sen – Song Directed By Radhika Rao & Vinay Sapru",
+    "width": 909,
+    "height": 513
+   },
+   "body": "Saroj Ji… We Fondly Called Her… It Was Year 2000… We Were New And Have Started Giving Big Song Hits… And Like All Directors Had Desire Of Working With The Legend Of Our Times.. Saroj ji… But Didn’t Know The Access Way To Her… Humble That She Was… She Came To Office And Said She Has Seen All Our Songs And Loved Them… And What A Blockbuster We Gave Together… Yes… ‘Yaad Piya Ki Aane Lagi’… The Original We Did With Her… And The Hook Step She Gave Us Is Still Rocking The Nation After 2 Decades In The New ‘Yaad Piya Ki Aane Lagi’ We Released This Year.. Honoured & Blessed To Be A Small Part Of A Legendary Journey… Saroj Ji.. RIP…"
+  },
+  {
+   "title": "Leena Chuk Chuk Mix… Inspired By Amitabh Bachchan…",
+   "slug": "leena-chuk-chuk-mix-inspired-by-amitabh-bachchan",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/17.webp",
+    "alt": "Leena Chuk Chuk Mix… Inspired By Amitabh Bachchan…",
+    "width": 913,
+    "height": 515
+   },
+   "body": "Amitabh Bachchan's timeless influence inspires generations, including filmmakers lucky enough to work with him. For Radhika & Vinay, a bag and book of his sparked the story of Leena O Leena, blending the spirit of Bachchan with the charm of Rajesh Khanna’s Mere Sapno Ki Rani. Though we can’t see these legends together, their essence lives on in this heartfelt tribute through the song’s soul and visuals."
+  },
+  {
+   "title": "Ho Gayi Hai Mohabbat…. A Song Directed By Radhika Rao & Vinay Sapru",
+   "slug": "ho-gayi-hai-mohabbat-a-song-directed-by-radhika-rao-vinay-sapru",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/18.webp",
+    "alt": "Ho Gayi Hai Mohabbat…. A Song Directed By Radhika Rao & Vinay Sapru",
+    "width": 513,
+    "height": 289
+   },
+   "body": "Welcome to our world of fairy tales and Prince Charmings…And in most of our tales the Prince kisses the Princess and they live happily ever after… Except for a few stories… which are tragedies…… In our long musical journey of over 2 decades… The only song that we have shot 5 Years back but never released commercially… ‘Ho Gayi Hai Mohabbat’… For a Director every cinema that he makes is like a child of his… And every child has his or her own destiny..… And this child is here where she is… So releasing this one for all… We think it’s quite smart… And a nice song… The girl Kasia is also nice… a very hardworking and dedicated artist. The original was sung by our friend Shibani Kashyap and this one is sung by another favourite singer of ours Mauli Dave. A tale of broken heart and broken dreams… five years old but still resonates… a debate during shoot was should the story be tragedy or the girl moves on… Finally we shot a tragedy…"
+  },
+  {
+   "title": "Only Song In Kishore Kumar’s Voice That We Have Directed…Fond Remembrance…",
+   "slug": "only-song-in-kishore-kumar-s-voice-that-we-have-directed-fond-remembra",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/19.webp",
+    "alt": "Only Song In Kishore Kumar’s Voice That We Have Directed…Fond Remembrance…",
+    "width": 915,
+    "height": 397
+   },
+   "body": "Radhika & Vinay cherished working with legends like Lata Mangeshkar and Asha Bhosle but missed icons like Kishore Kumar and Rafi. For the remix of \"Nahi Nahi,\" they insisted on retaining Kishore Kumar's original voice, blending RD Burman's magic with DJ Aqueel's riff. Featuring Ayesha Takia, the video was meticulously shot at Hotel Leela Kempinski with a custom lift set and early VFX, delivering timeless music and visuals that remain unbeatable."
+  },
+  {
+   "title": "When Love Calls…",
+   "slug": "when-love-calls",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/20.webp",
+    "alt": "When Love Calls…",
+    "width": 424,
+    "height": 207
+   },
+   "body": "#TeriAankhonMein\n\nEyes are the windows to the soul #TeriAankhonMein Teaser Out Now! This nostalgic track is coming to your hearts on 7th October at 11 AM, only on T-Series."
+  },
+  {
+   "title": "5th Straight No.1 Hit With Bhushan Ji & T Series",
+   "slug": "5th-straight-no-1-hit-with-bhushan-ji-t-series",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/21.webp",
+    "alt": "5th Straight No.1 Hit With Bhushan Ji & T Series",
+    "width": 915,
+    "height": 511
+   },
+   "body": "5th Straight No.1 Hit With Bhushan Ji & T Series.. Thanks Sir…"
+  },
+  {
+   "title": "Radhika Rao & Vinay Sapru’s Nayan Trends at Number 7 On YouTube",
+   "slug": "radhika-rao-vinay-sapru-s-nayan-trends-at-number-7-on-youtube",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/22.webp",
+    "alt": "Radhika Rao & Vinay Sapru’s Nayan Trends at Number 7 On YouTube",
+    "width": 915,
+    "height": 513
+   },
+   "body": "Dhvani Bhanushali’s Nayan Gets A Fabulous Response; Clocks Millions Of Views In Just Few Days And Trends At Number 7 On YouTube\n\nGulshan Kumar and T-Series presents Bhushan Kumar’s “Nayan” brand new song in the voice of “Dhvani Bhanushali” & “Jubin Nautiyal”, music is given by Lijo George & Dj Chetas while lyrics are penned by Manoj Muntashir. The video is directed by Radhika Rao & Vinay Sapru.\n\nOur College, Our Students & Our Tale Of Love… Whopping 45 Million Views In A Week & Counting…Tune In"
+  },
+  {
+   "title": "50 Million+ Views And 1 Million+ Likes for Nayan Song",
+   "slug": "50-million-views-and-1-million-likes-for-nayan-song",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/23.webp",
+    "alt": "50 Million+ Views And 1 Million+ Likes for Nayan Song",
+    "width": 915,
+    "height": 513
+   },
+   "body": "From Our Silver Leaf Valley School… Our Most Favourite Student Dhvani Bhanushali… Thank you all for making #Nayan climb up the music charts with your love and support. Million thanks from all of us also and keep listening to #Nayan. And, don’t forget to tune in!\n\n#Tseries #BhushanKumar #DhvaniBhanushali #JubinNautiyal DjChetas #DjLijo #ManojMuntashir #RaoAndSapru #AnshDuggal #MarsGalaxyIndia"
+  },
+  {
+   "title": "Teri Aankhon Mein Hits 160M+ Views On YouTube",
+   "slug": "teri-aankhon-mein-hits-160m-views-on-youtube",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/24.webp",
+    "alt": "Teri Aankhon Mein Hits 160M+ Views On YouTube",
+    "width": 913,
+    "height": 464
+   },
+   "body": "We are thrilled to announce that our song #TeriAankhonMein hits 160M views on YouTube. Thank you for all the love. Tune in now if you haven’t already!\n\nFor all Hindi music fans, check-out Hindi song ‘Teri Ankhon Mein’ sung by Darshan Raval, Neha Kakkar. The song ‘Teri Ankhon Mein’ is directed by Radhika Rao, Vinay Sapru. Music of song Teri Ankhon Mein by singer Darshan Raval, Neha Kakkar is given by Manan Bhardwaj. Lyrics of song Teri Ankhon Mein are written by Kumaar.\n\n#tseries #DivyaKhoslaKumar #DarshanRaval #NehaKakkar #MananBhardwaj #Kumaar #RaoAndSapru #PearlPuri #RohitSuchanti"
+  },
+  {
+   "title": "#Nayan Song reaches 55 Million+ views On YouTube",
+   "slug": "nayan-song-reaches-55-million-views-on-youtube",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/25.webp",
+    "alt": "#Nayan Song reaches 55 Million+ views On YouTube",
+    "width": 911,
+    "height": 440
+   },
+   "body": "Gulshan Kumar and T-Series presents Bhushan Kumar’s “Nayan” brand new song in the voice of “Dhvani Bhanushali” & “Jubin Nautiyal”, music is given by Lijo George & Dj Chetas while lyrics are penned by Manoj Muntashir. The video is directed by Radhika Rao & Vinay Sapru.\n\nFor all Hindi music fans, check-out latest Hindi song ‘Nayan’ sung by Dhvani Bhanushali and Jubin Nautiyal. The song ‘Nayan’ is directed by Radhika Rao & Vinay Sapru. Music of song Nayan by singer Dhvani Bhanushali and Jubin Nautiyal is given by Lijo George & Dj Chetas. Lyrics of Nayan song are written by Manoj Muntashir. To know more about the Dhvani Bhanushali and Jubin Nautiyal’s song ‘Nayan’, enjoy the video."
+  },
+  {
+   "title": "#Teri Aankhon Mein Has Hit 170M Views On YouTube",
+   "slug": "teri-aankhon-mein-has-hit-170m-views-on-youtube",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/26.webp",
+    "alt": "#Teri Aankhon Mein Has Hit 170M Views On YouTube",
+    "width": 915,
+    "height": 462
+   },
+   "body": "The enchanting love song Teri Aankhon Mein by Radhika Rao & Vinay Sapru has hit 170M views on YouTube! Presented by Bhushan Kumar's T-Series, this musical tale stars Divya Khosla Kumar, Pearl V Puri, and Rohit Suchanti. Sung by Darshan Raval and Neha Kakkar, with music by Manan Bhardwaj and lyrics by Kumaar, the story unfolds on a magical rainy night. Reuniting after the success of Yaad Piya Ki Aane Lagi, the team delivers another heartwarming hit."
+  },
+  {
+   "title": "5 Years Of Sanam Teri Kasam – Radhika Rao & Vinay Sapru",
+   "slug": "5-years-of-sanam-teri-kasam-radhika-rao-vinay-sapru",
+   "showOn": "films",
+   "image": {
+    "src": "/journey/27.webp",
+    "alt": "5 Years Of Sanam Teri Kasam – Radhika Rao & Vinay Sapru",
+    "width": 412,
+    "height": 234
+   },
+   "body": "One From Our Heart..#SanamTeriKasam Completing 5 Years #Writer #Director #RadhikaRao #VinaySapru #RaoAndSapru #HimeshReshmiya #ArijitSingh #DarshanRaval #NeetiMohan #ErosNow #HarshvardhanRane #MawraHocane #ArijitSingh #PalakMuchhal #DeepakMukut #ShraddhaDas #SudeshBerry #ChirantanDas"
+  },
+  {
+   "title": "#DilHaiDeewana Teaser",
+   "slug": "dilhaideewana-teaser",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/28.webp",
+    "alt": "#DilHaiDeewana Teaser",
+    "width": 411,
+    "height": 201
+   },
+   "body": "The lovely sweethearts are going to win all your hearts! #DilHaiDeewana teaser is out now. Tune in now! Song releasing on 17th April 2021!\n\nGulshan Kumar & T-Series presents Bhushan Kumar’s Dil Hai Deewana lyrical video song in the voice of Darshan Raval & Zara Khan, music by Tanishk Bagchi; lyrics by Shabbir Ahmed. The song features Arjun Kapoor & Rakul Preet Singh. The video is written & directed by Radhika Rao & Vinay Sapru.\n\nArjun Kapoor said he had a blast filming Dil Hai Deewana with Rakul. “Bhushan Kumar, Radhika Rao and Vinay Sapru have always worked towards giving fantastic music and visuals and I definitely think Dil Hai Deewana will be a go-to party song for people,” he shared."
+  },
+  {
+   "title": "It’s Here, #Dil Hai Deewana Out On YouTube",
+   "slug": "it-s-here-dil-hai-deewana-out-on-youtube",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/29.webp",
+    "alt": "It’s Here, #Dil Hai Deewana Out On YouTube",
+    "width": 912,
+    "height": 460
+   },
+   "body": "The Dil Hai Deewana video, written & directed by Radhika Rao & Vinay Sapru and featuring Arjun Kapoor & Rakul Preet Singh, is out now on T-Series’ YouTube channel."
+  },
+  {
+   "title": "#LutGaye Hits 500 M+ Views On YouTube In Just 60 Days",
+   "slug": "lutgaye-hits-500-m-views-on-youtube-in-just-60-days",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/30.webp",
+    "alt": "#LutGaye Hits 500 M+ Views On YouTube In Just 60 Days",
+    "width": 854,
+    "height": 482
+   },
+   "body": "Indeed a moment of pride and honor. Grateful to be a part of the legendary song #LutGaye which became the First Indian song to hit 500 million+ views on YT in 60 days. Tune in: http://bit.ly/LutGaye-Song #LoveYouToDeath\n\nGulshan Kumar & T-Series presents Bhushan Kumar’s Lut Gaye; a romantic ballad composed by Tanishk Bagchi, penned by Manoj Muntashir and sung by Jubin Nautiyal featuring Emraan Hashmi, and Yukti Thareja. The video is directed by Radhika Rao and Vinay Sapru.\n\nT-Series’ single, ‘Lut Gaye’, featuring Emraan Hashmi has become the first single to garner fastest 500 million views within just 60 days of its release! To hit 500 million views in 60 days makes Lut Gaye as one of the fastest songs to hit the milestone, adding yet another feather in Bhushan Kumar’s, Vinay Sapru’s and Radhika Rao’s hat!"
+  },
+  {
+   "title": "#LutGaye has paved its way in our hearts with 650M+ views on YouTube!",
+   "slug": "lutgaye-has-paved-its-way-in-our-hearts-with-650m-views-on-youtube",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/31.webp",
+    "alt": "#LutGaye has paved its way in our hearts with 650M+ views on YouTube!",
+    "width": 575,
+    "height": 291
+   },
+   "body": "Radhika Rao & Vinay Sapru Writes A Story Of Love Beyond Death…#LutGaye 650 Million & Counting..\n\nLut Gaye song has now hit an all-new high as the romantic track has become the first single to garner the fastest 500 million views on T-Series’ YouTube channel within just 60 days of its release! A beautiful story portrayed by Vinay-Radhika, essayed by Emraan Hashmi, composed by Tanishk Bagchi, written by Manoj Muntashir and sung by Jubin Nautiyal, Lut Gaye it is one of the best tracks that have released recently and with reason.\n\nThe song is produced by Bhushan Kumar’s T-Series. Lut Gaye song garnered immense love from all and sundry within mere hours of its release."
+  },
+  {
+   "title": "#LutGaye has marked 700M views on YouTube",
+   "slug": "lutgaye-has-marked-700m-views-on-youtube",
+   "showOn": "music",
+   "image": {
+    "src": "/journey/32.webp",
+    "alt": "#LutGaye has marked 700M views on YouTube",
+    "width": 914,
+    "height": 461
+   },
+   "body": "Radhika Rao & Vinay Sapru Creating Musical History In India..… In Just 90 Days+ #LutGaye Conceptualised, Directed & Produced By Them Has Marked Fastest… Massive… 700Million Views & Counting On YouTube… Tune in now: http://bit.ly/LutGaye-Song #LoveYouToDeath #RaoAndsapru\n\nActor Emraan Hashmi’s latest single titled Lut Gaye has added another feather to its cap of achievements. The song is produced by Bhushan Kumar’s T-Series. Lut Gaye song garnered immense love from all and sundry within mere hours of its release.\n\nIt went on to become viral with fans playing the song on loop, thereby becoming a chartbuster, instantly!\n\nEmraan Hashmi’s Lut Gaye song has now hit an all-new high as the romantic track has become the first single to garner the fastest 500 million views on T-Series’ YouTube channel within just 60 days of its release!"
+  }
+ ],
+ "companyInfo": {
+  "phones": [
+   {
+    "number": "+91 77770 84537"
+   },
+   {
+    "number": "+91 98200 34537"
+   }
+  ],
+  "emails": [
+   {
+    "label": "General enquiries",
+    "address": "raoandsapru2016@gmail.com"
+   },
+   {
+    "label": "Vinay Sapru",
+    "address": "vinayasapru@gmail.com"
+   },
+   {
+    "label": "Radhika Rao",
+    "address": "radhikaj.rao25@gmail.com"
+   }
+  ],
+  "aboutHeading": "A director-led production house",
+  "aboutBody": "Rao & Sapru Films Pvt. Ltd. is a media company co-founded by Radhika Rao & Vinay Sapru, specialising in writing, directing and producing movies, TV series, advertising films (TVCs), music videos and live events. It has produced and/or directed 4 feature films and over 200 songs, song videos, TV commercials, events and multi-camera shoots.",
+  "aboutMore": "The founder team is a rare mix of top-end media and financial talent, with consistency in their creative endeavours: an end-to-end media production house that spans the entire spectrum from content creation to content production to content aggregation.",
+  "journeyIntro": "Dive into the inspiring journey of visionary directors Radhika Rao and Vinay Sapru through a collection of thoughtfully written blogs. Celebrating their exceptional body of work—from iconic films and chart-topping songs to breathtaking live events and promos—these writings offer a glimpse into their creative genius and the lasting impact they’ve made on the world of entertainment. Explore their stories, achievements, and the artistry that defines their legacy.",
+  "talentIntro": "At Rao & Sapru Films, we represent a carefully curated roster of male and female actors and singers across devotional, pop, and cinematic formats. From powerful screen performers with commanding presence to versatile vocalists and multi-hyphenate artists who act, sing, and perform live, our talent pool reflects both emerging promise and established excellence. Through a 360° development approach—spanning content creation, music production, visual storytelling, and brand positioning—we don’t just manage artists; we build enduring, scalable artistic identities."
+ },
+ "homeCards": {
+  "filmsKicker": "Feature films",
+  "filmsName": "Rao & Sapru Films",
+  "filmsLine": "Films written and directed by Radhika Rao & Vinay Sapru.",
+  "filmsImage": {
+   "src": "/work/sanam-teri-kasam.webp",
+   "alt": "",
+   "width": 1000,
+   "height": 1000
+  },
+  "musicKicker": "Music videos & live",
+  "musicName": "RSF Music",
+  "musicLine": "Chart-topping music videos, film songs, live events and promos.",
+  "musicImage": {
+   "src": "/work/lut-gaye.webp",
+   "alt": "",
+   "width": 1280,
+   "height": 720
+  },
+  "talentsKicker": "Actors · Singers · Writers",
+  "talentsName": "RSF Talents",
+  "talentsLine": "The actors, singers, lyric writers and composers behind our stories.",
+  "talentsImage": {
+   "src": "/talent/shreya-awasthi.webp",
+   "alt": "",
+   "width": 600,
+   "height": 750
+  }
+ }
 }

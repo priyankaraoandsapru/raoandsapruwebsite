@@ -45,4 +45,25 @@ for (const [type, value] of Object.entries(seed)) {
   }
   console.log(`${type}: ${ok}/${rows.length} added`);
 }
+// Actors, lyric writers and composers are their own lists (the website no longer adds people from credits):
+// once, add an entry for everyone credited on a project who has none, so nobody disappears from the site.
+// It runs only once, so people deleted in the admin later stay deleted.
+const MIGRATION = { type: "_migration", "data.name": "people-from-credits" };
+if (!(await Item.exists(MIGRATION))) {
+  const projects = await Item.find({ type: "projects" }).lean();
+  const credited = { actors: { roles: ["Cast"], split: /,/ }, lyricists: { roles: ["Lyrics"], split: /,| & | and / }, composers: { roles: ["Music", "Composer"], split: /,| & | and / } };
+  for (const [type, { roles, split }] of Object.entries(credited)) {
+    const names = projects.flatMap((p) => (p.data.credits ?? []).filter((c) => roles.includes(c.role)).flatMap((c) => c.name.split(split)));
+    const have = new Set((await Item.find({ type }).lean()).map((i) => i.data.name));
+    let order = await Item.countDocuments({ type });
+    let added = 0;
+    for (const name of new Set(names.map((n) => n.trim()).filter(Boolean))) {
+      if (have.has(name)) continue;
+      await Item.create({ type, data: { name }, order: order++ });
+      added++;
+    }
+    console.log(`${type}: ${added} added from project credits`);
+  }
+  await Item.create({ type: "_migration", data: { name: "people-from-credits" } });
+}
 await mongoose.disconnect();

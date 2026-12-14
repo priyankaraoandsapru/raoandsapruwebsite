@@ -3,7 +3,6 @@ import { AwardsTimeline } from "@/components/AwardsTimeline";
 import { Faq } from "@/components/Faq";
 import { FounderCards } from "@/components/FounderCards";
 import { SnakeTimeline } from "@/components/SnakeTimeline";
-import { intro } from "@/data/content";
 import { getData } from "@/data/getData";
 
 export const metadata: Metadata = {
@@ -14,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const { awards, timeline } = await getData();
+  const { awards, timeline, intro } = await getData();
   return (
     <>
       <section className="container page-top section">

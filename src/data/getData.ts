@@ -1,29 +1,41 @@
-// Everything the pages show, built from the admin content (getCms, cached until the next Publish) with the
-// built-in content as fallback. Pages call `await getData()`; React's cache() builds it once per request.
+// Everything the pages show, from the admin content (getCms: cached until the next Publish). The website has no
+// built-in copy of any content. Pages call `await getData()`; React's cache() builds it once per request.
 import { cache } from "react";
-import { builtinNewRelease, builtinSocials } from "@/config/site";
 import { getCms } from "./cmsContent";
-import { builtinAwards, builtinFounders, builtinTimeline } from "./content";
 import { divisionsFrom } from "./divisions";
+import { storiesFrom } from "./journey";
 import { buildPeople } from "./people";
-import { builtinProjects } from "./projects";
-import { builtinTalent } from "./talent";
+
+const lines = (t?: string) => (t ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
 
 export const getData = cache(async () => {
   const cms = await getCms();
-  const projects = cms.projects ?? builtinProjects;
-  const talent = cms.talent ?? builtinTalent;
+  const projects = cms.projects ?? [];
+  const talent = cms.talent ?? [];
+  const info = cms.companyInfo;
   return {
     projects,
     talent,
     ...buildPeople(projects, talent, cms),
-    founders: cms.team ?? builtinFounders,
-    awards: cms.awards ?? builtinAwards,
-    timeline: cms.timeline ?? builtinTimeline,
-    socials: cms.socials ?? builtinSocials,
-    newRelease: { ...builtinNewRelease, ...cms.newRelease },
+    founders: cms.team ?? [],
+    awards: cms.awards ?? [],
+    timeline: cms.timeline ?? [],
+    socials: cms.socials ?? [],
+    newRelease: cms.newRelease ?? null,
     homeCards: cms.homeCards ?? null,
-    divisions: divisionsFrom(cms.divisions),
+    divisions: divisionsFrom(cms.divisions ?? []),
+    services: (cms.services ?? []).map((s) => ({ ...s, deliverables: lines(s.deliverables) })),
+    stories: storiesFrom(cms.journey ?? []),
+    contact: {
+      approved: !!info?.showContacts,
+      phones: (info?.phones ?? []).map((p) => ({ label: p.number, tel: p.number.replace(/[^\d+]/g, "") })),
+      emails: info?.emails ?? [],
+      email: info?.emails?.[0]?.address ?? "", // general enquiries
+      address: info?.address ?? "",
+    },
+    intro: { heading: info?.aboutHeading ?? "", body: info?.aboutBody ?? "", more: info?.aboutMore },
+    journeyIntro: info?.journeyIntro ?? "",
+    talentIntro: info?.talentIntro ?? "",
   };
 });
 

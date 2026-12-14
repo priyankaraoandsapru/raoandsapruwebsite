@@ -1,7 +1,7 @@
 // Runs before every build (npm "prebuild"): fetches the content edited in the admin panel and writes
-// src/data/cms.json, which the site's data files use in place of their built-in content.
-// Without CMS_URL, or if the API can't be reached, the last pulled content (or {} = built-in content) is kept,
-// so the build never breaks.
+// src/data/cms.json, the snapshot the website falls back to when the API can't be reached while it runs.
+// Without CMS_URL, or if the API can't be reached, the last pulled content is kept (on a fresh checkout: the
+// admin's starting data, server/seed/content.json), so a local build never breaks.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const OUT = new URL("../src/data/cms.json", import.meta.url);
@@ -9,20 +9,26 @@ const base = process.env.CMS_URL?.replace(/\/$/, "");
 // where browsers reach uploaded images; differs from CMS_URL when the website fetches content over an internal
 // address (e.g. http://api:4000 on the VPS → https://www.raoandsapru.com/data-admin)
 const publicBase = (process.env.CMS_PUBLIC_URL || process.env.CMS_URL || "").replace(/\/$/, "");
-// cms.json is generated (git-ignored): make sure it exists, empty = the site's built-in content
+// cms.json is generated (git-ignored): make sure it holds content
 const keep = (why) => {
-  // On the server build (CMS_STRICT=1, set in deploy/web.Dockerfile) falling back would silently publish old or
-  // built-in content: fail instead, so the live site keeps its previous version and the publish log shows why.
+  // On the server build (CMS_STRICT=1, set in deploy/web.Dockerfile) falling back would silently publish old
+  // content: fail instead, so the live site keeps its previous version and the deploy log shows why.
   if (process.env.CMS_STRICT && base) {
     console.error(`[cms] ${why}: refusing to build without the admin content (CMS_STRICT)`);
     process.exit(1);
   }
+  let last = "";
   try {
-    readFileSync(OUT);
-  } catch {
-    writeFileSync(OUT, "{}\n");
+    last = readFileSync(OUT, "utf8").trim();
+  } catch {}
+  if (!last || last === "{}") {
+    writeFileSync(OUT, readFileSync(new URL("../server/seed/content.json", import.meta.url)));
+    return done(`${why}: using the admin's starting data (server/seed/content.json)`);
   }
-  console.log(`[cms] ${why}: using ${base ? "the last pulled" : "the built-in"} content`);
+  done(`${why}: using the last pulled content`);
+};
+const done = (msg) => {
+  console.log(`[cms] ${msg}`);
   process.exit(0);
 };
 if (!base) keep("CMS_URL not set");
@@ -44,7 +50,7 @@ const abs = (v) =>
   : v;
 content = abs(content);
 // fields the site's types require
-content.projects = content.projects?.map((p) => ({ gallery: [], credits: [], verified: false, ...p }));
+content.projects = content.projects?.map((p) => ({ gallery: [], credits: [], ...p }));
 content.talent = content.talent?.map((t) => ({ instagram: "", ...t }));
 
 const next = JSON.stringify(content, null, 1);

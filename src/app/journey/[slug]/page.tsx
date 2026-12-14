@@ -10,17 +10,17 @@ import { TextZoom } from "@/components/TextZoom";
 import { Tilt } from "@/components/Tilt";
 import { VideoReel } from "@/components/VideoReel";
 import { site } from "@/config/site";
-import { getStory, stories, type Story } from "@/data/journey";
+import { getStory, type Story } from "@/data/journey";
 import { getData } from "@/data/getData";
 import { projectVideos, videoStills, type Project } from "@/data/projects";
 import s from "./story.module.css";
 
-export function generateStaticParams() {
-  return stories.map((j) => ({ slug: j.slug }));
+export async function generateStaticParams() {
+  return (await getData()).stories.map((j) => ({ slug: j.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/journey/[slug]">): Promise<Metadata> {
-  const j = getStory((await params).slug);
+  const j = getStory((await getData()).stories, (await params).slug);
   if (!j) return {};
   return {
     title: j.title,
@@ -41,9 +41,10 @@ const projectsIn = (projects: Project[], j: Story) => {
 const divisionLinks = { films: { href: "/films/journey", label: "Films journey" }, music: { href: "/music/journey", label: "Music journey" } };
 
 export default async function StoryPage({ params }: PageProps<"/journey/[slug]">) {
-  const j = getStory((await params).slug);
+  const { stories, projects } = await getData();
+  const j = getStory(stories, (await params).slug);
   if (!j) notFound();
-  const related = projectsIn((await getData()).projects, j);
+  const related = projectsIn(projects, j);
   const videos = related.flatMap(projectVideos).slice(0, 8);
   // the story's own picture, then its projects' artwork and video frames
   const shots = [

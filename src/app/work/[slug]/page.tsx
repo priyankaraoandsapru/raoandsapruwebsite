@@ -11,7 +11,6 @@ import { TextZoom } from "@/components/TextZoom";
 import { Tilt } from "@/components/Tilt";
 import { VideoReel } from "@/components/VideoReel";
 import { site } from "@/config/site";
-import { projectWiki } from "@/data/wiki";
 import { getData } from "@/data/getData";
 import { castOf, categoryLabel, divisions, getProject, projectVideos, relatedProjects, videoStills } from "@/data/projects";
 import s from "./project.module.css";
@@ -43,7 +42,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const videos = projectVideos(p);
   const cast = castOf(p);
   const crew = p.credits.filter((c) => c.role !== "Cast");
-  const wiki = projectWiki[p.slug];
+  const wiki = p.about ? { title: p.aboutTitle || p.title, text: p.about.split(/\n\s*\n/).filter(Boolean), url: p.aboutUrl } : null;
   // Poster, approved stills, then three HD frames YouTube publishes for each video.
   const shots: Shot[] = [
     ...(p.image ? [{ src: p.image.src, alt: p.image.alt }] : []),
@@ -123,13 +122,23 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               {wiki.text.map((t) => (
                 <p key={t}>{t}</p>
               ))}
-              <p className={s.source}>
-                From{" "}
-                <a href={wiki.url} target="_blank" rel="noopener noreferrer">
-                  Wikipedia<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                , CC BY-SA 4.0.
-              </p>
+              {wiki.url?.includes("wikipedia.org") ? (
+                <p className={s.source}>
+                  From{" "}
+                  <a href={wiki.url} target="_blank" rel="noopener noreferrer">
+                    Wikipedia<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  , CC BY-SA 4.0.
+                </p>
+              ) : (
+                wiki.url && (
+                  <p className={s.source}>
+                    <a href={wiki.url} target="_blank" rel="noopener noreferrer">
+                      Source<span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </p>
+                )
+              )}
             </div>
           )}
         </Reveal>

@@ -3,11 +3,10 @@ import { notFound } from "next/navigation";
 import { TalentGrid } from "@/components/TalentGrid";
 import { getData } from "@/data/getData";
 import { kindByPath, kinds } from "@/data/people";
-import { talentIntro } from "@/data/talent";
 
 const intro = {
   actor: "The faces of our films and videos: actors and actresses who have worked with Radhika Rao & Vinay Sapru.",
-  singer: talentIntro,
+  singer: "",
   lyricist: "The lyric writers behind the words of our songs.",
   composer: "The composers behind the music of our films and songs.",
 };
@@ -33,7 +32,7 @@ export default async function KindPage({ params }: PageProps<"/talents/[kind]">)
     <div className="container page-top section">
       <p className="eyebrow">RSF Talents</p>
       <h1 className="display">{kinds[k].title}</h1>
-      <p className="lead">{intro[k]}</p>
+      <p className="lead">{k === "singer" ? (await getData()).talentIntro : intro[k]}</p>
       {k === "singer" && <p className="pending">Roster and representation to be confirmed by the company</p>}
       <hr className="rule" />
       <TalentGrid people={(await getData()).peopleOf[k]} />

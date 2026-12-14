@@ -8,7 +8,7 @@ import { EnquiryButton } from "@/components/Enquiry";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ShotsGallery } from "@/components/ShotsGallery";
 import { TalentGrid } from "@/components/TalentGrid";
-import { contact, site } from "@/config/site";
+import { site } from "@/config/site";
 import { divisionBySlug } from "@/data/divisions";
 import { getData } from "@/data/getData";
 import type { Project } from "@/data/projects";
@@ -40,7 +40,7 @@ const projectsOf = (projects: Project[], slugs: string[]) =>
 export default async function DivisionPage({
   params,
 }: PageProps<"/divisions/[slug]">) {
-  const { divisions, projects, singers, socials } = await getData();
+  const { divisions, projects, singers, socials, contact } = await getData();
   const d = divisionBySlug(divisions, (await params).slug);
   if (!d) notFound();
   const posters = projectsOf(projects, d.heroFilms ?? []).filter((p) => p.image);
@@ -51,7 +51,7 @@ export default async function DivisionPage({
       : d.heroGrid === "catalogue"
         ? projects.flatMap((p) => (p.image ? [p.image.src] : [])).slice(0, 24)
         : [];
-  const email = contact.emails[0].address;
+  const email = contact.email;
   const overviewTitle = d.overviewTitle ?? "Overview";
   const shown = d.readMore ? d.overview.slice(0, d.readMore) : d.overview;
   const more = d.readMore ? d.overview.slice(d.readMore) : [];

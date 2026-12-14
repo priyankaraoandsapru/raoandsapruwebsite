@@ -1,5 +1,4 @@
-// Single source of truth for brand, navigation and contact details.
-// Every value marked `approved: false` must be confirmed by the company before launch (see CONTENT_NEEDED.md).
+// Brand and navigation. Contact details and every other piece of content are edited in the admin.
 
 export const site = {
   name: "Rao & Sapru Films",
@@ -16,22 +15,12 @@ export const site = {
   },
 } as const;
 
-// Home page "Our New Release" video (YouTube id = the part after youtu.be/ or ?v= in the URL).
-// The admin's "New Release Videos" replaces it (see getData).
+// Home page "Our New Release" video, edited in the admin ("New Release Videos").
 export type NewRelease = {
   youtubeId: string;
   title: string;
   previous?: { title: string; youtubeId: string }[]; // left of the big player: earlier releases
   promoImages?: { src: string; alt?: string }[]; // right of the big player (empty = frames from the video)
-};
-export const builtinNewRelease: NewRelease = {
-  youtubeId: "Qa38JZ82Kck",
-  title: "Monster & Dulhan · Ye Raat Khaas Hai",
-  previous: [
-    { title: "Naina Lade Ke · Dabangg 3", youtubeId: "33kMv2VsD2c" },
-    { title: "Dagabaaz Re · Dabangg 2", youtubeId: "0KozfDYK1EU" },
-  ],
-  promoImages: [],
 };
 
 export type Division = "films" | "music" | "talents";
@@ -76,28 +65,6 @@ export const footerNav = [
   { title: "RSF Talents", href: "/talents", links: talents },
 ];
 
-export const contact = {
-  approved: false, // flip to true once the company confirms which channels go public
-  phones: [
-    { label: "+91 77770 84537", tel: "+917777084537" },
-    { label: "+91 98200 34537", tel: "+919820034537" },
-  ],
-  emails: [
-    { label: "General enquiries", address: "raoandsapru2016@gmail.com" },
-    { label: "Vinay Sapru", address: "vinayasapru@gmail.com" },
-    { label: "Radhika Rao", address: "radhikaj.rao25@gmail.com" },
-  ],
-  address: "", // office address not supplied
-} as const;
 
-// Official channels, as linked from the old site's footer. Empty href = not rendered.
-// The old site also links two other YouTube channels (@raosaprumusicsnfilms and channel/UC0KWv6q1mZMGjY4vUXJ0sDA);
-// the company should confirm which one is canonical.
+// Social links, edited in the admin ("Social Links").
 export type Social = { label: string; href: string; name?: string; icon?: { src: string }; color?: string };
-export const builtinSocials: Social[] = [
-  { label: "YouTube", href: "https://www.youtube.com/@raosapru" },
-  { label: "Instagram", href: "https://www.instagram.com/sapruandrao/" },
-  { label: "Facebook", href: "https://www.facebook.com/raoandsapru/" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/rao-sapru-films-pvt-ltd/" },
-  { label: "X", href: "https://x.com/SapruAndRao" },
-];

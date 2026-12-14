@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { Tilt } from "@/components/Tilt";
 import { site } from "@/config/site";
-import { services } from "@/data/content";
+import { getData } from "@/data/getData";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const { services } = await getData();
   return (
     <div className="container page-top section">
       <p className="eyebrow">Services</p>
@@ -42,7 +43,7 @@ export default function ServicesPage() {
                 >
                   <Box position="relative" aspectRatio="16 / 10" overflow="hidden">
                     <Box position="absolute" inset="0" transition="transform 1s var(--ease)" _groupHover={{ transform: "scale(1.08)" }}>
-                      <Image src={sv.image} alt="" fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" style={{ objectFit: "cover" }} />
+                      <Image src={sv.image.src} alt="" fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" style={{ objectFit: "cover" }} />
                     </Box>
                     <Box position="absolute" inset="0" bg="linear-gradient(transparent 40%, #0b0a09)" />
                     <Text
