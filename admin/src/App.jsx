@@ -6,6 +6,7 @@ import { Auth } from "./pages/Auth.jsx";
 import { ContentPage } from "./pages/Content.jsx";
 import { Dashboard } from "./pages/Dashboard.jsx";
 import { Leads } from "./pages/Leads.jsx";
+import { publishView } from "./publishView.js";
 
 export function App() {
   const [admin, setAdmin] = useState(undefined); // undefined = checking, null = logged out
@@ -24,15 +25,31 @@ export function App() {
     setAdmin(null);
   }, []);
 
+  const [status, setStatus] = useState(null); // the server's publish state, when it tracks one (VPS)
+  const refreshStatus = useCallback(() => api("/admin/publish").then(setStatus, () => {}), []);
+  useEffect(() => {
+    if (admin) refreshStatus();
+  }, [admin, refreshStatus]);
+  const view = publishView(status);
+  // keep checking while a publish is waiting or building
+  useEffect(() => {
+    if (!view?.busy) return;
+    const t = setInterval(refreshStatus, 10000);
+    return () => clearInterval(t);
+  }, [view?.busy, refreshStatus]);
+
   const doPublish = async () => {
     setPublish({ busy: true });
     try {
       const r = await api("/admin/publish", { method: "POST" });
       setPublish({ ok: r.message });
+      refreshStatus();
     } catch (e) {
       setPublish({ error: e.message });
     }
   };
+  // the tracked server state wins over the one-off "Publishing started" reply
+  const shown = view ?? publish;
 
   if (admin === undefined) return <p className="center muted">Loading…</p>;
   if (!admin) return <Auth onDone={setAdmin} />;
@@ -74,10 +91,13 @@ export function App() {
         <header className="top">
           <p className="muted small">Content changes go live on the website after you publish.</p>
           <div className="publish">
-            {publish?.ok && <span className="ok small">{publish.ok}</span>}
-            {publish?.error && <span className="err small">{publish.error}</span>}
-            <button type="button" className="btn gold" onClick={doPublish} disabled={publish?.busy}>
-              {publish?.busy ? "Publishing…" : "Publish to website"}
+            <span role="status" className="small">
+              {shown?.text && <span className="muted">{shown.text}</span>}
+              {shown?.ok && <span className="ok">{shown.ok}</span>}
+              {shown?.error && <span className="err">{shown.error}</span>}
+            </span>
+            <button type="button" className="btn gold" onClick={doPublish} disabled={publish?.busy || view?.busy}>
+              {publish?.busy || view?.busy ? "Publishing…" : "Publish to website"}
             </button>
           </div>
         </header>

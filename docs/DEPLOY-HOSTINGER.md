@@ -48,9 +48,6 @@ NODE_ENV=production
 ```
 SITE_API_KEY=<same as above>
 AI_GATEWAY_API_KEY=<Vercel AI Gateway key: for "Chat with Rao & Sapru AI">
-RESEND_API_KEY=<optional: also email each enquiry>
-CONTACT_TO_EMAIL=<optional>
-CONTACT_FROM_EMAIL=<optional>
 ```
 
 ## 4. Start everything
@@ -70,6 +67,11 @@ Check before switching the domain: `curl -s localhost:4000/api/health` → `{"ok
 ```
 and `chmod +x /opt/rao_and_sapru/deploy/publish-watcher.sh`. Pressing Publish rebuilds the website in about 3 minutes
 (the old version stays live until the new one is ready).
+
+The admin shows what happened under the button: *waiting*, *building*, *Website updated <time>* or *failed*. If it says
+the watcher isn't running, cron isn't set up (above). If it says *failed*, read `tail -50 /var/log/rsf-publish.log`: the
+build refuses to go live without the admin content (`CMS_STRICT`), so the usual cause is the API not answering on
+`127.0.0.1:4000` (`docker compose ps`, `curl -s 127.0.0.1:4000/api/health`).
 
 ## 5. Point the GoDaddy domain at the VPS
 1. **Write down the current DNS records first** (screenshot): GoDaddy → My Products → raoandsapru.com → **DNS**.

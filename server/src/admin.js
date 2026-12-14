@@ -1,4 +1,5 @@
-import { writeFile } from "node:fs/promises";
+import { readFile, stat, writeFile } from "node:fs/promises";
+import path from "node:path";
 import bcrypt from "bcryptjs";
 import { Router } from "express";
 import mongoose from "mongoose";
@@ -100,6 +101,21 @@ adminRoutes.post(
     const r = await fetch(hook, { method: "POST" });
     if (!r.ok) return res.status(502).json({ error: "The website host didn't accept the publish request. Try again in a minute." });
     res.json({ ok: true, message: "Publishing started. The website updates in about 2 minutes." });
+  }),
+);
+
+// What happened to the last publish on the VPS, from the files publish-watcher.sh leaves next to the flag:
+// requested (waiting for the watcher), building, and status ("published|failed|building <ISO time>").
+adminRoutes.get(
+  "/publish",
+  asyncRoute(async (req, res) => {
+    const flag = process.env.PUBLISH_FLAG_FILE;
+    if (!flag) return res.json({ tracked: false });
+    const dir = path.dirname(flag);
+    const since = await stat(flag).then((s) => s.mtime.toISOString(), () => null);
+    const building = await stat(path.join(dir, "building")).then(() => true, () => false);
+    const [state, at] = (await readFile(path.join(dir, "status"), "utf8").catch(() => "")).trim().split(" ");
+    res.json({ tracked: true, waitingSince: since, building, last: state ? { state, at } : null });
   }),
 );
 

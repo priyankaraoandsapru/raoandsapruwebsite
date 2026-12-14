@@ -11,6 +11,12 @@ const base = process.env.CMS_URL?.replace(/\/$/, "");
 const publicBase = (process.env.CMS_PUBLIC_URL || process.env.CMS_URL || "").replace(/\/$/, "");
 // cms.json is generated (git-ignored): make sure it exists, empty = the site's built-in content
 const keep = (why) => {
+  // On the server build (CMS_STRICT=1, set in deploy/web.Dockerfile) falling back would silently publish old or
+  // built-in content: fail instead, so the live site keeps its previous version and the publish log shows why.
+  if (process.env.CMS_STRICT && base) {
+    console.error(`[cms] ${why}: refusing to build without the admin content (CMS_STRICT)`);
+    process.exit(1);
+  }
   try {
     readFileSync(OUT);
   } catch {
@@ -26,6 +32,7 @@ try {
   const res = await fetch(`${base}/api/content`, { signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   content = await res.json();
+  if (!content || typeof content !== "object" || !Array.isArray(content.talent)) throw new Error("unexpected response");
 } catch (e) {
   keep(`could not reach ${base} (${e.message})`);
 }
