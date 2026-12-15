@@ -35,6 +35,7 @@ export type Cms = Partial<{
     journeyIntro?: string;
     talentIntro?: string;
   } | null;
+  demographics: { heading: string; rows: { before: string; platform?: "youtube" | "spotify"; after?: string; big?: boolean }[] } | null;
   homeCards: {
     filmsKicker: string;
     filmsName: string;

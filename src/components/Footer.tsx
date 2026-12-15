@@ -1,4 +1,5 @@
 import { Box, Grid, Heading, Link, SimpleGrid, Stack, Text } from "@chakra-ui/react";
+import Image from "next/image";
 import NextLink from "next/link";
 import { EnquiryButton } from "@/components/Enquiry";
 import { footerNav, site } from "@/config/site";
@@ -26,8 +27,24 @@ const linkStyle = {
   _hover: { color: "gold", transform: "translateX(6px)", textDecoration: "none" },
 } as const;
 
+// brand marks shown inline in the Demographics lines
+const platformIcon = {
+  youtube: (
+    <svg viewBox="0 0 28 20" width="1.4em" height="1em" role="img" aria-label="YouTube">
+      <rect width="28" height="20" rx="5" fill="#FF0000" />
+      <path d="M11 5.5v9l8-4.5z" fill="#fff" />
+    </svg>
+  ),
+  spotify: (
+    <svg viewBox="0 0 24 24" width="1em" height="1em" role="img" aria-label="Spotify">
+      <circle cx="12" cy="12" r="12" fill="#1ED760" />
+      <path d="M6 9.2c4-1.2 8.6-.8 12 1.2M6.7 12.4c3.3-1 7-.6 9.8 1M7.4 15.4c2.6-.7 5.3-.4 7.6.8" stroke="#000" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+    </svg>
+  ),
+};
+
 export async function Footer() {
-  const { socials, contact, credit } = await getData();
+  const { socials, contact, credit, demographics } = await getData();
   const liveSocials = socials.filter((x) => x.href);
   return (
     <Box as="footer" position="relative" borderTop="1px solid" borderColor="border" pt="20" overflow="hidden" fontSize="sm">
@@ -41,8 +58,44 @@ export async function Footer() {
         bg="radial-gradient(ellipse 60% 100% at 50% 100%, rgb(179 159 121 / 0.12), transparent 70%)"
         pointerEvents="none"
       />
+
+      {/* Our Demographics: lines from the admin (About & General → Footer Demographics) */}
+      {demographics?.rows?.length ? (
+        <Box as="section" aria-labelledby="demographics-title" className="container" position="relative" textAlign="center" mb="20">
+          <Heading id="demographics-title" as="h2" fontFamily="heading" fontWeight="400" fontSize={{ base: "3xl", md: "5xl" }} letterSpacing="0.06em" color="ivory" m="0" mb="8">
+            {demographics.heading}
+          </Heading>
+          <Stack as="ul" listStyleType="none" m="0" p="0" gap="3" align="center">
+            {demographics.rows.map((r, i) => (
+              <Text
+                as="li"
+                key={i}
+                m="0"
+                display="flex"
+                flexWrap="wrap"
+                alignItems="center"
+                justifyContent="center"
+                columnGap="0.4em"
+                textTransform="uppercase"
+                letterSpacing="0.08em"
+                fontWeight={r.big ? "600" : "500"}
+                fontSize={r.big ? { base: "lg", md: "2xl" } : { base: "sm", md: "md" }}
+                color={r.big ? "ivory" : "ivoryMuted"}
+              >
+                <span>{r.before}</span>
+                {r.platform && platformIcon[r.platform]}
+                {r.after && <Text as="span" color={r.big ? "gold" : undefined}>{r.after}</Text>}
+              </Text>
+            ))}
+          </Stack>
+        </Box>
+      ) : null}
+
       <SimpleGrid className="container" position="relative" columns={{ base: 1, sm: 2 }} templateColumns={{ lg: "1.3fr 3.2fr 1.1fr 0.8fr" }} gap="10">
         <Stack gap="4" align="start">
+          <NextLink href="/" aria-label="Rao & Sapru Films: home">
+            <Image src="/logo.png" alt="" width={88} height={88} style={{ borderRadius: 8 }} />
+          </NextLink>
           <Text m="0" fontFamily="heading" fontSize="2xl" letterSpacing="0.18em" lineHeight="1.3">
             RAO &amp; SAPRU FILMS
           </Text>
@@ -123,7 +176,7 @@ export async function Footer() {
         )}
       </SimpleGrid>
 
-      {/* oversized outlined wordmark as a closing flourish */}
+      {/* oversized solid wordmark as a closing flourish */}
       <Text
         aria-hidden="true"
         position="relative"
@@ -135,8 +188,7 @@ export async function Footer() {
         lineHeight="0.9"
         letterSpacing="0.04em"
         whiteSpace="nowrap"
-        color="transparent"
-        css={{ WebkitTextStroke: "1px rgb(179 159 121 / 0.35)" }}
+        color="white"
       >
         Rao &amp; Sapru
       </Text>

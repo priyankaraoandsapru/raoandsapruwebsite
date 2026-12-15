@@ -27,6 +27,7 @@ export const getData = cache(async () => {
       ? { ...cms.newRelease, pages: Object.fromEntries(projects.flatMap((p) => projectVideos(p).map((v) => [v.id, `/work/${p.slug}`])).reverse()) }
       : null,
     homeCards: cms.homeCards ?? null,
+    demographics: cms.demographics ?? null,
     divisions: divisionsFrom(cms.divisions ?? []),
     services: (cms.services ?? []).map((s) => ({ ...s, deliverables: lines(s.deliverables) })),
     stories: storiesFrom(cms.journey ?? []),

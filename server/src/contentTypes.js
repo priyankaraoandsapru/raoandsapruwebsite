@@ -322,6 +322,24 @@ export const contentTypes = {
       { key: "talentIntro", label: "RSF Artists pages: intro", type: "textarea" },
     ],
   },
+  demographics: {
+    label: "Footer Demographics",
+    singleton: true,
+    help: "The “Our Demographics” lines at the top of the website footer. Each line: text before, a YouTube or Spotify logo, text after.",
+    titleField: "heading",
+    fields: [
+      { key: "heading", label: "Heading", type: "text", required: true },
+      { key: "rows", label: "Lines", type: "list", required: true, fields: [
+        { key: "before", label: "Text before the logo", type: "text", required: true },
+        { key: "platform", label: "Logo", type: "select", options: [
+          { value: "youtube", label: "YouTube" },
+          { value: "spotify", label: "Spotify" },
+        ] },
+        { key: "after", label: "Text after the logo", type: "text" },
+        { key: "big", label: "Show larger (headline number)", type: "boolean" },
+      ] },
+    ],
+  },
   homeCards: {
     label: "Home Page Cards",
     singleton: true,
@@ -399,6 +417,7 @@ export const sections = [
       { id: "awards", label: "Awards", type: "awards" },
       { id: "timeline", label: "Milestones", type: "timeline" },
       { id: "socials", label: "Social Links", type: "socials" },
+      { id: "demographics", label: "Footer Demographics", type: "demographics" },
       { id: "companyInfo", label: "Company Info & Page Texts", type: "companyInfo" },
       { id: "services", label: "Services", type: "services" },
       { id: "journey", label: "Journey Stories", type: "journey" },
