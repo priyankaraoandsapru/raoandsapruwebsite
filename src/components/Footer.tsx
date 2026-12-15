@@ -189,6 +189,7 @@ export async function Footer() {
         letterSpacing="0.04em"
         whiteSpace="nowrap"
         color="white"
+        css={{ WebkitTextStroke: "2px var(--chakra-colors-gold)", paintOrder: "stroke fill" }}
       >
         Rao &amp; Sapru
       </Text>
