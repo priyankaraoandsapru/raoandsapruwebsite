@@ -1,6 +1,7 @@
 // Reads Google Analytics 4 numbers (GA4 Data API) so the admin Dashboard shows exactly what GA4 shows.
-// Needs GA_PROPERTY_ID (the numeric property ID, not G-…) and GA_CREDENTIALS: a Google Cloud service-account
-// JSON key, base64-encoded, whose email has Viewer access to the property.
+// Needs GA_PROPERTY_ID (the numeric property ID, not G-…) and GA_CREDENTIALS (JSON, base64-encoded): either a
+// service-account key whose email has Viewer access to the property, or a Google user login
+// ("authorized_user", as written by `gcloud auth application-default login`) of someone who can see the property.
 import crypto from "node:crypto";
 
 let cached = null; // { token, exp }
@@ -10,6 +11,7 @@ function credentials() {
   if (!raw || !process.env.GA_PROPERTY_ID) return null;
   try {
     const json = JSON.parse(raw.trim().startsWith("{") ? raw : Buffer.from(raw, "base64").toString("utf8"));
+    if (json.type === "authorized_user") return json.client_id && json.client_secret && json.refresh_token ? json : null;
     return json.client_email && json.private_key ? json : null;
   } catch {
     return null;
@@ -32,7 +34,11 @@ async function token(cred) {
   const r = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: signedAssertion(cred) }),
+    body: new URLSearchParams(
+      cred.type === "authorized_user"
+        ? { grant_type: "refresh_token", client_id: cred.client_id, client_secret: cred.client_secret, refresh_token: cred.refresh_token }
+        : { grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: signedAssertion(cred) },
+    ),
     signal: AbortSignal.timeout(10000),
   });
   const j = await r.json();
@@ -44,7 +50,11 @@ async function token(cred) {
 async function report(cred, body) {
   const r = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${process.env.GA_PROPERTY_ID}:runReport`, {
     method: "POST",
-    headers: { authorization: `Bearer ${await token(cred)}`, "content-type": "application/json" },
+    headers: {
+      authorization: `Bearer ${await token(cred)}`,
+      "content-type": "application/json",
+      ...(cred.quota_project_id ? { "x-goog-user-project": cred.quota_project_id } : {}),
+    },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(15000),
   });
