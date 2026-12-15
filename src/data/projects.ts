@@ -12,13 +12,27 @@ export const categories = [
 export type CategoryId = (typeof categories)[number]["id"];
 
 // RSF Music song types: each has its own page at /music/<slug>.
+// A song's type (set per project in the admin)
+export type GenreId = "love" | "dance" | "devotional" | "punjabi-shabad";
+// The RSF Music pages by song type; love and dance songs share one page
 export const genres = [
-  { id: "love", slug: "love-songs", label: "Love Songs" },
-  { id: "dance", slug: "dance-songs", label: "Dance Songs" },
-  { id: "devotional", slug: "devotional-songs", label: "Devotional Songs" },
-  { id: "punjabi-shabad", slug: "punjabi-shabad-gurbani", label: "Punjabi Shabad / Gurbani" },
+  { id: "love-dance", slug: "love-dance-songs", label: "Love & Dance Songs", match: ["love", "dance"] },
+  { id: "devotional", slug: "devotional-songs", label: "Devotional Songs", match: ["devotional"] },
+  { id: "punjabi-shabad", slug: "punjabi-shabad-gurbani", label: "Punjabi Shabad / Gurbani", match: ["punjabi-shabad"] },
+] as const satisfies readonly { id: string; slug: string; label: string; match: readonly GenreId[] }[];
+export type Genre = (typeof genres)[number];
+
+// "Our Classics": songs listed in the admin's Classic Songs, by type; bhajans also show on Devotional Songs
+export const classicKinds = [
+  { id: "pop", slug: "pop-songs", label: "Pop Songs" },
+  { id: "ghazal", slug: "ghazals", label: "Ghazals" },
+  { id: "remix", slug: "remixes", label: "Remixes" },
+  { id: "bhajan", slug: "bhajans", label: "Bhajans" },
 ] as const;
-export type GenreId = (typeof genres)[number]["id"];
+export type ClassicKind = (typeof classicKinds)[number]["id"];
+export type Classic = { title: string; kind: ClassicKind; artists?: string; youtubeId?: string; about?: string };
+export const classicSlug = (c: Pick<Classic, "title">) => c.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const classicUrl = (c: Pick<Classic, "title" | "kind">) => `/music/classics/${classicKinds.find((k) => k.id === c.kind)?.slug}/${classicSlug(c)}`;
 
 export type Credit = { role: string; name: string };
 export type Img = { src: string; alt: string; width: number; height: number };
@@ -84,4 +98,4 @@ export const castOf = (p: Project) =>
 export const videoStills = (videos: { title: string; id: string }[]) =>
   videos.flatMap((v) => [1, 2, 3].map((n) => ({ src: `https://i.ytimg.com/vi/${v.id}/maxres${n}.jpg`, alt: `Still from ${v.title}` })));
 
-export const genreProjects = (projects: Project[], g: GenreId) => projects.filter((p) => p.genre === g);
+export const genreProjects = (projects: Project[], g: Genre) => projects.filter((p) => p.genre && (g.match as readonly string[]).includes(p.genre));

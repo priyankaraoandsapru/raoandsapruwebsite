@@ -111,7 +111,7 @@ export function Header({ divisionLinks }: { divisionLinks: NavLink[] }) {
                     py="3"
                     fontSize="xs"
                     letterSpacing="0.16em"
-                    textTransform="uppercase"
+                    textTransform="capitalize"
                     textDecoration="none"
                     color={active ? "gold" : "ivory"}
                     transition="color 0.3s"

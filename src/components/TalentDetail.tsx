@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/config/site";
 import { JsonLd } from "./JsonLd";
-import { kinds, type Person } from "@/data/people";
+import { kinds, starRoles, type Person } from "@/data/people";
 import { ProjectMarquee } from "./ProjectMarquee";
 import { Reveal } from "./Reveal";
 import { TalentGrid } from "./TalentGrid";
@@ -16,6 +16,7 @@ const YEAR = new Date().getFullYear();
 // One talent page, for an RSF Music singer or an actor from the films and videos.
 export function TalentDetail({ person: p, others }: { person: Person; others: Person[] }) {
   const isSinger = p.kind === "singer";
+  const isStar = p.kind === "superstar";
   const k = kinds[p.kind];
   const base = `/artists/${k.path}`;
   const handle = p.instagram?.match(/instagram\.com\/([^/?]+)/)?.[1];
@@ -56,61 +57,93 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
             <nav aria-label="Breadcrumb" className={s.crumbs}>
               <Link href="/artists">RSF Artists</Link> <span aria-hidden="true">/</span> <Link href={base}>{k.title}</Link>
             </nav>
-            <p className="eyebrow">{isSinger ? "Singer · RSF Music" : `${p.gender === "female" ? "Actress" : k.one} · In our films & music`}</p>
+            <p className="eyebrow">
+              {isStar
+                ? `${starRoles[p.role ?? ""]?.one ?? "Superstar"} · ${p.introduced ? "Introduced by Rao & Sapru" : "Superstar"}`
+                : isSinger
+                  ? "Singer · RSF Music"
+                  : `${p.gender === "female" ? "Actress" : k.one} · In our films & music`}
+            </p>
             <h1 className={"display display--detail"}>{p.name}</h1>
 
-            <dl className={s.facts}>
-              <div>
-                <dt>Experience</dt>
-                <dd>
-                  {/* the admin takes the start year (2015) or a number of years (5) */}
-                  {p.since && p.since >= 1900 ? (
-                    <>
-                      <span className={s.big}>{YEAR - p.since}+</span> years
-                      <span className={s.small}>since {p.since}</span>
-                    </>
-                  ) : p.since ? (
-                    <>
-                      <span className={s.big}>{p.since}+</span> {p.since === 1 ? "year" : "years"}
-                    </>
-                  ) : (
-                    <span className="pending">To confirm</span>
-                  )}
-                </dd>
-              </div>
-              <div>
-                <dt>With Rao &amp; Sapru</dt>
-                <dd>
-                  {p.rsfProjects || p.work.length || p.videos.length ? (
-                    <>
-                      <span className={s.big}>{p.rsfProjects || p.work.length || p.videos.length}</span>{" "}
-                      {p.rsfProjects || p.work.length
-                        ? (p.rsfProjects || p.work.length) === 1
-                          ? "project"
-                          : "projects"
-                        : p.videos.length === 1
-                          ? "video"
-                          : "videos"}
-                    </>
-                  ) : (
-                    <span className="pending">To confirm</span>
-                  )}
-                </dd>
-              </div>
-              <div>
-                <dt>Instagram</dt>
-                <dd>
-                  {handle ? (
-                    <a className={s.ig} href={p.instagram} target="_blank" rel="noopener noreferrer">
-                      @{handle}
-                      <span className="sr-only"> on Instagram (opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    <span className="pending">To confirm</span>
-                  )}
-                </dd>
-              </div>
-            </dl>
+            {isStar ? (
+              <dl className={s.facts}>
+                <div>
+                  <dt>Role</dt>
+                  <dd>{starRoles[p.role ?? ""]?.one ?? "Superstar"}</dd>
+                </div>
+                {p.knownFor && (
+                  <div>
+                    <dt>With Rao &amp; Sapru</dt>
+                    <dd>{p.knownFor}</dd>
+                  </div>
+                )}
+                {handle && (
+                  <div>
+                    <dt>Instagram</dt>
+                    <dd>
+                      <a className={s.ig} href={p.instagram} target="_blank" rel="noopener noreferrer">
+                        @{handle}
+                        <span className="sr-only"> on Instagram (opens in a new tab)</span>
+                      </a>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            ) : (
+              <dl className={s.facts}>
+                <div>
+                  <dt>Experience</dt>
+                  <dd>
+                    {/* the admin takes the start year (2015) or a number of years (5) */}
+                    {p.since && p.since >= 1900 ? (
+                      <>
+                        <span className={s.big}>{YEAR - p.since}+</span> years
+                        <span className={s.small}>since {p.since}</span>
+                      </>
+                    ) : p.since ? (
+                      <>
+                        <span className={s.big}>{p.since}+</span> {p.since === 1 ? "year" : "years"}
+                      </>
+                    ) : (
+                      <span className="pending">To confirm</span>
+                    )}
+                  </dd>
+                </div>
+                <div>
+                  <dt>With Rao &amp; Sapru</dt>
+                  <dd>
+                    {p.rsfProjects || p.work.length || p.videos.length ? (
+                      <>
+                        <span className={s.big}>{p.rsfProjects || p.work.length || p.videos.length}</span>{" "}
+                        {p.rsfProjects || p.work.length
+                          ? (p.rsfProjects || p.work.length) === 1
+                            ? "project"
+                            : "projects"
+                          : p.videos.length === 1
+                            ? "video"
+                            : "videos"}
+                      </>
+                    ) : (
+                      <span className="pending">To confirm</span>
+                    )}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Instagram</dt>
+                  <dd>
+                    {handle ? (
+                      <a className={s.ig} href={p.instagram} target="_blank" rel="noopener noreferrer">
+                        @{handle}
+                        <span className="sr-only"> on Instagram (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      <span className="pending">To confirm</span>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+            )}
 
             <div className={s.actions}>
               {p.videos.length > 0 && (
@@ -153,13 +186,15 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
         </div>
       </section>
 
-      <section id="videos" className="container section" aria-labelledby="videos-title">
-        <p className="eyebrow">Shot with Rao &amp; Sapru</p>
-        <h2 id="videos-title" className="h2">
-          Videos
-        </h2>
-        {p.videos.length ? <VideoReel videos={p.videos} /> : <p className="pending">YouTube videos shot with Rao &amp; Sapru to be added</p>}
-      </section>
+      {(!isStar || p.videos.length > 0) && (
+        <section id="videos" className="container section" aria-labelledby="videos-title">
+          <p className="eyebrow">Shot with Rao &amp; Sapru</p>
+          <h2 id="videos-title" className="h2">
+            Videos
+          </h2>
+          {p.videos.length ? <VideoReel videos={p.videos} /> : <p className="pending">YouTube videos shot with Rao &amp; Sapru to be added</p>}
+        </section>
+      )}
 
       {p.work.length > 0 && (
         <section className="section" aria-labelledby="work-title">

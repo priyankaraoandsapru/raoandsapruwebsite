@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 import { Tilt } from "./Tilt";
 import s from "./DivisionDoors.module.css";
 
-// The three cards under the release video: Films, Music and Talents.
+// The three cards under the release videos: Films, Music and Artists.
 export async function DivisionDoors() {
   const { homeCards, projects, peopleOf } = await getData();
   const hc = homeCards;
@@ -15,7 +15,7 @@ export async function DivisionDoors() {
       href: "/films",
       kicker: hc?.filmsKicker ?? "Feature films",
       name: hc?.filmsName ?? "Rao & Sapru Films",
-      line: hc?.filmsLine ?? "Films written and directed by Radhika Rao & Vinay Sapru.",
+      line: hc?.filmsLine ?? "Films written, directed and produced by Radhika Rao & Vinay Sapru.",
       image: { src: hc?.filmsImage.src ?? "/work/sanam-teri-kasam.webp", alt: "" },
       count: divisionProjects(projects, "films").length,
       unit: "films",
@@ -24,7 +24,7 @@ export async function DivisionDoors() {
       href: "/music",
       kicker: hc?.musicKicker ?? "Music videos & live",
       name: hc?.musicName ?? "RSF Music",
-      line: hc?.musicLine ?? "Chart-topping music videos, film songs, live events and promos.",
+      line: hc?.musicLine ?? "Songs composed, curated, directed, written and produced by Radhika Rao & Vinay Sapru.",
       image: { src: hc?.musicImage.src ?? "/work/lut-gaye.webp", alt: "" },
       count: divisionProjects(projects, "music").length,
       unit: "music projects",

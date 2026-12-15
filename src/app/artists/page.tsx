@@ -5,12 +5,12 @@ import { getData } from "@/data/getData";
 import { kinds, type Kind } from "@/data/people";
 
 export const metadata: Metadata = {
-  title: "RSF Artists: Actors, Actresses & Singers",
-  description: "RSF Artists by Rao & Sapru Films: the actors, actresses and singers behind their films and music.",
+  title: "RSF Artists: Actors, Actresses, Singers & Superstars",
+  description: "RSF Artists by Rao & Sapru Films: the actors, actresses, singers and superstars behind their films and music.",
   alternates: { canonical: "/artists" },
 };
 
-const order: Kind[] = ["actor", "singer"];
+const order: Kind[] = ["actor", "singer", "superstar"];
 
 export default async function ArtistsPage() {
   const { peopleOf, talentIntro } = await getData();
@@ -18,7 +18,7 @@ export default async function ArtistsPage() {
     <div className="container page-top section">
       <p className="eyebrow">RSF Artists</p>
       <h1 className="display">Our Artists</h1>
-      <p className="lead">{talentIntro}</p>
+      <p className="lead prose">{talentIntro}</p>
       <hr className="rule" />
       {order.map((k) => (
         <section key={k} className="section" aria-labelledby={`t-${k}`} style={{ paddingTop: 0 }}>

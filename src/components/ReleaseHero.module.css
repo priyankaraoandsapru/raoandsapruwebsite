@@ -15,11 +15,30 @@
   text-align: center;
   padding-inline: clamp(1rem, 2vw, 2rem);
 }
-/* brand line: RAO & SAPRU over Films · Music · Talents */
+/* brand line: RAO & SAPRU over Films · Music · Artists, each a link */
 .brand {
   display: grid;
   gap: 0.35rem;
   margin: 0 0 var(--space-3);
+}
+.brandName,
+.brandLine a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.brandName:hover,
+.brandName:focus-visible,
+.brandLine a:hover,
+.brandLine a:focus-visible {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.brandName:hover,
+.brandName:focus-visible {
+  color: var(--ivory);
+  text-decoration: none;
 }
 .brandName {
   font-family: var(--font-display);
@@ -31,7 +50,7 @@
 .brandLine {
   font-size: var(--step--1);
   letter-spacing: 0.32em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--gold);
 }
 .title {
@@ -39,9 +58,9 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0 0.28em;
-  font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+  font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem);
   line-height: 1;
-  margin-bottom: var(--space-3);
+  margin: 0 0 var(--space-2);
   perspective: 800px;
 }
 .mask {
@@ -57,25 +76,27 @@
   color: var(--gold);
 }
 
-/* earlier releases | big player | more releases */
+/* "Our New Releases" (larger) | "Our Greatest Hits" (a little smaller); stacked on phones and tablets */
 .stage {
-  width: min(94vw, 1500px);
+  width: min(94vw, 1600px);
   display: grid;
-  gap: clamp(1rem, 2.5vw, 2.75rem);
-  padding: clamp(0.5rem, 1.5vw, 1.5rem);
-  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
 }
-@media (min-width: 900px) {
+@media (min-width: 1000px) {
   .stage {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.8fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
+}
+.col {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
 }
 .screen {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 60svh;
-  margin-inline: auto;
   border: 1px solid var(--gold-soft);
   border-radius: 10px;
   overflow: hidden;
@@ -84,6 +105,13 @@
     0 40px 120px -30px rgb(179 159 121 / 0.35),
     0 0 0 1px rgb(0 0 0 / 0.6);
 }
+/* never taller than about half the screen, so the headings and credits stay in view */
+.col:first-child .screen {
+  width: min(100%, 52svh * 16 / 9);
+}
+.col:last-child .screen {
+  width: min(100%, 40svh * 16 / 9);
+}
 .player {
   position: absolute;
   inset: 0;
@@ -91,115 +119,31 @@
   height: 100%;
   border: 0;
 }
-.side {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: clamp(0.75rem, 1.4vw, 1.5rem);
-}
-@media (max-width: 899px) {
-  /* phones/tablets: the big player first, then the release lists side by side */
-  .screen {
-    order: -1;
-  }
-  .side {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-/* a release: its video frame, then its name below (never on the picture) */
-.thumb {
-  display: grid;
-  gap: 0.55rem;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  color: var(--ivory);
-  transition: transform 0.5s var(--ease);
-}
-.thumbImg {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 9; /* YouTube's frame: the thumbnail's letterbox bars are trimmed, the picture is not */
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--surface);
-  transition: border-color 0.4s;
-}
-.thumb img {
-  object-fit: cover;
-  transition: transform 1s var(--ease), filter 0.5s;
-}
-.thumb img {
-  filter: brightness(0.6);
-}
-.thumb:hover,
-.thumb:focus-visible,
-.thumb[aria-pressed="true"] {
-  transform: translateY(-3px);
-}
-.thumb:hover .thumbImg,
-.thumb:focus-visible .thumbImg,
-.thumb[aria-pressed="true"] .thumbImg {
-  border-color: var(--gold);
-}
-.thumb[aria-pressed="true"] .thumbTitle {
+.credit {
+  margin: 0.9rem 0 0;
+  text-transform: capitalize;
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
   color: var(--gold);
 }
-.thumb:hover img,
-.thumb:focus-visible img {
-  transform: scale(1.06);
-  filter: brightness(0.8);
+.caption {
+  margin: 0.4rem 0 0;
+  font-size: var(--step--1);
+  letter-spacing: 0.16em;
+  text-transform: capitalize;
+  color: var(--ivory-muted);
 }
-.play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  translate: -50% -50%;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--gold);
-  color: var(--black);
-}
-.play svg {
-  margin-left: 3px;
-}
-.thumbTitle {
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  line-height: 1.35;
-  text-align: left;
-}
-/* link to the song's own page, under a release and in the "now playing" line */
+/* link to a song's own page */
 .pageLink {
-  display: inline-block;
-  margin-top: 0.3rem;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--gold);
   text-decoration: none;
 }
 .pageLink:hover,
 .pageLink:focus-visible {
   text-decoration: underline;
-}
-li > .pageLink {
-  display: block;
-  text-align: left;
-}
-.caption {
-  margin: var(--space-2) 0 0;
-  font-size: var(--step--1);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ivory-muted);
 }
 .cue {
   display: inline-flex;
@@ -210,7 +154,7 @@ li > .pageLink {
   padding: 0.5rem;
   font-size: 0.7rem;
   letter-spacing: 0.3em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   text-decoration: none;
   color: var(--ivory-muted);
 }

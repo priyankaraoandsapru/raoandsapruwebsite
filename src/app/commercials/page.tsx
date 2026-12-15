@@ -39,7 +39,7 @@ export default async function CommercialsPage() {
               </Reveal>
               <Reveal delay={0.1}>
                 <h2 className="h2">{sv.title}</h2>
-                <p className="lead">{sv.detail}</p>
+                <p className="lead prose">{sv.detail}</p>
                 <dl className={s.credits}>
                   {sv.deliverables.map((d, i) => (
                     <div key={d} style={{ display: "contents" }}>

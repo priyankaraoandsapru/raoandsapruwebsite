@@ -134,17 +134,17 @@ export const contentTypes = {
     ],
   },
   newRelease: {
-    label: "New Release (home video)",
+    label: "New Release & Greatest Hits (home videos)",
     singleton: true,
     titleField: "title",
     fields: [
-      { key: "youtubeId", label: "YouTube video URL (plays in the centre)", type: "youtube", required: true },
-      { key: "title", label: "Caption", type: "text", required: true },
-      { key: "previous", label: "Earlier releases (left side, first two shown)", type: "list", fields: [
+      { key: "youtubeId", label: "New release: YouTube video URL (the big player)", type: "youtube", required: true },
+      { key: "title", label: "New release: title", type: "text", required: true },
+      { key: "previous", label: "Our Greatest Hits (the first one is shown in the hits player)", type: "list", fields: [
         { key: "title", label: "Title", type: "text", required: true },
         { key: "youtubeId", label: "YouTube URL", type: "youtube", required: true },
       ] },
-      { key: "more", label: "More releases (right side, first two shown; empty = the 3rd and 4th earlier releases)", type: "list", fields: [
+      { key: "more", label: "More greatest hits (listed after the ones above)", type: "list", fields: [
         { key: "title", label: "Title", type: "text", required: true },
         { key: "youtubeId", label: "YouTube URL", type: "youtube", required: true },
       ] },
@@ -247,6 +247,46 @@ export const contentTypes = {
       { key: "image", label: "Picture", type: "image", required: true },
     ],
   },
+  classics: {
+    label: "Classic Songs",
+    help: "Our Classics on the website's Classic Songs pages (Pop Songs, Ghazals, Remixes, Bhajans). Bhajans also show on the Devotional Songs page.",
+    titleField: "title",
+    fields: [
+      { key: "title", label: "Song title", type: "text", required: true },
+      { key: "kind", label: "Type", type: "select", required: true, options: [
+        { value: "pop", label: "Pop song" },
+        { value: "ghazal", label: "Ghazal" },
+        { value: "remix", label: "Remix" },
+        { value: "bhajan", label: "Bhajan" },
+      ] },
+      { key: "artists", label: "Singers / featuring", type: "text", help: "e.g. Asha Bhosle, ft. Milind Soman" },
+      { key: "youtubeId", label: "YouTube video URL", type: "youtube" },
+      { key: "about", label: "About the song (its page)", type: "textarea" },
+    ],
+  },
+  superstars: {
+    label: "Superstars",
+    help: "The Superstars tab of RSF Artists: stars who worked with Rao & Sapru, and those Radhika Rao & Vinay Sapru introduced.",
+    titleField: "name",
+    fields: [
+      { key: "name", label: "Name", type: "text", required: true },
+      { key: "role", label: "Role (the page's filter)", type: "select", required: true, options: [
+        { value: "actor", label: "Actor" },
+        { value: "actress", label: "Actress" },
+        { value: "singer", label: "Singer" },
+        { value: "composer", label: "Music director / composer / DJ" },
+        { value: "choreographer", label: "Choreographer / dancer" },
+      ] },
+      { key: "introduced", label: "Introduced by Radhika Rao & Vinay Sapru", type: "boolean" },
+      { key: "knownFor", label: "With Rao & Sapru (songs / films)", type: "text" },
+      { key: "photo", label: "Photo", type: "image" },
+      { key: "photoSource", label: "Photo credit link (if required by its licence)", type: "url" },
+      { key: "bio", label: "Description", type: "textarea" },
+      { key: "wikipedia", label: "Wikipedia URL", type: "url" },
+      { key: "instagram", label: "Instagram URL", type: "url" },
+      { ...video, label: "YouTube videos with Rao & Sapru" },
+    ],
+  },
   journey: {
     label: "Journey Stories",
     help: "The Our Journey pages. Story numbers follow this order.",
@@ -328,11 +368,20 @@ export const sections = [
     title: "Music",
     items: [
       { id: "songs", label: "All Songs", type: "projects", filter: { category: ["music-videos"] } },
-      songs("love", "Love Songs"),
-      songs("dance", "Dance Songs"),
+      { id: "songs-love-dance", label: "Love & Dance Songs", type: "projects", filter: { category: ["music-videos"], genre: ["love", "dance"] } },
       songs("devotional", "Devotional Songs"),
       songs("punjabi-shabad", "Punjabi Shabad / Gurbani"),
       { id: "live", label: "Live Events", type: "projects", filter: { category: ["live-events"] } },
+    ],
+  },
+  {
+    title: "Classic Songs",
+    items: [
+      { id: "classics", label: "All Classic Songs", type: "classics" },
+      { id: "classics-pop", label: "Pop Songs", type: "classics", filter: { kind: ["pop"] } },
+      { id: "classics-ghazal", label: "Ghazals", type: "classics", filter: { kind: ["ghazal"] } },
+      { id: "classics-remix", label: "Remixes", type: "classics", filter: { kind: ["remix"] } },
+      { id: "classics-bhajan", label: "Bhajans", type: "classics", filter: { kind: ["bhajan"] } },
     ],
   },
   {
@@ -340,6 +389,7 @@ export const sections = [
     items: [
       { id: "actors", label: "Actors & Actresses", type: "actors" },
       { id: "singers", label: "Singers", type: "talent" },
+      { id: "superstars", label: "Superstars", type: "superstars" },
     ],
   },
   {

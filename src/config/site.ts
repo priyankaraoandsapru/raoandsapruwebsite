@@ -36,8 +36,8 @@ const films = [
   { href: "/commercials", label: "Commercial" },
 ];
 const music = [
-  { href: "/music/love-songs", label: "Love Songs" },
-  { href: "/music/dance-songs", label: "Dance Songs" },
+  { href: "/music/love-dance-songs", label: "Love & Dance Songs" },
+  { href: "/music/classics", label: "Classic Songs" },
   { href: "/music/devotional-songs", label: "Devotional Songs" },
   { href: "/music/punjabi-shabad-gurbani", label: "Punjabi Shabad / Gurbani" },
   { href: "/music/journey", label: "Journey" },
@@ -45,6 +45,7 @@ const music = [
 const talents = [
   { href: "/artists/actors", label: "Actors" },
   { href: "/artists/singers", label: "Singers" },
+  { href: "/artists/superstars", label: "Superstars" },
 ];
 
 // Header menus: inside a division the header shows its own pages; the home menu links the three divisions and

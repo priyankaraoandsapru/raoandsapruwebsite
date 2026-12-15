@@ -30,6 +30,7 @@ export const getData = cache(async () => {
     divisions: divisionsFrom(cms.divisions ?? []),
     services: (cms.services ?? []).map((s) => ({ ...s, deliverables: lines(s.deliverables) })),
     stories: storiesFrom(cms.journey ?? []),
+    classics: cms.classics ?? [],
     contact: {
       approved: !!info?.showContacts,
       phones: (info?.phones ?? []).map((p) => ({ label: p.number, tel: p.number.replace(/[^\d+]/g, "") })),

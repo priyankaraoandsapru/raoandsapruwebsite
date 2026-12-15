@@ -10,7 +10,7 @@ const heading = {
   fontSize: "xs",
   fontWeight: "500",
   letterSpacing: "0.22em",
-  textTransform: "uppercase",
+  textTransform: "capitalize",
   color: "gold",
   mb: "4",
 } as const;

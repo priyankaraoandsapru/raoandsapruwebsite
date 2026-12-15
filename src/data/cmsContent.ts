@@ -20,6 +20,8 @@ export type Cms = Partial<{
   newRelease: { youtubeId: string; title: string; previous?: { title: string; youtubeId: string }[]; promoImages?: Image[] } | null;
   divisions: CmsDivision[];
   services: { title: string; id: string; body: string; detail: string; deliverables?: string; image: Img }[];
+  classics?: { title: string; kind: "pop" | "ghazal" | "remix" | "bhajan"; artists?: string; youtubeId?: string; about?: string }[];
+  superstars?: { name: string; role: string; introduced?: boolean; knownFor?: string; photo?: Image; photoSource?: string; bio?: string; wikipedia?: string; instagram?: string; videos?: { title: string; url: string }[] }[];
   journey: { title: string; slug: string; showOn: "both" | "films" | "music"; image: Img; body: string }[];
   companyInfo: {
     showContacts?: boolean;

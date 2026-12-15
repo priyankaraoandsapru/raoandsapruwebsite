@@ -115,7 +115,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <h2 id="about" className="h2">
             {isFilm ? "About the film" : "About the music"}
           </h2>
-          {p.synopsis ? <p className="lead">{p.synopsis}</p> : <p className="pending">Approved synopsis needed</p>}
+          {p.synopsis ? <p className="lead prose">{p.synopsis}</p> : <p className="pending">Approved synopsis needed</p>}
           {wiki && (
             <div className={s.wiki}>
               <h3 className="h3">{wiki.title === p.title || isFilm ? `More about ${wiki.title}` : `About the film ${wiki.title}`}</h3>

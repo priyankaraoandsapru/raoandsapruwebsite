@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 // Legacy raoandsapru.com URLs → new routes (see docs/SEO_REDIRECTS.md for the full map and open items).
 const legacy: [string, string][] = [
+  // love and dance songs share one page
+  ["/music/love-songs", "/music/love-dance-songs"],
+  ["/music/dance-songs", "/music/love-dance-songs"],
   // Talents became Artists; the lyric writer and composer pages were removed
   ["/talents/lyricists/:path*", "/artists"],
   ["/talents/composers/:path*", "/artists"],

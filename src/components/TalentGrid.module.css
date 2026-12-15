@@ -57,7 +57,7 @@
 .kind {
   font-size: 0.68rem;
   letter-spacing: 0.18em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--gold);
 }
 .name {

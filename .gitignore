@@ -44,3 +44,6 @@ next-env.d.ts
 
 # generated before dev/build from the admin API (scripts/pull-content.mjs)
 /src/data/cms.json
+
+# source documents kept locally, never published on the website
+/public/*.pdf

@@ -59,7 +59,7 @@
 .crumbs {
   font-size: var(--step--1);
   letter-spacing: 0.16em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--ivory-muted);
   margin-bottom: var(--space-2);
 }
@@ -81,7 +81,7 @@
 .facts dt {
   font-size: 0.7rem;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--gold);
 }
 .facts dd {
@@ -114,7 +114,7 @@
 .credits dt {
   font-size: 0.7rem;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--gold);
 }
 .credits dd {

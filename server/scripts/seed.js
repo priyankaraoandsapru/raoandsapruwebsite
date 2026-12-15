@@ -146,4 +146,60 @@ if (!(await Item.exists(PROMO_STRIP))) {
   console.log(`projects: ${res.modifiedCount} songs put in the home Promo Videos strip`);
   await Item.create({ type: "_migration", data: { name: "home-promo-strip-2026-12" } });
 }
+// Once: the Films and Music home cards' new wording (2026-12-15), only where the old starting text is unchanged.
+const CARD_TEXT = { type: "_migration", "data.name": "home-card-text-2026-12" };
+if (!(await Item.exists(CARD_TEXT))) {
+  const cards = await Item.findOne({ type: "homeCards" });
+  if (cards) {
+    const swaps = {
+      filmsLine: ["Films written and directed by Radhika Rao & Vinay Sapru.", "Films written, directed and produced by Radhika Rao & Vinay Sapru."],
+      musicLine: ["Chart-topping music videos, film songs, live events and promos.", "Songs composed, curated, directed, written and produced by Radhika Rao & Vinay Sapru."],
+    };
+    for (const [key, [from, to]] of Object.entries(swaps)) if (cards.data[key] === from) cards.data[key] = to;
+    cards.markModified("data");
+    await cards.save();
+    console.log("homeCards: new Films and Music card text");
+  }
+  await Item.create({ type: "_migration", data: { name: "home-card-text-2026-12" } });
+}
+// Once: songs the Musical Journey PDF lists under Love / Dance Songs get that type, only where none is set yet.
+const LOVE_DANCE = { type: "_migration", "data.name": "love-dance-songs-2026-12" };
+if (!(await Item.exists(LOVE_DANCE))) {
+  const slugs = ["vaaste", "ye-raat-khaas-hai", "dabangg-songs", "dabangg-2-songs", "dabangg-3-songs", "prem-ratan-dhan-payo-songs", "jai-ho-songs"];
+  const res = await Item.updateMany(
+    { type: "projects", "data.slug": { $in: slugs }, "data.genre": { $in: [null, ""] } },
+    { $set: { "data.genre": "love" } },
+  );
+  console.log(`projects: ${res.modifiedCount} songs marked Love & Dance`);
+  await Item.create({ type: "_migration", data: { name: "love-dance-songs-2026-12" } });
+}
+// Once: the rest of the Musical Journey PDF: its missing love / dance songs as new song pages, and its videos
+// (Habibi Ke Nain, the Amazon Music multicam episodes) added to their projects when not there yet.
+const PDF_CONTENT = { type: "_migration", "data.name": "pdf-content-2026-12" };
+if (!(await Item.exists(PDF_CONTENT))) {
+  let order = (await Item.findOne({ type: "projects" }).sort({ order: -1 }))?.order ?? 0;
+  for (const slug of ["besharam-bewafa", "jhooth-bole-kauwa-kaate"]) {
+    const row = seed.projects.find((p) => p.slug === slug);
+    if (!row || (await Item.exists({ type: "projects", "data.slug": slug }))) continue;
+    const { data, errors } = clean("projects", row);
+    if (Object.keys(errors).length) {
+      console.warn(`projects ${slug} skipped:`, errors);
+      continue;
+    }
+    await Item.create({ type: "projects", data, order: ++order });
+    console.log(`projects: added ${slug}`);
+  }
+  for (const [slug, videos] of Object.entries(seed._extraVideos ?? {})) {
+    const item = await Item.findOne({ type: "projects", "data.slug": slug });
+    if (!item) continue;
+    const have = item.data.videos ?? [];
+    const add = videos.filter(([, id]) => !have.some((v) => v.url?.includes(id))).map(([title, id]) => ({ title, url: `https://www.youtube.com/watch?v=${id}` }));
+    if (!add.length) continue;
+    item.data = { ...item.data, videos: [...have, ...add] };
+    item.markModified("data");
+    await item.save();
+    console.log(`projects: ${add.length} videos added to ${slug}`);
+  }
+  await Item.create({ type: "_migration", data: { name: "pdf-content-2026-12" } });
+}
 await mongoose.disconnect();

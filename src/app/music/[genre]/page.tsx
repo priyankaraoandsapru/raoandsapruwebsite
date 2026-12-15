@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MarqueeGrid } from "@/components/MarqueeGrid";
+import { SongCard } from "@/components/SongCard";
 import { getData } from "@/data/getData";
-import { genreProjects, genres } from "@/data/projects";
+import { classicUrl, genreProjects, genres } from "@/data/projects";
+import s from "@/components/Division.module.css";
 
 const intro: Record<string, string> = {
-  love: "Love songs directed by Radhika Rao & Vinay Sapru, “who shoot love the best”.",
-  dance: "Dance numbers, party anthems and hook steps from RSF Music.",
+  "love-dance": "Love songs, dance numbers and party anthems directed by Radhika Rao & Vinay Sapru, “who shoot love the best”.",
   devotional: "Devotional songs from RSF Music.",
   "punjabi-shabad": "Punjabi shabad and gurbani from RSF Music.",
 };
@@ -30,7 +31,10 @@ export async function generateMetadata({ params }: PageProps<"/music/[genre]">):
 export default async function GenrePage({ params }: PageProps<"/music/[genre]">) {
   const g = await genreOf(params);
   if (!g) notFound();
-  const items = genreProjects((await getData()).projects, g.id);
+  const { projects, classics } = await getData();
+  const items = genreProjects(projects, g);
+  // the classic bhajans also belong on Devotional Songs
+  const bhajans = g.id === "devotional" ? classics.filter((c) => c.kind === "bhajan") : [];
   return (
     <div className="container page-top section">
       <p className="eyebrow">RSF Music</p>
@@ -39,13 +43,29 @@ export default async function GenrePage({ params }: PageProps<"/music/[genre]">)
       <hr className="rule" />
       {items.length ? (
         <MarqueeGrid projects={items} />
-      ) : (
+      ) : bhajans.length ? null : (
         <div>
           <p className="h3">New {g.label.toLowerCase()} are on their way.</p>
           <Link href="/music" className="btn btn--ghost">
             Explore all RSF Music
           </Link>
         </div>
+      )}
+      {bhajans.length > 0 && (
+        <section className="section" aria-labelledby="bhajans-title" style={items.length ? undefined : { paddingTop: 0 }}>
+          <h2 id="bhajans-title" className="h2">
+            <Link href="/music/classics/bhajans" style={{ color: "inherit", textDecoration: "none" }}>
+              Bhajans <span style={{ color: "var(--gold)" }}>→</span>
+            </Link>
+          </h2>
+          <ul className={s.songGrid}>
+            {bhajans.map((c, i) => (
+              <li key={`${c.title}-${i}`}>
+                <SongCard title={c.title} sub={c.artists} id={c.youtubeId} href={classicUrl(c)} />
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );

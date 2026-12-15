@@ -17,7 +17,7 @@
   order: 2;
   font-size: var(--step--1);
   letter-spacing: 0.16em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--ivory-muted);
 }
 .facts dd {
@@ -91,7 +91,7 @@
 }
 .credits dt {
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--ivory-muted);
 }
 .credits dd {
@@ -99,14 +99,6 @@
 }
 
 /* ===== Music: song wall ===== */
-.songs {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-3);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-}
 .song {
   display: grid;
   gap: 0.75rem;
@@ -143,4 +135,27 @@
 .songFrom {
   font-size: var(--step--1);
   color: var(--ivory-muted);
+}
+.noVideo {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  white-space: nowrap;
+}
+/* sub-links, e.g. the classic song types */
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+}
+.songGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
 }

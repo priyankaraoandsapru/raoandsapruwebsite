@@ -51,7 +51,7 @@
 .role {
   font-size: 0.7rem;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--gold);
 }
 .name {
@@ -77,7 +77,7 @@
 .more {
   font-size: 0.7rem;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--gold);
   opacity: 0.7;
   transition: opacity 0.3s, transform 0.4s var(--ease);

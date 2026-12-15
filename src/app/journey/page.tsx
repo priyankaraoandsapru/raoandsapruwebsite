@@ -26,7 +26,7 @@ export default async function JourneyPage() {
     <div className="container page-top section">
       <p className="eyebrow">Our journey</p>
       <h1 className="display">Stories behind the songs</h1>
-      <p className="lead">{journeyIntro}</p>
+      <p className="lead prose">{journeyIntro}</p>
       <hr className="rule" />
 
       <JourneyList stories={stories} label="Our journey, story by story" />

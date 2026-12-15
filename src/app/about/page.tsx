@@ -19,7 +19,7 @@ export default async function AboutPage() {
       <section className="container page-top section">
         <p className="eyebrow">Our story</p>
         <h1 className="display">About Rao &amp; Sapru Films</h1>
-        <p className="lead">{intro.body}</p>
+        <p className="lead prose">{intro.body}</p>
         <p>{intro.more}</p>
       </section>
 

@@ -98,7 +98,7 @@
   border-radius: 999px;
   font-size: 0.75rem;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: var(--gold);
   text-decoration: none;
   transition: background 0.3s, color 0.3s, border-color 0.3s;

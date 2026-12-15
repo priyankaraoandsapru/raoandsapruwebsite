@@ -21,7 +21,7 @@ function F({ label, error, children }: { label: string; error?: string; children
   const required = label.endsWith("*");
   return (
     <Field.Root invalid={!!error} required={required}>
-      <Field.Label fontSize="xs" letterSpacing="0.12em" textTransform="uppercase" color="ivoryMuted">
+      <Field.Label fontSize="xs" letterSpacing="0.12em" textTransform="capitalize" color="ivoryMuted">
         {label.replace(" *", "")}
         {required && <Field.RequiredIndicator color="gold" />}
       </Field.Label>
@@ -139,7 +139,7 @@ export function EnquiryForm({ email }: { email?: string }) {
           alignSelf="start"
           rounded="sm"
           letterSpacing="0.16em"
-          textTransform="uppercase"
+          textTransform="capitalize"
           fontSize="sm"
           loading={status === "sending"}
           loadingText="Sending…"

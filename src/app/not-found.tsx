@@ -18,10 +18,10 @@ export default function NotFound() {
       <h1 className="display">Scene not found.</h1>
       <p className="lead">The page you’re looking for has moved or never made the final cut.</p>
       <HStack gap="4" wrap="wrap" mt="10">
-        <Button asChild colorPalette="gold" size="xl" rounded="sm" textTransform="uppercase" letterSpacing="0.16em" fontSize="sm">
+        <Button asChild colorPalette="gold" size="xl" rounded="sm" textTransform="capitalize" letterSpacing="0.16em" fontSize="sm">
           <Link href="/">Back home</Link>
         </Button>
-        <Button asChild variant="outline" colorPalette="gold" color="ivory" size="xl" rounded="sm" textTransform="uppercase" letterSpacing="0.16em" fontSize="sm">
+        <Button asChild variant="outline" colorPalette="gold" color="ivory" size="xl" rounded="sm" textTransform="capitalize" letterSpacing="0.16em" fontSize="sm">
           <Link href="/work">See our work</Link>
         </Button>
       </HStack>

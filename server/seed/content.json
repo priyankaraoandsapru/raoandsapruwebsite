@@ -318,6 +318,10 @@
     {
      "title": "Farebi Naina",
      "url": "https://www.youtube.com/watch?v=8_o-r7R8e4s"
+    },
+    {
+     "title": "Habibi Ke Nain",
+     "url": "https://www.youtube.com/watch?v=trlCaSOPTeA"
     }
    ],
    "image": {
@@ -909,7 +913,53 @@
     }
    ],
    "officialUrl": "https://www.youtube.com/watch?v=D8KOVyUuxl8&list=PL9bw4S5ePsEHFcCo_hnQnsOhEO6M2wmOg",
-   "gallery": []
+   "gallery": [],
+   "videos": [
+    {
+     "title": "Enni Sohni / Crazy Habibi · Guru Randhawa, Tulsi Kumar",
+     "url": "https://www.youtube.com/watch?v=D8KOVyUuxl8"
+    },
+    {
+     "title": "Wah Wai Wah / Nikle Current · Neeti Mohan, Sukh-E",
+     "url": "https://www.youtube.com/watch?v=TEQD2kcQqO0"
+    },
+    {
+     "title": "She Don't Know / Ankh Lad Jaave · Dhvani Bhanushali, Millind Gaba",
+     "url": "https://www.youtube.com/watch?v=RuDQHtnIzHU"
+    },
+    {
+     "title": "Chan Kitthan / Mere Sohneya · Akhil Sachdeva, Kaur B",
+     "url": "https://www.youtube.com/watch?v=Td3F5GcMiy4"
+    },
+    {
+     "title": "Roi Na / Maahi Ve · Kanika Kapoor, Ninja",
+     "url": "https://www.youtube.com/watch?v=43OkRqN86WQ"
+    },
+    {
+     "title": "Photo / Main Teri Rani · Shipra Goyal, Karan Sehmbi",
+     "url": "https://www.youtube.com/watch?v=_DGROK3G7jI"
+    },
+    {
+     "title": "Chahtaan / Dard · Palak Muchhal, Jordan Sandhu",
+     "url": "https://www.youtube.com/watch?v=sUMdUQfxt7E"
+    },
+    {
+     "title": "Baby Doll / Chittiyaan Kalaiyaan · Jonita Gandhi, Meet Bros",
+     "url": "https://www.youtube.com/watch?v=N7s9GHEO70o"
+    },
+    {
+     "title": "Laung Laachi / Sheesha · Harshdeep Kaur, Ranjit Bawa",
+     "url": "https://www.youtube.com/watch?v=5JmaHz1xeOw"
+    },
+    {
+     "title": "Mere Naina Vich / Rehne De · Hans Raj Hans, Navraj Hans, Yuvraaj Hans",
+     "url": "https://www.youtube.com/watch?v=L2DHPr-8tVE"
+    },
+    {
+     "title": "Teri Lor Nahin / Rabba · Asees Kaur, Inder Chahal",
+     "url": "https://www.youtube.com/watch?v=ihqu66piyrQ"
+    }
+   ]
   },
   {
    "slug": "all-saints-debut-album-promo",
@@ -976,6 +1026,78 @@
     "height": 400
    },
    "gallery": []
+  },
+  {
+   "title": "Besharam Bewafa",
+   "slug": "besharam-bewafa",
+   "category": "music-videos",
+   "genre": "love",
+   "year": 2021,
+   "image": {
+    "src": "/work/besharam-bewafa.webp",
+    "alt": "Besharam Bewafa",
+    "width": 1280,
+    "height": 720
+   },
+   "logline": "B Praak and Jaani's heartbreak song with Divya Khosla Kumar, directed by Radhika Rao & Vinay Sapru.",
+   "synopsis": "Besharam Bewafa is a love song sung by B Praak, written and composed by Jaani, released by T-Series. The music video, starring Divya Khosla Kumar, Gautam Gulati and Siddharth Gupta, was directed by Radhika Rao & Vinay Sapru.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Singer",
+     "name": "B Praak"
+    },
+    {
+     "role": "Music & Lyrics",
+     "name": "Jaani"
+    },
+    {
+     "role": "Label",
+     "name": "T-Series (Bhushan Kumar)"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Besharam Bewafa",
+     "url": "https://www.youtube.com/watch?v=DRyQKYkyfU0"
+    }
+   ]
+  },
+  {
+   "title": "Jhooth Bole Kauwa Kaate",
+   "slug": "jhooth-bole-kauwa-kaate",
+   "category": "music-videos",
+   "genre": "dance",
+   "year": 1998,
+   "image": {
+    "src": "/work/jhooth-bole-kauwa-kaate.webp",
+    "alt": "Jhooth Bole Kauwa Kaate",
+    "width": 1280,
+    "height": 720
+   },
+   "logline": "The film's title song with Anil Kapoor and Shiamak Davar, directed by Radhika Rao & Vinay Sapru.",
+   "synopsis": "The title song of the film Jhooth Bole Kauwa Kaate, featuring Anil Kapoor and Shiamak Davar, directed by Radhika Rao & Vinay Sapru.",
+   "role": "Direction",
+   "credits": [
+    {
+     "role": "Directors",
+     "name": "Radhika Rao & Vinay Sapru"
+    },
+    {
+     "role": "Featuring",
+     "name": "Anil Kapoor, Shiamak Davar"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Jhooth Bole Kauwa Kaate",
+     "url": "https://www.youtube.com/watch?v=eMam77Gvbk8"
+    }
+   ]
   }
  ],
  "talent": [
@@ -2731,7 +2853,7 @@
  "homeCards": {
   "filmsKicker": "Feature films",
   "filmsName": "Rao & Sapru Films",
-  "filmsLine": "Films written and directed by Radhika Rao & Vinay Sapru.",
+  "filmsLine": "Films written, directed and produced by Radhika Rao & Vinay Sapru.",
   "filmsImage": {
    "src": "/work/sanam-teri-kasam.webp",
    "alt": "",
@@ -2740,7 +2862,7 @@
   },
   "musicKicker": "Music videos & live",
   "musicName": "RSF Music",
-  "musicLine": "Chart-topping music videos, film songs, live events and promos.",
+  "musicLine": "Songs composed, curated, directed, written and produced by Radhika Rao & Vinay Sapru.",
   "musicImage": {
    "src": "/work/lut-gaye.webp",
    "alt": "",
@@ -2756,5 +2878,1312 @@
    "width": 600,
    "height": 750
   }
- }
+ },
+ "classics": [
+  {
+   "title": "Parde Mein Rehne Do",
+   "kind": "pop",
+   "artists": "Asha Bhosle, ft. Biddu",
+   "youtubeId": "HyJtaRfUpCE"
+  },
+  {
+   "title": "Janam Samjha Karo",
+   "kind": "pop",
+   "artists": "Asha Bhosle, ft. Milind Soman",
+   "youtubeId": "qklxFIzVNy0"
+  },
+  {
+   "title": "Le Gayi Le Gayi",
+   "kind": "pop",
+   "artists": "Asha Bhosle, ft. Riya Sen",
+   "youtubeId": "LI1jbag2zIk"
+  },
+  {
+   "title": "Aiyo Rama",
+   "kind": "pop",
+   "artists": "Falguni Pathak",
+   "youtubeId": "Dzcxq4tVpIE"
+  },
+  {
+   "title": "Yaad Piya Ki Aane Lagi",
+   "kind": "pop",
+   "artists": "Falguni Pathak",
+   "youtubeId": "ACZ0BN3cVWw"
+  },
+  {
+   "title": "Maine Payal Hai Chhankai",
+   "kind": "pop",
+   "artists": "Falguni Pathak"
+  },
+  {
+   "title": "O Piya",
+   "kind": "pop",
+   "artists": "Falguni Pathak"
+  },
+  {
+   "title": "Meri Chunar Udd Udd Jaye",
+   "kind": "pop",
+   "artists": "Falguni Pathak",
+   "youtubeId": "4V2SU8LMXxo"
+  },
+  {
+   "title": "Indhana Winva",
+   "kind": "pop",
+   "artists": "Falguni Pathak",
+   "youtubeId": "hNAvRwuamfA"
+  },
+  {
+   "title": "Pal Pal Teri Yaad",
+   "kind": "pop",
+   "artists": "Falguni Pathak",
+   "youtubeId": "W9jDkapPgKo"
+  },
+  {
+   "title": "Saawariyan Teri Yaad Mein",
+   "kind": "pop",
+   "artists": "Falguni Pathak"
+  },
+  {
+   "title": "Aankhon Mein Tera Hi Chehra",
+   "kind": "pop",
+   "artists": "Aryans"
+  },
+  {
+   "title": "Yeh Hawa Kehti Hai Kya",
+   "kind": "pop",
+   "artists": "Aryans",
+   "youtubeId": "2111NnlqeDg"
+  },
+  {
+   "title": "Dekha Hai Teri Aankhon Ko",
+   "kind": "pop",
+   "artists": "Aryans",
+   "youtubeId": "C8WCeSEj_kE"
+  },
+  {
+   "title": "Nabi Buba Nabi",
+   "kind": "pop",
+   "artists": "Daler Mehndi"
+  },
+  {
+   "title": "Mohabbat Kar Le & Jaane Kisne",
+   "kind": "pop",
+   "artists": "Shiamak Davar",
+   "youtubeId": "BmF90K-0rT8"
+  },
+  {
+   "title": "Ho Raha Hai Sama",
+   "kind": "pop",
+   "artists": "Anu Malik"
+  },
+  {
+   "title": "Chamak Cham Chamke",
+   "kind": "pop",
+   "artists": "K J Yesudas, ft. Rimi Sen",
+   "youtubeId": "hkfbO1kUbeI"
+  },
+  {
+   "title": "Tere Bin Jeena Nahi",
+   "kind": "pop",
+   "artists": "Bali Brahmbhatt",
+   "youtubeId": "GVU4F1JfpyM"
+  },
+  {
+   "title": "Yeh Dil Sun Raha Hai",
+   "kind": "pop",
+   "artists": "ft. Sophie Chaudhary",
+   "youtubeId": "S1kQh1XalXo"
+  },
+  {
+   "title": "Haseena (Jeena Mujhko Seekha Do)",
+   "kind": "pop",
+   "artists": "Leslie Lewis",
+   "youtubeId": "_qRosPY423s"
+  },
+  {
+   "title": "Raat Din Khayal",
+   "kind": "pop",
+   "artists": "Anuradha Paudwal",
+   "youtubeId": "G2LtCQ2UVq8"
+  },
+  {
+   "title": "Sau Rang Barse",
+   "kind": "pop",
+   "artists": "Sanchita, ft. Neha Dhupia",
+   "youtubeId": "JLtH0ubCotU"
+  },
+  {
+   "title": "Aaeena",
+   "kind": "ghazal",
+   "artists": "Jagjit Singh"
+  },
+  {
+   "title": "Kahin Kahin Se Har Chehra",
+   "kind": "ghazal",
+   "artists": "Jagjit Singh, Asha Bhosle, Lata Mangeshkar, ft. Riya Sen",
+   "youtubeId": "E4EDXMynHpI"
+  },
+  {
+   "title": "Dil Kahin Hosh Kahin",
+   "kind": "ghazal",
+   "artists": "Jagjit Singh, Asha Bhosle, Lata Mangeshkar",
+   "youtubeId": "hfL9V1PLMjs"
+  },
+  {
+   "title": "Jawab Jinka Nahi",
+   "kind": "ghazal",
+   "artists": "Jagjit Singh",
+   "youtubeId": "orSr797qRKk"
+  },
+  {
+   "title": "Aahista Kijiye Baatein",
+   "kind": "ghazal",
+   "artists": "Pankaj Udhas",
+   "youtubeId": "HbQud4yWoog"
+  },
+  {
+   "title": "Chandi Jaisa Rang",
+   "kind": "ghazal",
+   "artists": "Pankaj Udhas",
+   "youtubeId": "G4NAKKy5k0g"
+  },
+  {
+   "title": "Sach Bolta Hoon",
+   "kind": "ghazal",
+   "artists": "Pankaj Udhas",
+   "youtubeId": "ZmlC8UUyZcE"
+  },
+  {
+   "title": "Jaaneman",
+   "kind": "ghazal",
+   "artists": "Pankaj Udhas",
+   "youtubeId": "rHGlryjgaYs"
+  },
+  {
+   "title": "Oh Saahiba",
+   "kind": "ghazal",
+   "artists": "Pankaj Udhas",
+   "youtubeId": "yaWkTzEisqY"
+  },
+  {
+   "title": "Dasht-e-Veeran",
+   "kind": "ghazal",
+   "artists": "Ghulam Ali",
+   "youtubeId": "xym2snyUxn0"
+  },
+  {
+   "title": "Aik Bas Tu Hi Nahin",
+   "kind": "ghazal",
+   "artists": "Abida Parveen",
+   "youtubeId": "VcU6eiO00Hs"
+  },
+  {
+   "title": "Shama Jalaye Rakhna",
+   "kind": "ghazal",
+   "artists": "Bhupinder & Mitali",
+   "youtubeId": "qHC4PfvOLJs"
+  },
+  {
+   "title": "Leja Re",
+   "kind": "ghazal",
+   "artists": "Ustad Sultan Khan, Shreya Ghoshal",
+   "youtubeId": "TQR70KKYMmQ"
+  },
+  {
+   "title": "Kinna Sohna",
+   "kind": "remix",
+   "artists": "ft. Arjun Rampal"
+  },
+  {
+   "title": "Mera Laung Gawacha",
+   "kind": "remix",
+   "artists": "Bally Sagoo",
+   "youtubeId": "WZh8YNltaLY"
+  },
+  {
+   "title": "Woh Chali Woh Chali",
+   "kind": "remix",
+   "artists": "Neeraj Sridhar, Bombay Vikings",
+   "youtubeId": "8OwbwYNw4Pk"
+  },
+  {
+   "title": "Tera Mera Pyaar Sanam",
+   "kind": "remix",
+   "artists": "Neeraj Sridhar, Falguni Pathak",
+   "youtubeId": "_4Y_xoLRUhc"
+  },
+  {
+   "title": "Gur Naal Ishq Mitha",
+   "kind": "remix",
+   "artists": "Malkit Singh, ft. Malaika Arora",
+   "youtubeId": "OAKag1aFDy8"
+  },
+  {
+   "title": "Tu Tu Hai Wahi",
+   "kind": "remix",
+   "artists": "ft. Mahi Vij",
+   "youtubeId": "WznFW-U9FSM"
+  },
+  {
+   "title": "Shake It Daddy (Nahi Nahi)",
+   "kind": "remix",
+   "artists": "ft. Ayesha Takia",
+   "youtubeId": "sCXfYjC3QJc"
+  },
+  {
+   "title": "Kanta Laga",
+   "kind": "remix",
+   "artists": "ft. Shefali Jariwala",
+   "youtubeId": "j4l9ko8-Qys"
+  },
+  {
+   "title": "Kaliyon Ka Chaman",
+   "kind": "remix",
+   "artists": "ft. Meghna Naidu"
+  },
+  {
+   "title": "Gabbar Mix",
+   "kind": "remix",
+   "artists": "ft. Nirmal Pandey"
+  },
+  {
+   "title": "Dil Hai Deewana",
+   "kind": "remix",
+   "artists": "ft. Arjun Kapoor, Rakul Preet Singh",
+   "youtubeId": "29LJIa6TvM4"
+  },
+  {
+   "title": "Mere Angne Mein",
+   "kind": "remix",
+   "artists": "ft. Jacqueline Fernandez",
+   "youtubeId": "miALiNbU0wY"
+  },
+  {
+   "title": "Sehri Babu",
+   "kind": "remix",
+   "artists": "ft. Reshma Bombaywala",
+   "youtubeId": "gna2Weny6TE"
+  },
+  {
+   "title": "Chadti Jawani",
+   "kind": "remix",
+   "youtubeId": "SqpmLLRMyUQ"
+  },
+  {
+   "title": "Ram Ratan Dhan Payo",
+   "kind": "bhajan",
+   "artists": "Lata Mangeshkar",
+   "youtubeId": "eVzyOEhTBy8"
+  },
+  {
+   "title": "Suraj Ki Garmi",
+   "kind": "bhajan",
+   "artists": "Anup Jalota",
+   "youtubeId": "ZISTjz7X9ck"
+  },
+  {
+   "title": "Man Mein Ram Basale",
+   "kind": "bhajan",
+   "artists": "Jagjit Singh",
+   "youtubeId": "kT_bBEx7HHw"
+  },
+  {
+   "title": "Namami Devi Narmade",
+   "kind": "bhajan",
+   "artists": "Pandit Jasraj",
+   "youtubeId": "kU5imQnRfiI"
+  }
+ ],
+ "_extraVideos": {
+  "dabangg-3-songs": [
+   [
+    "Habibi Ke Nain",
+    "trlCaSOPTeA"
+   ]
+  ],
+  "amazon-mixtape-season-2": [
+   [
+    "Enni Sohni / Crazy Habibi · Guru Randhawa, Tulsi Kumar",
+    "D8KOVyUuxl8"
+   ],
+   [
+    "Wah Wai Wah / Nikle Current · Neeti Mohan, Sukh-E",
+    "TEQD2kcQqO0"
+   ],
+   [
+    "She Don't Know / Ankh Lad Jaave · Dhvani Bhanushali, Millind Gaba",
+    "RuDQHtnIzHU"
+   ],
+   [
+    "Chan Kitthan / Mere Sohneya · Akhil Sachdeva, Kaur B",
+    "Td3F5GcMiy4"
+   ],
+   [
+    "Roi Na / Maahi Ve · Kanika Kapoor, Ninja",
+    "43OkRqN86WQ"
+   ],
+   [
+    "Photo / Main Teri Rani · Shipra Goyal, Karan Sehmbi",
+    "_DGROK3G7jI"
+   ],
+   [
+    "Chahtaan / Dard · Palak Muchhal, Jordan Sandhu",
+    "sUMdUQfxt7E"
+   ],
+   [
+    "Baby Doll / Chittiyaan Kalaiyaan · Jonita Gandhi, Meet Bros",
+    "N7s9GHEO70o"
+   ],
+   [
+    "Laung Laachi / Sheesha · Harshdeep Kaur, Ranjit Bawa",
+    "5JmaHz1xeOw"
+   ],
+   [
+    "Mere Naina Vich / Rehne De · Hans Raj Hans, Navraj Hans, Yuvraaj Hans",
+    "L2DHPr-8tVE"
+   ],
+   [
+    "Teri Lor Nahin / Rabba · Asees Kaur, Inder Chahal",
+    "ihqu66piyrQ"
+   ]
+  ]
+ },
+ "superstars": [
+  {
+   "name": "Harshvardhan Rane",
+   "role": "actor",
+   "introduced": true,
+   "knownFor": "Sanam Teri Kasam",
+   "wikipedia": "https://en.wikipedia.org/wiki/Harshvardhan_Rane",
+   "bio": " Harshvardhan Rane is an Indian actor, who primarily works in Hindi and Telugu films. Rane made his screen debut with the Telugu film Thakita Thakita (2010), and made his Hindi film debut with Sanam Teri Kasam (2016), for which he received the Stardust Award for Superstar of Tomorrow – Male nomination.",
+   "photo": {
+    "src": "/cast/harshvardhan-rane.jpg",
+    "alt": "Portrait of Harshvardhan Rane"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Harshvardhan_Rane_graces_Vogue_Beauty_Awards_2017.jpg",
+   "instagram": "https://www.instagram.com/harshvardhanrane/"
+  },
+  {
+   "name": "Mawra Hocane",
+   "role": "actress",
+   "introduced": false,
+   "knownFor": "Sanam Teri Kasam",
+   "wikipedia": "https://en.wikipedia.org/wiki/Mawra_Hocane",
+   "bio": "Mawra Hussain, known professionally as Mawra Hocane, is a Pakistani actress who primarily works in Urdu television. She made her acting debut in 2011 with Khichari Salsa. She made her Bollywood debut with the romantic tragedy, Sanam Teri Kasam (2016) and her Pakistani film debut with the comedy drama Jawani Phir Nahi Ani 2 (2018).",
+   "photo": {
+    "src": "/cast/mawra-hocane.jpg",
+    "alt": "Portrait of Mawra Hocane"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Mawra_Hocane_at_Launch_of_%27Tera_Chehra%27_at_Arijit_Singh%27s_concert01_%28cropped%29.jpg",
+   "instagram": "https://www.instagram.com/mawrellous/"
+  },
+  {
+   "name": "Salman Khan",
+   "role": "actor",
+   "introduced": false,
+   "knownFor": "Lucky: No Time for Love, Dabangg, Prem Ratan Dhan Payo, Jai Ho",
+   "wikipedia": "https://en.wikipedia.org/wiki/Salman_Khan",
+   "bio": "Salman Khan is an Indian actor, film producer, and television personality who works primarily in Hindi cinema and television. In a career spanning over three decades, his awards include two National Film Awards as a film producer, and two Filmfare Awards as an actor. He has acted in over 80 films. He has been cited as one of the most popular and commercially successful actors of Indian cinema, and was included in Forbes lists of the world's highest-paid celebrities in 2015 and 2018. Khan has a large following in India and among the Indian diaspora worldwide. His popularity has been particularly associated with commercially successful Hindi-language films, with his work spanning genres including action, comedy, romance and drama.",
+   "photo": {
+    "src": "/cast/salman-khan.jpg",
+    "alt": "Portrait of Salman Khan"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Salman_Khan_in_2023_%281%29_%28cropped%29.jpg",
+   "instagram": "https://www.instagram.com/beingsalmankhan/"
+  },
+  {
+   "name": "Mithun Chakraborty",
+   "role": "actor",
+   "introduced": false,
+   "knownFor": "Lucky: No Time for Love",
+   "wikipedia": "https://en.wikipedia.org/wiki/Mithun_Chakraborty",
+   "bio": "Mithun Chakraborty is an Indian actor, film producer, entrepreneur and politician. In a career spanning over five decades, he has done 350 films, mostly in Hindi and Bengali languages, and a few in Bhojpuri, Telugu, Odia, Tamil, Kannada, and Punjabi. Referred to as \"Mahaguru\", he is a former Rajya Sabha Member of Parliament. He is the recipient of three National Film Awards and four Filmfare Awards. In January 2024, Chakraborty was awarded the Padma Bhushan, the third-highest civilian honour by the Government of India. He was also awarded India's highest accolade in the field of cinema, the Dadasaheb Phalke Award for the year 2022, whose announcement came from the Union Ministry of Information and Broadcasting in September 2024.",
+   "photo": {
+    "src": "/cast/mithun-chakraborty.jpg",
+    "alt": "Portrait of Mithun Chakraborty"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Shri_Mithun_Chakraborty%2C_Dadasaheb_Phalke_Awardee_2022_%28cropped%29.jpg"
+  },
+  {
+   "name": "Kangana Ranaut",
+   "role": "actress",
+   "introduced": false,
+   "knownFor": "I Love NY",
+   "wikipedia": "https://en.wikipedia.org/wiki/Kangana_Ranaut",
+   "bio": "Kangna Amardeep Ranaut is an Indian actress, filmmaker, and politician serving as a Member of Parliament, Lok Sabha from Mandi since June 2024. Known for her portrayals of strong-willed, unconventional women in female-led Hindi films, she is the recipient of several awards, including four National Film Awards and four Filmfare Awards, and has featured six times in Forbes India's Celebrity 100 list. In 2020, the Government of India honoured her with the Padma Shri, the country's fourth-highest civilian award.",
+   "photo": {
+    "src": "/cast/kangana-ranaut.jpg",
+    "alt": "Portrait of Kangana Ranaut"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Kangana_Ranaut_at_Ira_Khan%27s_wedding_reception_%28cropped%29.jpg",
+   "instagram": "https://www.instagram.com/kanganaranaut/"
+  },
+  {
+   "name": "Sunny Deol",
+   "role": "actor",
+   "introduced": false,
+   "knownFor": "I Love NY",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sunny_Deol",
+   "bio": "Ajay Singh Deol, professionally known as Sunny Deol, is an Indian actor, filmmaker and former politician who works in Hindi films. One of the most commercially successful actors in the history of Indian cinema, he has worked in more than 100 films in a career spanning over four decades. He is particularly known for his angry action hero persona and various iconic dialogues, which have made Deol an enduring cultural icon of masculinity. Deol has won several awards including two National Film Awards, two Filmfare Awards, two Zee Cine Awards and one Screen Award. He was a Member of Parliament in the Lok Sabha, representing Gurdaspur in Punjab as a member of the Bharatiya Janata Party from 2019 to 2024. Forbes India named him to their Showstoppers 2026 list, recognizing the country's top 100 celebrities.",
+   "photo": {
+    "src": "/cast/sunny-deol.jpg",
+    "alt": "Portrait of Sunny Deol"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Sunny_Paaji_2024.jpg",
+   "instagram": "https://www.instagram.com/iamsunnydeol/"
+  },
+  {
+   "name": "Divya Khosla Kumar",
+   "role": "actress",
+   "introduced": true,
+   "knownFor": "Yaariyan 2, Yaad Piya Ki Aane Lagi, Teri Aankhon Mein",
+   "wikipedia": "https://en.wikipedia.org/wiki/Divya_Khosla",
+   "bio": "Divya Khosla Kumar is an Indian model, actress, producer, and director who mainly works in Hindi cinema. She has directed two films, the romantic comedy Yaariyan (2014) and the romantic drama Sanam Re (2016), and has produced Hindi films and music videos.",
+   "photo": {
+    "src": "/cast/divya-khosla-kumar.jpg",
+    "alt": "Portrait of Divya Khosla Kumar"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Divya_Khosla_Kumar.jpg",
+   "instagram": "https://www.instagram.com/divyakhossla/"
+  },
+  {
+   "name": "Meezaan Jafri",
+   "role": "actor",
+   "introduced": false,
+   "knownFor": "Yaariyan 2",
+   "wikipedia": "https://en.wikipedia.org/wiki/Meezaan_Jafri",
+   "bio": "Meezaan Jafri is an Indian actor who works in Hindi films. The son of actor Jaaved Jaaferi and grandson of comedian Jagdeep, he made his acting debut in Malaal (2019), which earned him critical praise for his performance. Jafri has since starred in Hungama 2 (2021), Yaariyan 2 (2023), and De De Pyaar De 2  (2025).",
+   "photo": {
+    "src": "/cast/meezaan-jafri.jpg",
+    "alt": "Portrait of Meezaan Jafri"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Meezaan_Jaffrey_Star_Screen_Awards_2019.jpg"
+  },
+  {
+   "name": "Anaswara Rajan",
+   "role": "actress",
+   "introduced": true,
+   "knownFor": "Yaariyan 2",
+   "wikipedia": "https://en.wikipedia.org/wiki/Anaswara_Rajan",
+   "bio": "Anaswara Rajan is an Indian actress who works primarily in Malayalam films alongside Tamil and Telugu films. She debuted as a child artist in Udaharanam Sujatha (2017). Anaswara achieved success following her portrayal of a college student in Super Sharanya (2022) and a blind sculptor in Neru (2023). The latter won her the Filmfare Award for Best Supporting Actress – Malayalam and became her breakthrough. She later appeared in the box office successes such as Abraham Ozler (2024), Guruvayoor Ambalanadayil (2024), Rekhachithram (2025), and With Love (2026).",
+   "photo": {
+    "src": "/cast/anaswara-rajan.png",
+    "alt": "Portrait of Anaswara Rajan"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Anaswara_Rajan.png",
+   "instagram": "https://www.instagram.com/anaswara.rajan/"
+  },
+  {
+   "name": "Priya Prakash Varrier",
+   "role": "actress",
+   "introduced": true,
+   "knownFor": "Yaariyan 2",
+   "wikipedia": "https://en.wikipedia.org/wiki/Priya_Prakash_Varrier",
+   "bio": "Priya Prakash Varrier is an Indian actress who works in Malayalam, Telugu, Tamil, Kannada and Hindi films. Her wink in the Malayalam film Oru Adaar Love (2019) went viral, making her the most searched-for personality through Google in India in 2018. In 2025, she made an appearance in the Tamil action-comedy film Good Bad Ugly.",
+   "photo": {
+    "src": "/cast/priya-prakash-varrier.jpg",
+    "alt": "Portrait of Priya Prakash Varrier"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Priya_Prakash_Varrier_at_PCJ_Outlook_Social_Media_Awards_2018.jpg",
+   "instagram": "https://www.instagram.com/priya.p.varrier/"
+  },
+  {
+   "name": "Yash Daas Guptaa",
+   "role": "actor",
+   "introduced": true,
+   "knownFor": "Yaariyan 2",
+   "wikipedia": "https://en.wikipedia.org/wiki/Yash_Dasgupta",
+   "bio": "Yash Dasgupta is an Indian actor, producer and TV personality active in Bengali and Hindi entertainment. He began with television dramas and debuted in the Bengali film Gangster (2016). He later debuted in Hindi with Yaariyan 2 (2023). His first appearance in Bengali cinema was in an antagonist role in Pagal Premi (2007) He was listed as the most desirable man in the Calcutta Times list of Most Desirable Men in 2014, 2015 and 2020.",
+   "photo": {
+    "src": "/cast/yash-dasgupta.jpg",
+    "alt": "Portrait of Yash Daas Guptaa"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Yashdasgupta_P51.jpeg",
+   "instagram": "https://www.instagram.com/yashdasgupta/"
+  },
+  {
+   "name": "Bhagyashri Borse",
+   "role": "actress",
+   "introduced": true,
+   "knownFor": "Yaariyan 2",
+   "wikipedia": "https://en.wikipedia.org/wiki/Bhagyashri_Borse",
+   "bio": "Bhagyashri Borse is an Indian actress who appears primarily in Telugu and Hindi films, and a few Tamil films. After doing cameo appearances in Hindi films Yaariyan 2 (2023) and Chandu Champion (2024), she made her lead debut in South with the Telugu film Mr. Bachchan (2024) for which she has won the SIIMA Award for Best Female Debut – Telugu."
+  },
+  {
+   "name": "Trisha Krishnan",
+   "role": "actress",
+   "introduced": true,
+   "knownFor": "Yaariyan 2",
+   "wikipedia": "https://en.wikipedia.org/wiki/Trisha_Krishnan",
+   "bio": "Trisha Krishnan, credited mononymously as Trisha, is an Indian actress known for her work primarily in Tamil and Telugu cinema. One of the highest-paid actresses in India, she has sustained a successful career as a leading actress for over two decades in Tamil cinema. Trisha gained prominence after winning the 1999 Miss Chennai pageant, which marked her entry into cinema. Often referred to as the \"Queen of South India\", she has received numerous accolades, including five Filmfare Awards South, a Tamil Nadu State Film Award and a Nandi Award.",
+   "photo": {
+    "src": "/superstars/trisha-krishnan.jpg",
+    "alt": "Portrait of Trisha Krishnan",
+    "width": 330,
+    "height": 446
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Trisha_Krishnan_at_PS1_pre_release_event_%283%29_%28cropped%29.jpg"
+  },
+  {
+   "name": "Shahid Kapoor",
+   "role": "actor",
+   "introduced": true,
+   "knownFor": "Aankhon Mein Tera Hi Chehra",
+   "wikipedia": "https://en.wikipedia.org/wiki/Shahid_Kapoor",
+   "bio": "Shahid Pankaj Kapoor is an Indian actor who works in Hindi films. Initially recognised for portraying romantic roles, he has since taken on parts in action films and thrillers. One of the highest-paid Indian actors, he has featured in Forbes India's Celebrity 100 list since 2012. Kapoor is the recipient of several awards, including three Filmfare Awards.",
+   "photo": {
+    "src": "/superstars/shahid-kapoor.jpg",
+    "alt": "Portrait of Shahid Kapoor",
+    "width": 330,
+    "height": 413
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Shahid_Kapoor_at_Bloody_Daddy_launch_%28cropped%29.jpg"
+  },
+  {
+   "name": "Arjun Rampal",
+   "role": "actor",
+   "introduced": true,
+   "knownFor": "Kinna Sohna",
+   "wikipedia": "https://en.wikipedia.org/wiki/Arjun_Rampal",
+   "bio": "Arjun Rampal is an Indian actor and model who mainly works in Hindi films. He has starred in more than 40 films. Described as a versatile actor by the media, Rampal has received several awards including the National Film Award for Best Supporting Actor and the Filmfare Award for Best Supporting Actor for his performance in Rock On!!.",
+   "photo": {
+    "src": "/cast/arjun-rampal.jpg",
+    "alt": "Portrait of Arjun Rampal"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Arjun_Rampal_is_the_new_Gillette_brand_ambassador.jpg",
+   "instagram": "https://www.instagram.com/rampal72/"
+  },
+  {
+   "name": "Milind Soman",
+   "role": "actor",
+   "introduced": true,
+   "knownFor": "Janam Samjha Karo",
+   "wikipedia": "https://en.wikipedia.org/wiki/Milind_Soman",
+   "bio": "Milind Usha Soman is an Indian actor, model, film producer, and fitness enthusiast. He rose to fame in the year 1995, when he got featured in Alisha Chinai's music video, Made in India. The same year, he made his debut as a television actor in A Mouthful of Sky. Later, he was seen in the Indian science fiction TV Series Captain Vyom.\nHe also participated as contestant on the reality show  Fear Factor: Khatron Ke Khiladi 3 which aired on Colors TV.",
+   "photo": {
+    "src": "/superstars/milind-soman.jpg",
+    "alt": "Portrait of Milind Soman",
+    "width": 330,
+    "height": 497
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Milind_Soman_at_the_NDTV_Marks_for_Sports_event_12.jpg"
+  },
+  {
+   "name": "Dino Morea",
+   "role": "actor",
+   "introduced": true,
+   "knownFor": "Yaad Piya Ki Aane Lagi",
+   "wikipedia": "https://en.wikipedia.org/wiki/Dino_Morea",
+   "bio": "Dino Morea is an Indian actor and former supermodel who has appeared in Hindi, Tamil, Kannada, Malayalam, and Telugu films. Morea forged a celebrated career in fashion modeling and has been cited in the media as one of India's best supermodels, setting the benchmark for style, presence, and versatility.",
+   "photo": {
+    "src": "/superstars/dino-morea.jpg",
+    "alt": "Portrait of Dino Morea",
+    "width": 182,
+    "height": 208
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Dino_Morea_at_the_pink_carpet_of_Bollywood_Hungama_OTT_India_Fest_2023_award_ceremony_%28cropped%29.jpg"
+  },
+  {
+   "name": "Riya Sen",
+   "role": "actress",
+   "introduced": true,
+   "knownFor": "Yaad Piya Ki Aane Lagi, Kahin Kahin Se Har Chehra, Le Gayi Le Gayi",
+   "wikipedia": "https://en.wikipedia.org/wiki/Riya_Sen",
+   "bio": "Riya Sen, also known as Riyaa Senn is an Indian actress and model who primarily appears in Hindi, Bengali, English, Telugu, Tamil, Malayalam and Odia films.",
+   "photo": {
+    "src": "/cast/riya-sen.jpg",
+    "alt": "Portrait of Riya Sen"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Riya_Sen_2007.jpg",
+   "instagram": "https://www.instagram.com/riyasendv/"
+  },
+  {
+   "name": "Malaika Arora",
+   "role": "actress",
+   "introduced": true,
+   "knownFor": "Gur Naal Ishq Mitha",
+   "wikipedia": "https://en.wikipedia.org/wiki/Malaika_Arora",
+   "bio": "Malaika Arora is an Indian actress, dancer, model, video jockey, and television personality who appears in Hindi-language films. Known for her various supporting roles and item numbers since the late 1990s, Arora is cited in the media as a fitness icon.",
+   "photo": {
+    "src": "/superstars/malaika-arora.jpg",
+    "alt": "Portrait of Malaika Arora",
+    "width": 330,
+    "height": 505
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Malaika_Arora_at_Big_Impact_Awards.jpg"
+  },
+  {
+   "name": "Ayesha Takia",
+   "role": "actress",
+   "introduced": true,
+   "knownFor": "Shake It Daddy (Nahi Nahi)",
+   "wikipedia": "https://en.wikipedia.org/wiki/Ayesha_Takia",
+   "bio": "Ayesha Takia Azmi is an Indian former actress who worked mainly in Hindi films. After appearing in advertisements and music video, she made her film debut in the action film action thriller Taarzan: The Wonder Car, earning the Filmfare Award for Best Female Debut. Takia gain recognition with roles in Super (2005), Socha Na Tha (2005) and Dor (2006), winning Screen Award for Best Actress – Critics. She subsequently appeared in a number of commercially unsuccessful films before starring in Wanted (2009), her highest-grossing release. Following appearances in films such as Paathshaala (2010), Salaam-e-Ishq (2007), Mod (2011), she retired from acting.",
+   "photo": {
+    "src": "/superstars/ayesha-takia.jpg",
+    "alt": "Portrait of Ayesha Takia",
+    "width": 330,
+    "height": 372
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Ayesha-Takia-Azmi-snapped-on-location-for-a-photoshoot-at-Aarey-Colony-_%28cropped%29.jpg"
+  },
+  {
+   "name": "Sameera Reddy",
+   "role": "actress",
+   "introduced": true,
+   "knownFor": "Aahista Kijiye Baatein",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sameera_Reddy",
+   "bio": "Sameera Reddy is an Indian actress who primarily worked in Hindi, Tamil and Telugu language films. She made her film debut with the 2002 film Maine Dil Tujhko Diya. Sameera is best known for starring in films such as Darna Mana Hai (2003), Musafir (2004), Jai Chiranjeeva (2005), Taxi No. 9211 (2006), Ashok (2006), Race (2008), Vaaranam Aayiram (2008), De Dana Dan (2009), Aakrosh (2010), Nadunisi Naaygal (2011), Vettai (2012) and Tezz (2012).",
+   "photo": {
+    "src": "/superstars/sameera-reddy.jpg",
+    "alt": "Portrait of Sameera Reddy",
+    "width": 330,
+    "height": 477
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Actress_Sameera_Reddy.jpg"
+  },
+  {
+   "name": "Sophie Choudry",
+   "role": "actress",
+   "introduced": true,
+   "knownFor": "Yeh Dil Sun Raha Hai",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sophie_Choudry",
+   "bio": "Sophie Choudry is a British singer and actress based in India. She has been active primarily in Hindi-language films and is also a former MTV India VJ and occasional model, and television presenter.",
+   "photo": {
+    "src": "/superstars/sophie-choudry.jpg",
+    "alt": "Portrait of Sophie Choudry",
+    "width": 330,
+    "height": 440
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Sophie_Choudry_graces_at_Timekeepers_Chopard_event_%2807%29_%28cropped%29.jpg"
+  },
+  {
+   "name": "Neha Dhupia",
+   "role": "actress",
+   "introduced": true,
+   "knownFor": "Sau Rang Barse",
+   "wikipedia": "https://en.wikipedia.org/wiki/Neha_Dhupia",
+   "bio": "Neha Dhupia is an Indian actress, model and beauty pageant titleholder. She won the title of Femina Miss India in 2002 and represented India at Miss Universe 2002. She is primarily known for her work in Hindi films and television.",
+   "photo": {
+    "src": "/superstars/neha-dhupia.jpg",
+    "alt": "Portrait of Neha Dhupia",
+    "width": 330,
+    "height": 435
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:NehaDhupia01_%28cropped%29.jpg"
+  },
+  {
+   "name": "Anil Kapoor",
+   "role": "actor",
+   "introduced": false,
+   "knownFor": "Jhooth Bole Kauwa Kaate",
+   "wikipedia": "https://en.wikipedia.org/wiki/Anil_Kapoor",
+   "bio": "Anil Kapoor is an Indian actor and producer who works primarily in Hindi films, in addition to Indian television and international films. In a career spanning over 40 years, Kapoor has appeared in more than 100 films. He has received several accolades, including two National Film Awards and seven Filmfare Awards.",
+   "photo": {
+    "src": "/superstars/anil-kapoor.jpg",
+    "alt": "Portrait of Anil Kapoor",
+    "width": 330,
+    "height": 480
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Anil_Kapoor_1.jpeg"
+  },
+  {
+   "name": "Shruti Haasan",
+   "role": "actress",
+   "introduced": false,
+   "knownFor": "Rang Jo Lagyo",
+   "wikipedia": "https://en.wikipedia.org/wiki/Shruti_Haasan",
+   "bio": "Shruti Haasan is an Indian actress and singer who predominantly works in Telugu, Tamil and Hindi films. One of South India's highest-paid actresses, she has appeared in Forbes India's Celebrity 100 list of 2015 and 2016. Haasan is the recipient of various accolades, including two Filmfare Awards South and seven SIIMA Awards.",
+   "photo": {
+    "src": "/superstars/shruti-haasan.jpg",
+    "alt": "Portrait of Shruti Haasan",
+    "width": 330,
+    "height": 439
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Shruti_Haasan_at_the_special_screening_of_the_short_film_Devi_%2832%29.jpg"
+  },
+  {
+   "name": "Sonakshi Sinha",
+   "role": "actress",
+   "introduced": false,
+   "knownFor": "Chori Kiya Re Jiya, Saanson Ne, Habibi Ke Nain",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sonakshi_Sinha",
+   "bio": "Sonakshi Sinha is an Indian actress who works in Hindi films and series. The daughter of actors and politicians Poonam and Shatrughan Sinha, she has appeared in Forbes India's Celebrity 100 list from 2012 to 2017, and in 2019. Her accolades include a Filmfare Award.",
+   "photo": {
+    "src": "/superstars/sonakshi-sinha.jpg",
+    "alt": "Portrait of Sonakshi Sinha",
+    "width": 330,
+    "height": 454
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Sonakshi_Sinha_snapped_at_Krome_Studio_in_Bandra_%285%29.jpg"
+  },
+  {
+   "name": "Arjun Kapoor",
+   "role": "actor",
+   "introduced": false,
+   "knownFor": "Dil Hai Deewana",
+   "wikipedia": "https://en.wikipedia.org/wiki/Arjun_Kapoor",
+   "bio": "Arjun Kapoor is an Indian actor who worked in Hindi cinema. Born to the Surinder Kapoor family, he is the son of film producers Boney Kapoor and Mona Shourie. Kapoor was featured in Forbes India's Celebrity 100 list from 2014 to 2017 and in 2019.",
+   "photo": {
+    "src": "/cast/arjun-kapoor.jpg",
+    "alt": "Portrait of Arjun Kapoor"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Arjun_Kapoor_at_film_promotions_of_Mubarakan.jpg",
+   "instagram": "https://www.instagram.com/arjunkapoor/"
+  },
+  {
+   "name": "Rakul Preet Singh",
+   "role": "actress",
+   "introduced": false,
+   "knownFor": "Dil Hai Deewana",
+   "wikipedia": "https://en.wikipedia.org/wiki/Rakul_Preet_Singh",
+   "bio": "Rakul Preet Singh is an Indian actress who predominantly works in Telugu, Hindi and Tamil films. Singh is a recipient of several accolades including a SIIMA Award, in addition to four nominations at the Filmfare Awards South.",
+   "photo": {
+    "src": "/cast/rakul-preet-singh.jpg",
+    "alt": "Portrait of Rakul Preet Singh"
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Rakul_Preet_Singh_grace_the_Lokmat_Most_Stylish_Awards_2023_%282%29_%28cropped%29.jpg",
+   "instagram": "https://www.instagram.com/rakulpreet/"
+  },
+  {
+   "name": "Jacqueline Fernandez",
+   "role": "actress",
+   "introduced": false,
+   "knownFor": "Mere Angne Mein",
+   "wikipedia": "https://en.wikipedia.org/wiki/Jacqueline_Fernandez",
+   "bio": "Jacqueline Genevieve Fernandez is a Sri Lankan actress based in India. She has worked in Indian films, predominantly in Hindi, besides appearing in reality shows and music videos. Fernandez was born and raised in Bahrain. After graduating in mass communication from the University of Sydney and working as a television reporter in Sri Lanka, she joined the modelling industry. She was crowned Miss Universe Sri Lanka in 2006, and represented her country at Miss Universe 2006.",
+   "photo": {
+    "src": "/superstars/jacqueline-fernandez.jpg",
+    "alt": "Portrait of Jacqueline Fernandez",
+    "width": 330,
+    "height": 447
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Jacqueline_Fernandez_in_2025.jpg"
+  },
+  {
+   "name": "Shiamak Davar",
+   "role": "choreographer",
+   "introduced": true,
+   "knownFor": "Jaane Kisne, Kinna Sohna, Jhooth Bole Kauwa Kaate",
+   "wikipedia": "https://en.wikipedia.org/wiki/Shiamak_Davar",
+   "bio": "Shiamak Davar is an Indian choreographer, noted as one of the first to bring contemporary jazz and western forms of dance to India. He is known as the guru of contemporary dance in India. He is responsible for modernising India's dance scene especially in the film and theatre industries. He is known for his ever-evolving and very popular \"Shiamak Style\" of dance. He was the director of choreography for the Commonwealth Games, Melbourne and Commonwealth Games, Delhi. In 2011, he choreographed the dance sequences for the movie Mission Impossible – Ghost Protocol.",
+   "photo": {
+    "src": "/superstars/shiamak-davar.jpg",
+    "alt": "Portrait of Shiamak Davar",
+    "width": 330,
+    "height": 248
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:ShiamakDavar.jpg"
+  },
+  {
+   "name": "Dhvani Bhanushali",
+   "role": "singer",
+   "introduced": true,
+   "knownFor": "Vaaste, Leja Re, Nayan",
+   "wikipedia": "https://en.wikipedia.org/wiki/Dhvani_Bhanushali",
+   "bio": "Dhvani Bhanushali is an Indian singer and actress. Born in Mumbai, she gained recognition with her single \"Vaaste\" (2019), which has received over 1.7 billion views on YouTube.",
+   "photo": {
+    "src": "/superstars/dhvani-bhanushali.jpg",
+    "alt": "Portrait of Dhvani Bhanushali",
+    "width": 301,
+    "height": 391
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Dhvani_Bhanushali_snapped_in_Khar_%28cropped%29.jpg"
+  },
+  {
+   "name": "Falguni Pathak",
+   "role": "singer",
+   "introduced": true,
+   "knownFor": "Yaad Piya Ki Aane Lagi, Meri Chunar Udd Udd Jaye, Aiyo Rama",
+   "wikipedia": "https://en.wikipedia.org/wiki/Falguni_Pathak",
+   "bio": "Falguni Pathak is an Indian singer, performing artist and composer based in Mumbai. Her music is based on traditional musical forms from the Indian state of Gujarat. Since her professional debut in 1987, she has developed into an artist with a large fan base across India. Once asked how she decided to take up singing as a career, she replied that it happened by default.",
+   "photo": {
+    "src": "/superstars/falguni-pathak.jpg",
+    "alt": "Portrait of Falguni Pathak",
+    "width": 330,
+    "height": 345
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Falguni_Pathak_at_her_dandiya_show_in_Goregaon_Sports.jpg"
+  },
+  {
+   "name": "DJ Aqeel",
+   "role": "composer",
+   "introduced": true,
+   "knownFor": "Shake It Daddy (Nahi Nahi), Tu Tu Hai Wahi",
+   "wikipedia": "https://en.wikipedia.org/wiki/DJ_Aqeel",
+   "bio": "DJ Aqeel is an Indian DJ and composer.",
+   "photo": {
+    "src": "/superstars/dj-aqeel.jpg",
+    "alt": "Portrait of DJ Aqeel",
+    "width": 330,
+    "height": 248
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:DJ_Aqeel_%281%29.jpg"
+  },
+  {
+   "name": "Lata Mangeshkar",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Ram Ratan Dhan Payo, Kahin Kahin Se Har Chehra",
+   "wikipedia": "https://en.wikipedia.org/wiki/Lata_Mangeshkar",
+   "bio": "Lata Deenanath Mangeshkar was an Indian playback singer and occasional music composer. She is considered to be one of the greatest and most influential singers of the Indian subcontinent. Her contribution to the Indian music industry in a career spanning eight decades gained her honorific titles such as the \"Queen of Melody\" and \"Voice of the Millennium\".",
+   "photo": {
+    "src": "/superstars/lata-mangeshkar.jpg",
+    "alt": "Portrait of Lata Mangeshkar",
+    "width": 330,
+    "height": 300
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Lata_Mangeshkar_-_still_29065_crop.jpg"
+  },
+  {
+   "name": "Asha Bhosle",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Janam Samjha Karo, Parde Mein Rehne Do, Le Gayi Le Gayi",
+   "wikipedia": "https://en.wikipedia.org/wiki/Asha_Bhosle",
+   "bio": "Asha Bhosle was an Indian playback singer and actress who predominantly worked in Indian cinema. Known for her versatility, she was described in the media as one of the greatest and most influential singers in Hindi cinema. In a career spanning over eight decades, she recorded songs for films and albums in various Indian languages and won several accolades including two National Film Awards, four BFJA Awards, eighteen Maharashtra State Film Awards, nine Filmfare Awards including a Lifetime Achievement Award and a record seven Filmfare Awards for Best Female Playback Singer, in addition to two Grammy nominations. In 2000, she was honoured with the Dadasaheb Phalke Award, India's highest award in the field of cinema. In 2008, she was honoured by the Government of India with the Padma Vibhushan, the second-highest civilian honour of the country. The Guinness Book of World Records acknowledged her in 2011 as the most recorded artist in music history.",
+   "photo": {
+    "src": "/superstars/asha-bhosle.jpg",
+    "alt": "Portrait of Asha Bhosle",
+    "width": 330,
+    "height": 297
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Ashaji.jpg"
+  },
+  {
+   "name": "Jagjit Singh",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Kahin Kahin Se Har Chehra, Jawab Jinka Nahi, Man Mein Ram Basale",
+   "wikipedia": "https://en.wikipedia.org/wiki/Jagjit_Singh",
+   "bio": "Jagjit Singh was an Indian composer, singer and musician. He composed and sang in numerous languages and is credited for the revival and popularity of ghazal, an Indian classical art form, by choosing poetry that was relevant to the masses and composing them in a way that laid more emphasis on the meaning of words and melody evoked by them. In terms of Indian classical music, his style of composing and gayaki (singing) is considered as Bol-pradhan, one that lays emphasis on words. He highlighted this in his music for films such as Prem Geet (1981), Arth (1982), and Saath Saath (1982), and TV serials Mirza Ghalib (1988) and Kahkashan (1991). Singh is considered to be among the most successful ghazal singers and composers of all time in terms of critical acclaim and commercial success. With a career spanning five decades and many albums, the range and breadth of his work has been regarded as genre-defining.",
+   "photo": {
+    "src": "/superstars/jagjit-singh.jpg",
+    "alt": "Portrait of Jagjit Singh",
+    "width": 330,
+    "height": 432
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Jagjit_Singh_%28Ghazal_Maestro%29.jpg"
+  },
+  {
+   "name": "Pankaj Udhas",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Aahista Kijiye Baatein, Chandi Jaisa Rang, Oh Saahiba",
+   "wikipedia": "https://en.wikipedia.org/wiki/Pankaj_Udhas",
+   "bio": "Pankaj Udhas was an Indian ghazal and playback singer known for his works in Hindi cinema, and Indian pop. He started his career with the release of a ghazal album titled Aahat in 1980 and subsequently recorded many hits like Mukarar in 1981, Tarrannum in 1982, Mehfil in 1983, Pankaj Udhas Live at Royal Albert Hall in 1984, Nayaab in 1985 and Aafreen in 1986. After his success as a ghazal singer, he was invited to appear and sing for a film by Mahesh Bhatt, Naam, in which his song \"Chitthi Aayee Hai\" became an instant hit. He did playback singing for many Hindi films after that. Albums and live concerts around the globe brought him fame as a singer. In 2006, Pankaj Udhas was awarded Padma Shri, India's fourth highest civilian award. His brothers Nirmal Udhas and Manhar Udhas are also singers. Udhas was posthumously awarded the Padma Bhushan, India's third-highest civilian award, by the Government of India in 2025.",
+   "photo": {
+    "src": "/superstars/pankaj-udhas.jpg",
+    "alt": "Portrait of Pankaj Udhas",
+    "width": 241,
+    "height": 337
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Pankaj_Udhas_in_2015.jpg"
+  },
+  {
+   "name": "Ghulam Ali",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Dasht-e-Veeran",
+   "wikipedia": "https://en.wikipedia.org/wiki/Ghulam_Ali_(singer)",
+   "bio": "Ustad Ghulam Ali is a Pakistani ghazal singer of the Patiala Gharana. He is regarded as one of the leading ghazal singers of his era who has also been a prominent playback singer in Bollywood. He is a disciple of Bade Ghulam Ali Khan. Ali was also trained by Bade Ghulam Ali's younger brothers, Barkat Ali Khan and Mubarak Ali Khan.",
+   "photo": {
+    "src": "/superstars/ghulam-ali.jpg",
+    "alt": "Portrait of Ghulam Ali",
+    "width": 330,
+    "height": 440
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Gulam_ali_copy.jpg"
+  },
+  {
+   "name": "Abida Parveen",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Aik Bas Tu Hi Nahin",
+   "wikipedia": "https://en.wikipedia.org/wiki/Abida_Parveen",
+   "bio": "Abida Parveen is a Pakistani singer, composer, musician of Sufi music, painter and an entrepreneur. Often dubbed the Queen of Sufi music, Parveen is one of the highest-paid and most decorated vocalists in Pakistan.",
+   "photo": {
+    "src": "/superstars/abida-parveen.jpg",
+    "alt": "Portrait of Abida Parveen",
+    "width": 330,
+    "height": 495
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Abida_Parveen.jpg"
+  },
+  {
+   "name": "Pandit Jasraj",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Namami Devi Narmade",
+   "wikipedia": "https://en.wikipedia.org/wiki/Pandit_Jasraj",
+   "bio": "Pandit Jasraj was an Indian classical vocalist, belonging to the Mewati gharana. His musical career spanned 75 years resulting in national and international fame, respect and numerous major awards and accolades. His legacy includes memorable performances of classical and semi-classical vocal music, classical and devotional music, albums and film soundtracks, innovations in various genres including Haveli Sangeet and popularizing the Mewati Gharana – a school of thought in Hindustani classical music. Pandit Jasraj taught music to amateur and professional students in India, Europe, Canada and the United States.",
+   "photo": {
+    "src": "/superstars/pandit-jasraj.jpg",
+    "alt": "Portrait of Pandit Jasraj",
+    "width": 330,
+    "height": 495
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Pandit_Jasraj_at_Bhopal_2015.jpg"
+  },
+  {
+   "name": "Anup Jalota",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Suraj Ki Garmi",
+   "wikipedia": "https://en.wikipedia.org/wiki/Anup_Jalota",
+   "bio": "Anup Purushottamdas Jalota is an Indian singer, musician and actor, best known for his contributions to the bhajan and ghazal genre of Indian music. He is popularly known as the Bhajan Samraat. The Padma Shri was awarded to him by the Government of India in 2012. He was a contestant on the reality show Bigg Boss 12.",
+   "photo": {
+    "src": "/superstars/anup-jalota.jpg",
+    "alt": "Portrait of Anup Jalota",
+    "width": 330,
+    "height": 538
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:%E0%AC%85%E0%AC%A8%E0%AD%81%E0%AC%AA_%E0%AC%9C%E0%AC%B2%E0%AD%8B%E0%AC%9F%E0%AC%BE_%28Anup_Jalota%29.jpg"
+  },
+  {
+   "name": "K. J. Yesudas",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Chamak Cham Chamke",
+   "wikipedia": "https://en.wikipedia.org/wiki/K._J._Yesudas",
+   "bio": "Kattassery Joseph Yesudas is an Indian playback singer and musician who sings Indian classical, devotional and film songs. He is widely considered one of the greatest singers in the history of Indian music and is the most famous cultural and entertainment industry icon of Kerala from the modern era. In a career spanning six decades, Yesudas is estimated to have recorded more than 50,000 songs in various Indian languages, including Malayalam, Tamil, Kannada, Telugu, Tulu, Hindi, Odia, Bengali, Marathi as well as Arabic, English, Latin, and Russian. He is referred to by the epithet Gaanagandharvan in reverence for his sweet, ethereal voice. Yesudas holds the world record for singing and recording 16 new songs in different languages in a single day. He also composed a number of Malayalam film songs during the 1970s and 1980s.",
+   "photo": {
+    "src": "/superstars/k-j-yesudas.jpg",
+    "alt": "Portrait of K. J. Yesudas",
+    "width": 330,
+    "height": 332
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Yesudas_K.J.jpg"
+  },
+  {
+   "name": "Anuradha Paudwal",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Raat Din Khayal",
+   "wikipedia": "https://en.wikipedia.org/wiki/Anuradha_Paudwal",
+   "bio": "Anuradha Paudwal née Nadkarni is an Indian playback singer and politician who works predominantly in Hindi cinema and Odia cinema. She is considered as one of the greatest and most popular Bhajan singer of all time and also as one of the most successful playback singers of Bollywood. The recipient of several accolades including a National Film Award, four Filmfare Awards, six Maharashtra State Film Awards and two Odisha State Film Awards, she has been honoured by the Government of India with the Padma Shri, the country's fourth-highest civilian honour for her contribution in the field of arts. Her contribution in Indian devotional music and Bollywood Industry gained her the honorific titles such as \"Bhajan Queen\", \"Melody Queen, and \"The Eternal voice of devotion\".",
+   "photo": {
+    "src": "/superstars/anuradha-paudwal.jpg",
+    "alt": "Portrait of Anuradha Paudwal",
+    "width": 208,
+    "height": 243
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Anuradha_Paudwal_57th_Idea_Filmfare_Awards_2011.jpg"
+  },
+  {
+   "name": "Daler Mehndi",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Nabi Buba Nabi",
+   "wikipedia": "https://en.wikipedia.org/wiki/Daler_Mehndi",
+   "bio": "Daler Singh, better known as Daler Mehndi, is an Indian singer, songwriter, author, and record producer. He has helped to make Bhangra popular worldwide, as well as Indian pop music independent of Bollywood music. He is known for his dance songs, turban, and long flowing robes.",
+   "photo": {
+    "src": "/superstars/daler-mehndi.jpg",
+    "alt": "Portrait of Daler Mehndi",
+    "width": 330,
+    "height": 494
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Daler_Mehndi_2026.jpg"
+  },
+  {
+   "name": "Anu Malik",
+   "role": "composer",
+   "introduced": false,
+   "knownFor": "Ho Raha Hai Sama",
+   "wikipedia": "https://en.wikipedia.org/wiki/Anu_Malik",
+   "bio": "Anwar \"Anu\" Malik is an Indian music composer, singer, music arranger and score composer. He is the recipient of a National Film Award and three Filmfare Awards, who primarily composes music for the Hindi film industry. He is the son of Sardar Malik, a film composer active from the 1950s to the 1970s, and is noted for his melodious and classical-based compositions.",
+   "photo": {
+    "src": "/superstars/anu-malik.jpg",
+    "alt": "Portrait of Anu Malik",
+    "width": 330,
+    "height": 495
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Anu_Malik.jpg"
+  },
+  {
+   "name": "Bally Sagoo",
+   "role": "composer",
+   "introduced": false,
+   "knownFor": "Mera Laung Gawacha, Gur Naal Ishq Mitha",
+   "wikipedia": "https://en.wikipedia.org/wiki/Bally_Sagoo",
+   "bio": "Baljit Singh \"Bally\" Sagoo is a British-Indian record producer and DJ. Born in Delhi, India, Sagoo was raised in Birmingham, England. He entered the recording and entertainment industries in 1989. He is the figurehead of the UK/Belgium-based entertainment company, Fresh Dope Industries.",
+   "photo": {
+    "src": "/superstars/bally-sagoo.jpg",
+    "alt": "Portrait of Bally Sagoo",
+    "width": 330,
+    "height": 247
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Angela_Ang_with_Bally_Sagoo.jpg"
+  },
+  {
+   "name": "Lesle Lewis",
+   "role": "composer",
+   "introduced": false,
+   "knownFor": "Haseena",
+   "wikipedia": "https://en.wikipedia.org/wiki/Leslie_Lewis_(composer)",
+   "bio": "Leslee Peter Lewis, popularly known as Lezz Lewis, is an Indian singer and composer known for his work with Hariharan as the duo Colonial Cousins. They won the MTV Asia Viewer's Choice Award and then the U.S. Billboard Viewer's Choice Award for 'Colonial Cousins', their debut album. He conceived and created all the music for Coke Studio, MTV India debut season.",
+   "photo": {
+    "src": "/superstars/lesle-lewis.jpg",
+    "alt": "Portrait of Lesle Lewis",
+    "width": 330,
+    "height": 497
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Lesle_Lewis.jpg"
+  },
+  {
+   "name": "Rahat Fateh Ali Khan",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Tere Mast Mast Do Nain, Dagabaaz Re",
+   "wikipedia": "https://en.wikipedia.org/wiki/Rahat_Fateh_Ali_Khan",
+   "bio": "Rahat Fateh Ali Khan is a Pakistani Punjabi singer, primarily of Qawwali, a form of Sufi devotional music. Khan is one of the most popular and highest paid singers in Pakistan. He is the nephew of Nusrat Fateh Ali Khan, the son of Farrukh Fateh Ali Khan and the grandson of Qawwali singer Fateh Ali Khan. In addition to Qawwali, he also performs ghazals and other light music. He is also well-known as a playback singer in the Hindi cinema and Pakistan film industry.",
+   "photo": {
+    "src": "/superstars/rahat-fateh-ali-khan.jpg",
+    "alt": "Portrait of Rahat Fateh Ali Khan",
+    "width": 330,
+    "height": 440
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Rahat_Fateh_Ali_Khan_in_2024.jpg"
+  },
+  {
+   "name": "Shreya Ghoshal",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Tere Mast Mast Do Nain, Rang Jo Lagyo, Leja Re",
+   "wikipedia": "https://en.wikipedia.org/wiki/Shreya_Ghoshal",
+   "bio": "Shreya Ghoshal is an Indian playback singer. Noted for her wide vocal range and versatility, she is cited as one of the most prolific and influential singers of India. She has recorded songs for films and albums in various Indian languages, receiving numerous accolades, including five National Film Awards, four Kerala State Film Awards, two Tamil Nadu State Film Awards, two BFJA Awards, seven Filmfare Awards and ten Filmfare Awards South.",
+   "photo": {
+    "src": "/superstars/shreya-ghoshal.jpg",
+    "alt": "Portrait of Shreya Ghoshal",
+    "width": 330,
+    "height": 540
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Shreya_Ghoshal_Behindwoods_Gold_Icons_Awards_2023_%28cropped%29.jpg"
+  },
+  {
+   "name": "Sonu Nigam",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Saanson Ne",
+   "wikipedia": "https://en.wikipedia.org/wiki/Sonu_Nigam",
+   "bio": "Sonu Nigam  is an Indian playback singer, music director, dubbing artist and actor. He is considered one of the most versatile singers in India, with a wide vocal range. His performances include a wide range of genres, like classical music, devotional music, ghazals, qawwali, rock and pop music, among others. Nigam sings predominantly in Hindi- and Kannada-language films. He has recorded over 6,000 songs in more than 32 languages throughout his career. He has released a number of non-film albums and acted in some Hindi films. Nigam has been awarded one National Film Award, two Filmfare Awards and two Filmfare Awards South and four IIFA Awards for Best Playback Singer. He was ranked top artist on the Billboard Uncharted charts twice in September and October 2013.\nNigam was honoured with the Padma Shri, India's fourth-highest civilian award in 2022.",
+   "photo": {
+    "src": "/superstars/sonu-nigam.jpg",
+    "alt": "Portrait of Sonu Nigam",
+    "width": 330,
+    "height": 225
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Sonu_Nigam123.jpg"
+  },
+  {
+   "name": "Atif Aslam",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Rang Jo Lagyo",
+   "wikipedia": "https://en.wikipedia.org/wiki/Atif_Aslam",
+   "bio": "Muhammad Atif Aslam, known simply as Atif Aslam, and also known mononymously by the hypocorism Aadeez, is a Pakistani playback singer, songwriter, composer, and actor. He has recorded many songs in both Pakistani films and Indian films, and is known for his vocal belting technique. His music style has been described as a mixture of Pakistani pop and Sufi rock. He made his Bollywood film debut in 2005 by singing his album song \"Aadat\" in Kalyug.",
+   "photo": {
+    "src": "/superstars/atif-aslam.jpg",
+    "alt": "Portrait of Atif Aslam",
+    "width": 330,
+    "height": 391
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Atif_Aslam_at_Badlapur_%28cropped%29.jpg"
+  },
+  {
+   "name": "Shaan",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Tere Naina",
+   "wikipedia": "https://en.wikipedia.org/wiki/Shaan_(singer)",
+   "bio": "Shantanu Mukherjee, professionally known as Shaan, is an Indian playback singer, composer, actor, and television host. He records songs primarily in Hindi, Bengali, Kannada and Telugu language. Known as the \"Golden Voice of India\", A notable playback singer of India, he is also noted for his songs in the romantic genre, mainly during the 2000s. Shaan is a recipient of two Filmfare Awards and three International Indian Film Academy Awards.",
+   "photo": {
+    "src": "/superstars/shaan.jpg",
+    "alt": "Portrait of Shaan",
+    "width": 248,
+    "height": 330
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Shaan_at_Music_Mania_2013_%28cropped%29.jpg"
+  },
+  {
+   "name": "Javed Ali",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Naina Lade",
+   "wikipedia": "https://en.wikipedia.org/wiki/Javed_Ali",
+   "bio": "Javed Ali is an Indian playback singer who predominantly sings in Hindi. He has also sung in various Indian languages including Bengali, Kannada, Malayalam, Gujarati, Marathi, Odia, Tamil, Telugu and Urdu.",
+   "photo": {
+    "src": "/superstars/javed-ali.jpg",
+    "alt": "Portrait of Javed Ali",
+    "width": 330,
+    "height": 461
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Javed_Ali_graces_musical_concert_%E2%80%98Rehmatein-3%E2%80%99.jpg"
+  },
+  {
+   "name": "Himesh Reshammiya",
+   "role": "composer",
+   "introduced": false,
+   "knownFor": "Prem Leela",
+   "wikipedia": "https://en.wikipedia.org/wiki/Himesh_Reshammiya",
+   "bio": "Himesh Reshammiya is an Indian playback singer, music director, songwriter, producer and actor, with over 1,300 credited songs. He started his career as a music director in the film Pyaar Kiya To Darna Kya in 1998 and made his acting debut with the film Aap Kaa Surroor in 2007.",
+   "photo": {
+    "src": "/superstars/himesh-reshammiya.jpg",
+    "alt": "Portrait of Himesh Reshammiya",
+    "width": 231,
+    "height": 280
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Himesh_Reshammiya_with_team_of_%27Humshakals%27_at_Hasee_House_on_Star_Plus.jpg"
+  },
+  {
+   "name": "Jubin Nautiyal",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Lut Gaye, Nayan, Habibi Ke Nain",
+   "wikipedia": "https://en.wikipedia.org/wiki/Jubin_Nautiyal",
+   "bio": "Jubin Nautiyal is an Indian playback singer. In June 2022, he won the IIFA award for \"Playback Singer (Male)\" for the song \"Raataan Lambiyan\" from Shershaah and \"Upcoming Male Vocalist of the Year\" at 8th Mirchi Music Awards for his song \"Zindagi Kuch Toh Bata (Reprise)\" from Bajrangi Bhaijaan. He also won the Rising Musical Star Award at Zee Business Awards. He has since recorded songs for films in various Indian languages, predominantly Hindi. He is signed on by T-Series.",
+   "photo": {
+    "src": "/superstars/jubin-nautiyal.jpg",
+    "alt": "Portrait of Jubin Nautiyal",
+    "width": 330,
+    "height": 495
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Jubin_Nauityal_at_the_Good_Homes_Awards_2015.jpg"
+  },
+  {
+   "name": "Neha Kakkar",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Yaad Piya Ki Aane Lagi, Teri Aankhon Mein",
+   "wikipedia": "https://en.wikipedia.org/wiki/Neha_Kakkar",
+   "bio": "Neha Kakkar Singh is an Indian singer. She is the younger sister of playback singers Tony Kakkar and Sonu Kakkar. She began performing at an early age at religious events. In 2005, she participated in the second season of the singing reality show, Indian Idol. She made her Bollywood debut as a chorus singer in the film Meerabai Not Out. She rose to prominence with the release of the dance track \"Second Hand Jawaani\" from Cocktail (2012), which was followed by several popular party songs, including \"Sunny Sunny\" from Yaariyan and \"London Thumakda\" from the soundtrack album of the film Queen (2014). Apart from playback singing, Kakkar has appeared in several music videos and as a judge on several television reality shows, including Indian Idol.",
+   "photo": {
+    "src": "/superstars/neha-kakkar.jpg",
+    "alt": "Portrait of Neha Kakkar",
+    "width": 289,
+    "height": 382
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Neha_Kakkar_in_January_2020.jpg"
+  },
+  {
+   "name": "Darshan Raval",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Teri Aankhon Mein",
+   "wikipedia": "https://en.wikipedia.org/wiki/Darshan_Raval",
+   "bio": "Darshan Raval is an Indian singer, composer, and songwriter. He is known for his work in Hindi, Gujarati, Punjabi and Bengali. He finished as the runner-up in the 2014 StarPlus reality music show India's Raw Star.",
+   "photo": {
+    "src": "/superstars/darshan-raval.jpg",
+    "alt": "Portrait of Darshan Raval",
+    "width": 330,
+    "height": 495
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Darshan-Raval-grace-the-12th-radio-mirchi-music-awards-2020.jpg"
+  },
+  {
+   "name": "B Praak",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Besharam Bewafa",
+   "wikipedia": "https://en.wikipedia.org/wiki/B_Praak",
+   "bio": "Pratik Bachan, best known by his stage name B Praak, is an Indian singer, music director, composer and music producer associated with the Punjabi and Hindi music industry. He started his career as a music producer, and later debuted as a singer with the song \"Mann Bharrya\". He has won many awards including a National Film Award and two Filmfare Awards.",
+   "photo": {
+    "src": "/superstars/b-praak.jpg",
+    "alt": "Portrait of B Praak",
+    "width": 300,
+    "height": 400
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:National_Awards_B_Praak_%28cropped%29.jpg"
+  },
+  {
+   "name": "Tanishk Bagchi",
+   "role": "composer",
+   "introduced": false,
+   "knownFor": "Vaaste, Lut Gaye, Yaad Piya Ki Aane Lagi",
+   "wikipedia": "https://en.wikipedia.org/wiki/Tanishk_Bagchi",
+   "bio": "Tanishk Bagchi is an Indian music producer, composer, singer and lyricist in Hindi films. He is known for tracks like \"Vaaste\", \"Bolna\", \"Ve Maahi\", \"Aankh Maarey\" (recreated), \"Dilbar\" (recreated), \"Jehda Nasha\" (recreated) and \"Lut Gaye\" (recreated).",
+   "photo": {
+    "src": "/superstars/tanishk-bagchi.jpg",
+    "alt": "Portrait of Tanishk Bagchi",
+    "width": 216,
+    "height": 288
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Tanishk_Bagchi_graces_Dhvani_Bhanushali%27s_success_bash_of_Vaaste_%28cropped%29.jpg"
+  },
+  {
+   "name": "Guru Randhawa",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Amazon Music multicam",
+   "wikipedia": "https://en.wikipedia.org/wiki/Guru_Randhawa",
+   "bio": "Gursharanjot Singh \"Guru\" Randhawa is an Indian singer, songwriter and music composer associated with Punjabi, bhangra, indi-pop and Bollywood music. Guru Randhawa's debut song was \"Same Girl\" in collaboration with Arjun. He is known for his songs \"Lahore\", \"Ishare Tere\", \"Slowly Slowly\", and \"Tere Te\".",
+   "photo": {
+    "src": "/superstars/guru-randhawa.jpg",
+    "alt": "Portrait of Guru Randhawa",
+    "width": 274,
+    "height": 302
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Guru_Randhawa_at_the_launch_of_MTV_Unplugged_Season_8_%28cropped%29.jpg"
+  },
+  {
+   "name": "Kanika Kapoor",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Amazon Music multicam",
+   "wikipedia": "https://en.wikipedia.org/wiki/Kanika_Kapoor",
+   "bio": "Kanika Kapoor is an Indian singer. She was born and raised in Lucknow. In 2012, she relocated to Mumbai to become a singer. Kapoor's first song \"Jugni Ji\" (2012) was for a music video–which became a commercial success. In 2014, she began her Bollywood playback singing career with the song \"Baby Doll\" for the film Ragini MMS 2. Upon its release, the song topped the music charts and Kapoor received wide critical acclaim and several accolades for her singing style, including the Filmfare Award for Best Female Playback Singer.",
+   "photo": {
+    "src": "/superstars/kanika-kapoor.jpg",
+    "alt": "Portrait of Kanika Kapoor",
+    "width": 330,
+    "height": 412
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Kanika_Kapoor_2024.jpg"
+  },
+  {
+   "name": "Jonita Gandhi",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Amazon Music multicam",
+   "wikipedia": "https://en.wikipedia.org/wiki/Jonita_Gandhi",
+   "bio": "Jonita Gandhi, credited mononymously as Jonita, is a Canadian singer known for her work in the Indian film and music industries. Since 2024, she has performed as a solo pop artist by releasing her debut independent EP Love Like That.",
+   "photo": {
+    "src": "/superstars/jonita-gandhi.jpg",
+    "alt": "Portrait of Jonita Gandhi",
+    "width": 215,
+    "height": 257
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Jonita_Gandhi_snapped_at_an_event_in_Juhu_%28cropped%29.jpg"
+  },
+  {
+   "name": "Palak Muchhal",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Amazon Music multicam",
+   "wikipedia": "https://en.wikipedia.org/wiki/Palak_Muchhal",
+   "bio": "Palak Muchhal Sharma is an Indian playback singer and lyricist. \nMuchhal performs as a playback singer across Hindi films and other Indian film industries. She has rendered her voice in Hindi films such as Ek Tha Tiger (2012), Aashiqui 2 (2013), Kick (2014) and Action Jackson (2014) Prem Ratan Dhan Payo (2015) M.S. Dhoni: The Untold Story (2016) Kaabil (2017), Baaghi 2 (2018) and Pal Pal Dil Ke Paas (2019). Her rendition of the song \"Kaun Tujhe\" from the film\"M.S. Dhoni: The Untold Story has earned her much praise from fans as well as prominent personalities in the music industry. On 6 November 2022, she married music composer Mithoon, with whom she had earlier worked on the soundtrack of Aashiqui 2. Alongside her brother Palash Muchhal, she has also done philanthropic work by raising funds through her stage shows for children who need financial assistance for treatment of heart diseases.",
+   "photo": {
+    "src": "/superstars/palak-muchhal.jpg",
+    "alt": "Portrait of Palak Muchhal",
+    "width": 330,
+    "height": 498
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Palak_Muchhal_filmfare.jpg"
+  },
+  {
+   "name": "Hans Raj Hans",
+   "role": "singer",
+   "introduced": false,
+   "knownFor": "Amazon Music multicam",
+   "wikipedia": "https://en.wikipedia.org/wiki/Hans_Raj_Hans",
+   "bio": "Hans Raj Hans is an Indian singer and politician. He is a member of the Bharatiya Janata Party and a recipient of the civilian honour of Padma Shri. He sings Punjabi folk and Sufi music as well as in movies and has also released his own 'Punjabi-pop' albums. He has worked alongside other artists, such as Nusrat Fateh Ali Khan in the movie Kachche Dhaage.",
+   "photo": {
+    "src": "/superstars/hans-raj-hans.jpg",
+    "alt": "Portrait of Hans Raj Hans",
+    "width": 330,
+    "height": 440
+   },
+   "photoSource": "https://commons.wikimedia.org/wiki/File:Hans_Raj_Hans1.jpg"
+  }
+ ]
 }

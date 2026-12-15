@@ -112,7 +112,7 @@ function SnakeCard({ item: it, clamp, headingLevel }: { item: SnakeItem; clamp?:
           {it.text}
         </Text>
         {it.href && (
-          <Text as="span" color="gold" fontSize="xs" letterSpacing="0.16em" textTransform="uppercase" aria-hidden="true" transition="transform 0.4s var(--ease)" _groupHover={{ transform: "translateX(6px)" }}>
+          <Text as="span" color="gold" fontSize="xs" letterSpacing="0.16em" textTransform="capitalize" aria-hidden="true" transition="transform 0.4s var(--ease)" _groupHover={{ transform: "translateX(6px)" }}>
             Read the story →
           </Text>
         )}
@@ -125,7 +125,7 @@ function SnakeCard({ item: it, clamp, headingLevel }: { item: SnakeItem; clamp?:
             color="gold"
             fontSize="xs"
             letterSpacing="0.16em"
-            textTransform="uppercase"
+            textTransform="capitalize"
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
             _hover={{ color: "ivory" }}
