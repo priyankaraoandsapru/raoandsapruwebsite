@@ -56,3 +56,21 @@ export const Hit = model(
     country: String,
   }),
 );
+
+// Site settings kept out of the client's admin panel: the footer's "Designed by" credit and the admin access key.
+export const Setting = model(
+  "Setting",
+  new Schema({ key: { type: String, required: true, unique: true }, value: { type: Schema.Types.Mixed } }, { timestamps: true }),
+);
+
+// The website owner's own login for /websitelinks, separate from the client's admin accounts.
+export const Owner = model(
+  "Owner",
+  new Schema(
+    {
+      login: { type: String, required: true, unique: true, lowercase: true, trim: true },
+      passwordHash: { type: String, required: true },
+    },
+    { timestamps: true },
+  ),
+);

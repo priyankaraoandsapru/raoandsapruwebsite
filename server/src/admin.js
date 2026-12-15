@@ -99,20 +99,24 @@ adminRoutes.patch(
 
 adminRoutes.post("/upload", uploadMiddleware, uploadImage);
 
+/** Asks the website (WEBSITE_URL) to drop its cached content; returns its response and parsed body. */
+export async function revalidateSite() {
+  const r = await fetch(`${process.env.WEBSITE_URL?.replace(/\/$/, "")}/api/revalidate`, {
+    method: "POST",
+    headers: { "x-site-key": process.env.SITE_API_KEY ?? "" },
+    signal: AbortSignal.timeout(30_000),
+  }).catch(() => null);
+  return { r, body: await r?.json().catch(() => null) };
+}
+
 // Puts the latest content on the public website.
 // WEBSITE_URL set (VPS): the website drops its cached content at once (/api/revalidate) and returns its pages,
 // which the admin then opens one by one to show progress. Otherwise: a full rebuild (deploy hook or flag file).
 adminRoutes.post(
   "/publish",
   asyncRoute(async (req, res) => {
-    const site = process.env.WEBSITE_URL?.replace(/\/$/, "");
-    if (site) {
-      const r = await fetch(`${site}/api/revalidate`, {
-        method: "POST",
-        headers: { "x-site-key": process.env.SITE_API_KEY ?? "" },
-        signal: AbortSignal.timeout(30_000),
-      }).catch(() => null);
-      const body = await r?.json().catch(() => null);
+    if (process.env.WEBSITE_URL) {
+      const { r, body } = await revalidateSite();
       if (!r?.ok || !Array.isArray(body?.paths)) {
         console.error("publish: website revalidate failed", r?.status, body?.error);
         return res.status(502).json({ error: body?.error ?? "The website didn't respond. Check that it's running, then publish again." });

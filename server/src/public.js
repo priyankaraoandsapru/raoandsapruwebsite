@@ -4,6 +4,7 @@ import { siteUrl } from "./admin.js";
 import { contentTypes } from "./contentTypes.js";
 import { serveImage } from "./files.js";
 import { Hit, Item, Lead } from "./models.js";
+import { getCredit } from "./owner.js";
 import { asyncRoute, botName, isEmail, sameSecret } from "./util.js";
 
 // Must match src/lib/enquiry.ts on the website.
@@ -32,6 +33,7 @@ publicRoutes.get(
       const mine = items.filter((i) => i.type === name).map((i) => i.data);
       out[name] = t.singleton ? (mine[0] ?? null) : mine;
     }
+    out.credit = await getCredit(); // the footer's "Designed by", set at /websitelinks
     res.set("Cache-Control", "no-store").json(out);
   }),
 );

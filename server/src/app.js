@@ -5,6 +5,7 @@ import express from "express";
 import helmet from "helmet";
 import { adminRoutes, siteUrl } from "./admin.js";
 import { authRoutes } from "./auth.js";
+import { ownerRoutes } from "./owner.js";
 import { publicRoutes } from "./public.js";
 
 export const BASE = "/data-admin";
@@ -25,6 +26,7 @@ export function createApp() {
   const api = express.Router();
   api.use("/auth", authRoutes);
   api.use("/admin", adminRoutes);
+  api.use("/owner", ownerRoutes);
   api.use(publicRoutes);
   api.use((req, res) => res.status(404).json({ error: "Not found." }));
   app.use("/api", api); // the website's server calls these (content, leads, analytics, images)

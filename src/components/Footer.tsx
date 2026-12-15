@@ -27,7 +27,7 @@ const linkStyle = {
 } as const;
 
 export async function Footer() {
-  const { socials, contact } = await getData();
+  const { socials, contact, credit } = await getData();
   const liveSocials = socials.filter((x) => x.href);
   return (
     <Box as="footer" position="relative" borderTop="1px solid" borderColor="border" pt="20" overflow="hidden" fontSize="sm">
@@ -160,9 +160,14 @@ export async function Footer() {
         <Text m="0">© {site.legalName}. All rights reserved.</Text>
         <Text m="0" textAlign="center">
           Designed by{" "}
-          <Link href="https://portfolio-one-theta-ir9w19ku3v.vercel.app/" target="_blank" rel="noopener noreferrer" color="gold" _hover={{ color: "ivory" }}>
-            Gautam Prasad<span className="sr-only"> (opens in a new tab)</span>
-          </Link>
+          {credit.url ? (
+            <Link href={credit.url} target="_blank" rel="noopener noreferrer" color="gold" _hover={{ color: "ivory" }}>
+              {credit.name}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </Link>
+          ) : (
+            credit.name
+          )}
         </Text>
         <Text m="0" textAlign={{ base: "center", md: "end" }}>
           Directed by Radhika Rao &amp; Vinay Sapru

@@ -2913,12 +2913,14 @@
   {
    "title": "Maine Payal Hai Chhankai",
    "kind": "pop",
-   "artists": "Falguni Pathak"
+   "artists": "Falguni Pathak",
+   "youtubeId": "Rbz1qFlRL_Y"
   },
   {
    "title": "O Piya",
    "kind": "pop",
-   "artists": "Falguni Pathak"
+   "artists": "Falguni Pathak",
+   "youtubeId": "aq7PH4b7pl0"
   },
   {
    "title": "Meri Chunar Udd Udd Jaye",
@@ -2941,12 +2943,14 @@
   {
    "title": "Saawariyan Teri Yaad Mein",
    "kind": "pop",
-   "artists": "Falguni Pathak"
+   "artists": "Falguni Pathak",
+   "youtubeId": "r0VW7pArRTY"
   },
   {
    "title": "Aankhon Mein Tera Hi Chehra",
    "kind": "pop",
-   "artists": "Aryans"
+   "artists": "Aryans",
+   "youtubeId": "V3vSJyHWFEw"
   },
   {
    "title": "Yeh Hawa Kehti Hai Kya",
@@ -2963,7 +2967,8 @@
   {
    "title": "Nabi Buba Nabi",
    "kind": "pop",
-   "artists": "Daler Mehndi"
+   "artists": "Daler Mehndi",
+   "youtubeId": "F2Mko3hB5Oo"
   },
   {
    "title": "Mohabbat Kar Le & Jaane Kisne",
@@ -2974,7 +2979,8 @@
   {
    "title": "Ho Raha Hai Sama",
    "kind": "pop",
-   "artists": "Anu Malik"
+   "artists": "Anu Malik",
+   "youtubeId": "Fv9MJBrvwgQ"
   },
   {
    "title": "Chamak Cham Chamke",
@@ -3015,7 +3021,8 @@
   {
    "title": "Aaeena",
    "kind": "ghazal",
-   "artists": "Jagjit Singh"
+   "artists": "Jagjit Singh",
+   "youtubeId": "Y9n4ltDG018"
   },
   {
    "title": "Kahin Kahin Se Har Chehra",
@@ -3092,7 +3099,8 @@
   {
    "title": "Kinna Sohna",
    "kind": "remix",
-   "artists": "ft. Arjun Rampal"
+   "artists": "ft. Arjun Rampal",
+   "youtubeId": "5Hk9kYGcCHY"
   },
   {
    "title": "Mera Laung Gawacha",
@@ -3139,12 +3147,14 @@
   {
    "title": "Kaliyon Ka Chaman",
    "kind": "remix",
-   "artists": "ft. Meghna Naidu"
+   "artists": "ft. Meghna Naidu",
+   "youtubeId": "4bQSvSRrlCA"
   },
   {
    "title": "Gabbar Mix",
    "kind": "remix",
-   "artists": "ft. Nirmal Pandey"
+   "artists": "ft. Nirmal Pandey",
+   "youtubeId": "JQlyZ7T8yKI"
   },
   {
    "title": "Dil Hai Deewana",
@@ -4185,5 +4195,17 @@
    },
    "photoSource": "https://commons.wikimedia.org/wiki/File:Hans_Raj_Hans1.jpg"
   }
- ]
+ ],
+ "_classicVideos": {
+  "Maine Payal Hai Chhankai": "Rbz1qFlRL_Y",
+  "O Piya": "aq7PH4b7pl0",
+  "Saawariyan Teri Yaad Mein": "r0VW7pArRTY",
+  "Aankhon Mein Tera Hi Chehra": "V3vSJyHWFEw",
+  "Nabi Buba Nabi": "F2Mko3hB5Oo",
+  "Ho Raha Hai Sama": "Fv9MJBrvwgQ",
+  "Aaeena": "Y9n4ltDG018",
+  "Kinna Sohna": "5Hk9kYGcCHY",
+  "Kaliyon Ka Chaman": "4bQSvSRrlCA",
+  "Gabbar Mix": "JQlyZ7T8yKI"
+ }
 }

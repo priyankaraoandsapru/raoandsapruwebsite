@@ -21,6 +21,7 @@ export type Cms = Partial<{
   divisions: CmsDivision[];
   services: { title: string; id: string; body: string; detail: string; deliverables?: string; image: Img }[];
   classics?: { title: string; kind: "pop" | "ghazal" | "remix" | "bhajan"; artists?: string; youtubeId?: string; about?: string }[];
+  credit?: { name: string; url?: string }; // the footer's "Designed by", set at /websitelinks
   superstars?: { name: string; role: string; introduced?: boolean; knownFor?: string; photo?: Image; photoSource?: string; bio?: string; wikipedia?: string; instagram?: string; videos?: { title: string; url: string }[] }[];
   journey: { title: string; slug: string; showOn: "both" | "films" | "music"; image: Img; body: string }[];
   companyInfo: {

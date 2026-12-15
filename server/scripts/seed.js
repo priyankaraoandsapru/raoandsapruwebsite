@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import mongoose from "mongoose";
 import { clean, contentTypes } from "../src/contentTypes.js";
-import { Item } from "../src/models.js";
+import { Item, Owner } from "../src/models.js";
 
 const seed = JSON.parse(readFileSync(new URL("../seed/content.json", import.meta.url), "utf8"));
 await mongoose.connect(process.env.MONGODB_URI);
@@ -201,5 +201,26 @@ if (!(await Item.exists(PDF_CONTENT))) {
     console.log(`projects: ${add.length} videos added to ${slug}`);
   }
   await Item.create({ type: "_migration", data: { name: "pdf-content-2026-12" } });
+}
+// Once: YouTube videos found for the classic songs that had none, only where the admin hasn't set one.
+const CLASSIC_VIDEOS = { type: "_migration", "data.name": "classic-videos-2026-12" };
+if (!(await Item.exists(CLASSIC_VIDEOS))) {
+  let added = 0;
+  for (const [title, id] of Object.entries(seed._classicVideos ?? {})) {
+    const res = await Item.updateMany({ type: "classics", "data.title": title, "data.youtubeId": { $in: [null, ""] } }, { $set: { "data.youtubeId": id } });
+    added += res.modifiedCount;
+  }
+  console.log(`classics: ${added} videos added`);
+  await Item.create({ type: "_migration", data: { name: "classic-videos-2026-12" } });
+}
+// Once: the /websitelinks owner login ("websiteowner"), if there is none. Only the password's bcrypt hash is here;
+// change the password at /websitelinks after the first login.
+const OWNER = { type: "_migration", "data.name": "website-owner-2026-12" };
+if (!(await Item.exists(OWNER))) {
+  if (!(await Owner.exists({}))) {
+    await Owner.create({ login: "websiteowner", passwordHash: "$2b$12$2SF1JUeyVVt8bg434geBTuOsO7QEwc8yYVGSg9QKrDGOFjzv4oQQa" });
+    console.log("owner: websiteowner login created");
+  }
+  await Item.create({ type: "_migration", data: { name: "website-owner-2026-12" } });
 }
 await mongoose.disconnect();

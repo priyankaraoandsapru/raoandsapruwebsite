@@ -3,7 +3,8 @@ import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
 import jwt from "jsonwebtoken";
 import { Admin } from "./models.js";
-import { asyncRoute, isEmail, sameSecret } from "./util.js";
+import { adminKeyOk } from "./accessKey.js";
+import { asyncRoute, isEmail } from "./util.js";
 
 const COOKIE = "rsf_admin";
 const DAYS = 7;
@@ -55,7 +56,7 @@ authRoutes.post(
   signupLimit,
   asyncRoute(async (req, res) => {
     const { email, password, name, accessKey } = req.body ?? {};
-    if (!sameSecret(accessKey, process.env.ADMIN_ACCESS_KEY)) return res.status(403).json({ error: "Invalid admin access key." });
+    if (!(await adminKeyOk(accessKey))) return res.status(403).json({ error: "Invalid admin access key." });
     if (!isEmail(email)) return res.status(400).json({ error: "Enter a valid email address." });
     const bad = checkPassword(password);
     if (bad) return res.status(400).json({ error: bad });

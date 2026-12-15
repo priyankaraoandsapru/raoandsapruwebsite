@@ -31,6 +31,7 @@ export const getData = cache(async () => {
     services: (cms.services ?? []).map((s) => ({ ...s, deliverables: lines(s.deliverables) })),
     stories: storiesFrom(cms.journey ?? []),
     classics: cms.classics ?? [],
+    credit: cms.credit?.name ? cms.credit : { name: "Gautam Prasad", url: "https://portfolio-one-theta-ir9w19ku3v.vercel.app/" },
     contact: {
       approved: !!info?.showContacts,
       phones: (info?.phones ?? []).map((p) => ({ label: p.number, tel: p.number.replace(/[^\d+]/g, "") })),
