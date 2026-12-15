@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api.js";
+import { SecretInput } from "./Auth.jsx";
 
 // Admin accounts: list, add a new admin directly (no access key needed when added from here), remove.
 export function Admins() {
@@ -80,7 +81,7 @@ export function Admins() {
           </label>
           <label className="field">
             <span className="labelText">Temporary password *</span>
-            <input type="password" required minLength={8} value={form.password} onChange={set("password")} autoComplete="new-password" />
+            <SecretInput required minLength={8} value={form.password} onChange={set("password")} autoComplete="new-password" />
             <span className="hint">At least 8 characters. Share it privately; they log in with this email and password.</span>
           </label>
           <div className="row formActions">

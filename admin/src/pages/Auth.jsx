@@ -1,6 +1,23 @@
 import { useState } from "react";
 import { api } from "../api.js";
 
+// Password field with an eye button that shows or hides what was typed.
+export function SecretInput(props) {
+  const [show, setShow] = useState(false);
+  return (
+    <span className="secret">
+      <input {...props} type={show ? "text" : "password"} />
+      <button type="button" className="eye" onClick={() => setShow(!show)} aria-label={show ? "Hide" : "Show"} aria-pressed={show} title={show ? "Hide" : "Show"}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+          <circle cx="12" cy="12" r="3" />
+          {show && <path d="M3 3l18 18" />}
+        </svg>
+      </button>
+    </span>
+  );
+}
+
 // Log in: email + password. Sign up: email + password + the admin access key.
 export function Auth({ onDone }) {
   const [mode, setMode] = useState("login");
@@ -29,6 +46,7 @@ export function Auth({ onDone }) {
     <div className="authWrap">
       <form className="card auth" onSubmit={submit}>
         <p className="brand">
+          <img className="brandLogo" src={`${import.meta.env.BASE_URL}logo.png`} alt="" width="64" height="64" />
           RAO &amp; SAPRU <span>Admin</span>
         </p>
         <h1>{signup ? "Create admin account" : "Log in"}</h1>
@@ -44,13 +62,13 @@ export function Auth({ onDone }) {
         </label>
         <label>
           Password
-          <input type="password" required minLength={signup ? 8 : undefined} value={form.password} onChange={set("password")} autoComplete={signup ? "new-password" : "current-password"} />
+          <SecretInput required minLength={signup ? 8 : undefined} value={form.password} onChange={set("password")} autoComplete={signup ? "new-password" : "current-password"} />
           {signup && <span className="hint">At least 8 characters.</span>}
         </label>
         {signup && (
           <label>
             Admin access key
-            <input type="password" required value={form.accessKey} onChange={set("accessKey")} autoComplete="off" />
+            <SecretInput required value={form.accessKey} onChange={set("accessKey")} autoComplete="off" />
             <span className="hint">Ask the site owner for this key.</span>
           </label>
         )}

@@ -170,6 +170,13 @@ textarea {
   letter-spacing: 0.15em;
   margin: 0 0.5rem 1.2rem;
 }
+.brandLogo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.7rem;
+  border-radius: 8px;
+}
 .brand span {
   display: block;
   font: 600 0.7rem system-ui;
@@ -601,4 +608,33 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--panel);
+}
+.secret {
+  position: relative;
+  display: block;
+}
+.secret input {
+  width: 100%;
+  padding-right: 2.8rem;
+}
+.eye {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.eye:hover,
+.eye:focus-visible {
+  opacity: 1;
 }

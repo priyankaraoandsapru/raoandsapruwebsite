@@ -71,6 +71,7 @@ export function App() {
     <div className="shell">
       <aside className="side">
         <div className="brand">
+          <img className="brandLogo" src={`${import.meta.env.BASE_URL}logo.png`} alt="" width="64" height="64" />
           RAO &amp; SAPRU <span>Admin</span>
         </div>
         <nav aria-label="Admin">
