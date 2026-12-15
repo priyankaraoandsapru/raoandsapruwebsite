@@ -1,5 +1,4 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
-import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { Suspense } from "react";
@@ -113,8 +112,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <ReelCursor />
         <JsonLd data={orgJsonLd(data)} />
-        {/* Google AdSense (publisher ca-pub-3907321037521152); public/ads.txt names the same account */}
-        <Script
+        {/* Google AdSense (publisher ca-pub-3907321037521152); public/ads.txt names the same account.
+            A plain async <script> (React hoists it into <head>) so AdSense's verifier sees it in the HTML; next/script injected it only after load. */}
+        <script
+          async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3907321037521152"
           crossOrigin="anonymous"
         />
