@@ -42,7 +42,6 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const videos = projectVideos(p);
   const cast = castOf(p);
   const crew = p.credits.filter((c) => c.role !== "Cast");
-  const wiki = p.about ? { title: p.aboutTitle || p.title, text: p.about.split(/\n\s*\n/).filter(Boolean), url: p.aboutUrl } : null;
   // Poster, approved stills, then three HD frames YouTube publishes for each video.
   const shots: Shot[] = [
     ...(p.image ? [{ src: p.image.src, alt: p.image.alt }] : []),
@@ -116,31 +115,6 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             {isFilm ? "About the film" : "About the music"}
           </h2>
           {p.synopsis ? <p className="lead prose" style={{ whiteSpace: "pre-line" }}>{p.synopsis}</p> : <p className="pending">Approved synopsis needed</p>}
-          {wiki && (
-            <div className={s.wiki}>
-              <h3 className="h3">{wiki.title === p.title || isFilm ? `More about ${wiki.title}` : `About the film ${wiki.title}`}</h3>
-              {wiki.text.map((t) => (
-                <p key={t}>{t}</p>
-              ))}
-              {wiki.url?.includes("wikipedia.org") ? (
-                <p className={s.source}>
-                  From{" "}
-                  <a href={wiki.url} target="_blank" rel="noopener noreferrer">
-                    Wikipedia<span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                  , CC BY-SA 4.0.
-                </p>
-              ) : (
-                wiki.url && (
-                  <p className={s.source}>
-                    <a href={wiki.url} target="_blank" rel="noopener noreferrer">
-                      Source<span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </p>
-                )
-              )}
-            </div>
-          )}
         </Reveal>
         <Reveal delay={0.1}>
           <h2 className="h3">Credits</h2>
