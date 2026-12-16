@@ -79,8 +79,6 @@ export function buildPeople(projects: Project[], talent: Talent[], cms: Cms) {
       };
     });
   const actorsList = fromEntries(cms.actors ?? [], "actor", castOf);
-  // actor portraits by name, for the cast lists on project pages
-  const castPhotos = Object.fromEntries(actorsList.flatMap((a) => (a.photo ? [[a.name, { src: a.photo.src, source: a.photo.source ?? "" }]] : [])));
 
   const ytVideos = (v?: { title: string; url: string }[]) =>
     (v ?? []).map((x) => ({ title: x.title, id: youtubeId(x.url) })).filter((x): x is { title: string; id: string } => !!x.id);
@@ -104,6 +102,6 @@ export function buildPeople(projects: Project[], talent: Talent[], cms: Cms) {
   });
 
   const peopleOf: Record<Kind, Person[]> = { actor: actorsList, singer: singers, superstar: superstars };
-  return { singers, actorsList, peopleOf, castPhotos };
+  return { singers, actorsList, peopleOf };
 }
 export const kindByPath = (path: string) => (Object.keys(kinds) as Kind[]).find((k) => kinds[k].path === path);

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getData } from "@/data/getData";
+import { personUrl } from "@/data/people";
 import { Reveal } from "./Reveal";
 import { Tilt } from "./Tilt";
 import s from "./CastGrid.module.css";
@@ -12,18 +13,17 @@ const initials = (name: string) =>
     .slice(0, 2)
     .join("");
 
-// The actors in a project, each with a portrait (or initials when no licensed photo exists), linking to their profile.
+// The actors in a project, each with a portrait (or initials when no licensed photo exists), linking to their
+// profile: an Actor entry, else a Superstar entry; with neither, the card shows the name without a link.
 export async function CastGrid({ names }: { names: string[] }) {
-  const { castPhotos, actorsList } = await getData();
+  const { peopleOf } = await getData();
+  const key = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
   return (
     <ul className={s.grid}>
       {names.map((n, i) => {
-        const photo = castPhotos[n];
-        const slug = actorsList.find((a) => a.name === n)?.slug;
-        return (
-          <li key={n}>
-            <Reveal delay={(i % 4) * 0.08}>
-              <Link href={`/artists/actors/${slug}`} className={s.link}>
+        const person = [...peopleOf.actor, ...peopleOf.superstar].find((a) => key(a.name) === key(n));
+        const photo = person?.photo;
+        const card = (
               <Tilt max={8}>
                 <figure className={s.card}>
                   <span className={s.portrait}>
@@ -32,12 +32,22 @@ export async function CastGrid({ names }: { names: string[] }) {
                   <figcaption data-depth>
                     <span className={s.role}>{i === 0 ? "Lead" : "Cast"}</span>
                     <span className={s.name}>{n}</span>
-                    <span className={s.more}>View profile →</span>
+                    {person && <span className={s.more}>View profile →</span>}
                   </figcaption>
                 </figure>
               </Tilt>
-              </Link>
-              {photo && (
+        );
+        return (
+          <li key={n}>
+            <Reveal delay={(i % 4) * 0.08}>
+              {person ? (
+                <Link href={personUrl(person)} className={s.link}>
+                  {card}
+                </Link>
+              ) : (
+                card
+              )}
+              {photo?.source && (
                 <a className={s.credit} href={photo.source} target="_blank" rel="noopener noreferrer">
                   Photo: Wikimedia Commons<span className="sr-only"> (opens in a new tab)</span>
                 </a>
