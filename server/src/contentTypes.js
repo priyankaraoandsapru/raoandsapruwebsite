@@ -47,6 +47,7 @@ export const contentTypes = {
       { key: "gallery", label: "Shots (gallery images)", type: "images" },
       { key: "featured", label: "Show on home page", type: "boolean" },
       { key: "homePromo", label: "Show in the home page “Songs” strip", type: "boolean", help: "When none is ticked, the strip shows the Promos category." },
+      { key: "homeCaption", label: "Songs strip: line above the title", type: "text", max: 120, help: "Empty: “Written & Directed by Radhika Rao & Vinay Sapru”. The year after it comes from Year (empty Year hides it)." },
       { key: "about", label: "Background (detail page, under the About text)", type: "textarea", help: "e.g. the film's Wikipedia introduction. Leave an empty line between paragraphs." },
       { key: "aboutTitle", label: "Background: name of the film it describes", type: "text" },
       { key: "aboutUrl", label: "Background: source link (credited on the page)", type: "url" },

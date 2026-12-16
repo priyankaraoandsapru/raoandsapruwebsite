@@ -11,7 +11,7 @@ export function ProjectCard({
 }: {
   project: Project;
   headingLevel?: "h2" | "h3";
-  caption?: string; // replaces the category line, e.g. "Written & Directed by …"
+  caption?: string; // replaces the category line, e.g. "Written & Directed by …"; the project's own homeCaption wins
 }) {
   const H = headingLevel;
   return (
@@ -28,7 +28,7 @@ export function ProjectCard({
         {/* Title and category always visible; hover only adds polish. */}
         <div className={s.meta}>
           <p className={s.cat}>
-            {caption ?? categoryLabel(project.category)}
+            {caption ? project.homeCaption || caption : categoryLabel(project.category)}
             {project.year && <span> · {project.year}</span>}
           </p>
           <H className={s.title}>{project.title}</H>

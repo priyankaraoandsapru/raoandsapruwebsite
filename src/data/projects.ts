@@ -54,6 +54,7 @@ export type Project = {
   gallery: Img[];
   featured?: boolean;
   homePromo?: boolean; // in the home page "Songs" strip
+  homeCaption?: string; // its line above the title there (else the strip's default caption)
   about?: string; // background text (e.g. the film's Wikipedia introduction), paragraphs separated by a blank line
   aboutTitle?: string;
   aboutUrl?: string;
