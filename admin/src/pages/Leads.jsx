@@ -13,7 +13,7 @@ const TYPES = [
 ];
 
 // Enquiries from the website's contact form, one tab per enquiry type.
-export function Leads() {
+export function Leads({ canDelete }) {
   const [tab, setTab] = useState("all");
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
@@ -82,9 +82,11 @@ export function Leads() {
                 <button type="button" className="btn small" onClick={() => markRead(l, !l.read)}>
                   Mark as {l.read ? "unread" : "read"}
                 </button>
-                <button type="button" className="btn small danger" onClick={() => remove(l)}>
-                  Delete
-                </button>
+                {canDelete && (
+                  <button type="button" className="btn small danger" onClick={() => remove(l)}>
+                    Delete
+                  </button>
+                )}
               </div>
             </li>
           ))}

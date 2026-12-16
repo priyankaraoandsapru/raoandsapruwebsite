@@ -146,6 +146,28 @@ if (!(await Item.exists(PROMO_STRIP))) {
   console.log(`projects: ${res.modifiedCount} songs put in the home Promo Videos strip`);
   await Item.create({ type: "_migration", data: { name: "home-promo-strip-2026-12" } });
 }
+// Once: the home page "Promo Videos" slider (asked for on 2026-12-16): the three songs and the four film promos,
+// each with its YouTube video (trailer first) and its one-line summary as the description. Edited in the admin after.
+const PROMO_VIDEOS = { type: "_migration", "data.name": "home-promo-videos-2026-12" };
+if (!(await Item.exists(PROMO_VIDEOS))) {
+  if (!(await Item.exists({ type: "promoVideos" }))) {
+    const slugs = ["lut-gaye", "vaaste", "leja-re", "sanam-teri-kasam-promo", "i-love-ny-promo", "lucky-no-time-for-love-promo", "yaariyan-2-promo"];
+    const ytId = (u = "") => u.match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1];
+    let order = 0;
+    for (const slug of slugs) {
+      const p = (await Item.findOne({ type: "projects", "data.slug": slug }).lean())?.data;
+      const youtubeId = p && (p.trailer || ytId(p.officialUrl) || ytId(p.videos?.[0]?.url));
+      if (!youtubeId) {
+        console.warn(`promoVideos: ${slug} skipped (no project or no YouTube video)`);
+        continue;
+      }
+      const { data } = clean("promoVideos", { title: p.title, description: p.logline, youtubeId });
+      await Item.create({ type: "promoVideos", data, order: order++ });
+    }
+    console.log(`promoVideos: ${order} added to the home Promo Videos slider`);
+  }
+  await Item.create({ type: "_migration", data: { name: "home-promo-videos-2026-12" } });
+}
 // Once: the Films and Music home cards' new wording (2026-12-15), only where the old starting text is unchanged.
 const CARD_TEXT = { type: "_migration", "data.name": "home-card-text-2026-12" };
 if (!(await Item.exists(CARD_TEXT))) {

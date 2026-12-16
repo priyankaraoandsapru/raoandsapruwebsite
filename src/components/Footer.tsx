@@ -4,6 +4,7 @@ import NextLink from "next/link";
 import { EnquiryButton } from "@/components/Enquiry";
 import { footerNav, site } from "@/config/site";
 import { getData } from "@/data/getData";
+import { FooterWordmark } from "./FooterWordmark";
 
 const heading = {
   as: "h2",
@@ -177,22 +178,7 @@ export async function Footer() {
       </SimpleGrid>
 
       {/* oversized solid wordmark as a closing flourish */}
-      <Text
-        aria-hidden="true"
-        position="relative"
-        m="0"
-        mt="16"
-        textAlign="center"
-        fontFamily="heading"
-        fontSize="clamp(3rem, 12vw, 11rem)"
-        lineHeight="0.9"
-        letterSpacing="0.04em"
-        whiteSpace="nowrap"
-        color="white"
-        css={{ WebkitTextStroke: "clamp(4px, 0.7vw, 9px) var(--chakra-colors-gold)", paintOrder: "stroke fill" }}
-      >
-        Rao &amp; Sapru
-      </Text>
+      <FooterWordmark />
 
       {/* bottom bar: copyright left, credit centred, directors right (stacked and centred on phones) */}
       <Grid

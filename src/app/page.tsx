@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AutoSlider } from "@/components/AutoSlider";
 import { ContactPanel } from "@/components/ContactPanel";
 import { DivisionDoors } from "@/components/DivisionDoors";
 import { FounderCards } from "@/components/FounderCards";
@@ -7,13 +8,14 @@ import { ReleaseHero } from "@/components/ReleaseHero";
 import { Reveal } from "@/components/Reveal";
 import { TextZoom } from "@/components/TextZoom";
 import { WorkTabs } from "@/components/WorkTabs";
+import { YouTubePlayer } from "@/components/YouTubePlayer";
 import { getData } from "@/data/getData";
 import { divisionProjects } from "@/data/projects";
 import s from "./home.module.css";
 
 // Landing page: new release → Films / Music doors → promos → zoom into Films & Music tabs → team → contact.
 export default async function Home() {
-  const { projects, newRelease } = await getData();
+  const { projects, newRelease, promoVideos } = await getData();
   // the projects ticked for the strip in the admin, else the Promos category
   const picked = projects.filter((p) => p.homePromo);
   const promos = picked.length ? picked : projects.filter((p) => p.category === "promo");
@@ -22,19 +24,47 @@ export default async function Home() {
       {newRelease && <ReleaseHero release={newRelease} />}
       <DivisionDoors />
 
+      {promoVideos.length > 0 && (
+        <section className="section" aria-labelledby="promo-videos-title">
+          <div className={`container ${s.sectionHead}`}>
+            <Reveal>
+              <p className="eyebrow">Watch now</p>
+              <h2 id="promo-videos-title" className="h2">
+                Promo Videos
+              </h2>
+            </Reveal>
+          </div>
+          <AutoSlider label="Promo videos" width={{ base: "300px", md: "440px" }}>
+            {promoVideos.map((v, i) => (
+              <article key={i} className={s.promo}>
+                <div className={s.video}>
+                  {v.youtubeId ? (
+                    <YouTubePlayer id={v.youtubeId} title={v.title} />
+                  ) : (
+                    v.video && <video src={v.video.src} controls preload="metadata" playsInline aria-label={v.title} />
+                  )}
+                </div>
+                <h3 className={s.promoTitle}>{v.title}</h3>
+                {v.description && <p className={s.promoText}>{v.description}</p>}
+              </article>
+            ))}
+          </AutoSlider>
+        </section>
+      )}
+
       <section className="section" aria-labelledby="promo-title">
         <div className={`container ${s.sectionHead}`}>
           <Reveal>
-            <p className="eyebrow">On screen</p>
+            <p className="eyebrow">Produced / Directed by us</p>
             <h2 id="promo-title" className="h2">
-              Promo Videos
+              Songs
             </h2>
           </Reveal>
           <Link href={picked.length ? "/music" : "/music#promo"} className="btn btn--ghost">
             {picked.length ? "All RSF Music" : "All promos"}
           </Link>
         </div>
-        <ProjectMarquee projects={promos} label="Promo videos" />
+        <ProjectMarquee projects={promos} label="Songs" />
       </section>
 
       {/* Dark → ivory hand-off: fly through the "I" of MUSIC into the ivory tabs section below. */}

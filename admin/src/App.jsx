@@ -66,6 +66,7 @@ export function App() {
 
   if (admin === undefined) return <p className="center muted">Loading…</p>;
   if (!admin) return <Auth onDone={setAdmin} />;
+  const isAdmin = admin.role !== "editor"; // editors add and edit; only admins delete and manage accounts
 
   return (
     <div className="shell">
@@ -90,11 +91,18 @@ export function App() {
               ))}
             </details>
           ))}
-          <p className="navHead">Settings</p>
-          <NavLink to="/admins">Admins</NavLink>
+          {isAdmin && (
+            <>
+              <p className="navHead">Settings</p>
+              <NavLink to="/admins">Admins</NavLink>
+            </>
+          )}
         </nav>
         <div className="me">
-          <span title={admin.email}>{admin.name || admin.email}</span>
+          <span title={admin.email}>
+            {admin.name || admin.email}
+            {!isAdmin && <span className="pill">Editor</span>}
+          </span>
           <button type="button" className="link" onClick={logout}>
             Log out
           </button>
@@ -124,9 +132,9 @@ export function App() {
         <main className="page">
           <Routes>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/leads" element={<Leads />} />
-            <Route path="/content/:id" element={meta ? <ContentPage meta={meta} /> : <p className="muted">Loading…</p>} />
-            <Route path="/admins" element={<Admins />} />
+            <Route path="/leads" element={<Leads canDelete={isAdmin} />} />
+            <Route path="/content/:id" element={meta ? <ContentPage meta={meta} canDelete={isAdmin} /> : <p className="muted">Loading…</p>} />
+            {isAdmin && <Route path="/admins" element={<Admins />} />}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

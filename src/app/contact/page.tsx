@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ContactPanel } from "@/components/ContactPanel";
+import { getData } from "@/data/getData";
+import s from "./contact.module.css";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -7,7 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { contact } = await getData();
   return (
     <div className="container page-top section">
       <p className="eyebrow">Contact</p>
@@ -16,6 +19,21 @@ export default function ContactPage() {
       <hr className="rule" />
 
       <ContactPanel />
+
+      {contact.mapEmbed && (
+        <section className={s.map} aria-labelledby="map-title">
+          <h2 id="map-title" className="h2">
+            Find Us
+          </h2>
+          <a className="text-link" href={contact.mapUrl} target="_blank" rel="noopener noreferrer">
+            {contact.address}
+            <span className="sr-only"> (opens Google Maps in a new tab)</span>
+          </a>
+          <div className={s.frame}>
+            <iframe src={contact.mapEmbed} title={`Map: ${contact.address}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          </div>
+        </section>
+      )}
     </div>
   );
 }

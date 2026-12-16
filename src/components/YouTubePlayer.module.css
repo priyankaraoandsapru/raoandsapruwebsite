@@ -6,6 +6,7 @@
   border: 0;
 }
 .poster {
+  container-type: inline-size; /* the play button sizes itself from the player's width */
   padding: 0;
   cursor: pointer;
   background: none;
@@ -31,19 +32,26 @@
   translate: -50% -50%;
   display: grid;
   place-items: center;
-  width: clamp(64px, 9vw, 104px);
+  /* small on small players (e.g. Greatest Hits), up to 104px on the big ones */
+  width: clamp(40px, 12cqi, 104px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--gold);
+  background: radial-gradient(circle at 35% 30%, #d9c79f, var(--gold) 60%, #8c7a55);
   color: var(--black);
-  box-shadow: 0 0 0 0 rgb(179 159 121 / 0.5);
-  transition: scale 0.5s var(--ease);
+  outline: 1px solid rgb(179 159 121 / 0.55);
+  outline-offset: clamp(3px, 1.2cqi, 8px);
+  box-shadow: 0 0 0 0 rgb(179 159 121 / 0.5), 0 8px 24px rgb(0 0 0 / 0.45);
+  transition: scale 0.5s var(--ease), outline-offset 0.5s var(--ease);
 }
 .play svg {
-  margin-left: 4px;
+  width: 42%;
+  height: auto;
+  margin-left: 8%;
 }
-.poster:hover .play {
+.poster:hover .play,
+.poster:focus-visible .play {
   scale: 1.08;
+  outline-offset: clamp(5px, 2cqi, 12px);
 }
 @media (prefers-reduced-motion: no-preference) {
   .play {
@@ -52,7 +60,7 @@
 }
 @keyframes pulse {
   to {
-    box-shadow: 0 0 0 28px rgb(179 159 121 / 0);
+    box-shadow: 0 0 0 clamp(12px, 4cqi, 28px) rgb(179 159 121 / 0), 0 8px 24px rgb(0 0 0 / 0.45);
   }
 }
 .caption {

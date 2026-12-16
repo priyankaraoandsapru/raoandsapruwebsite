@@ -53,7 +53,7 @@ export type Project = {
   image?: Img;
   gallery: Img[];
   featured?: boolean;
-  homePromo?: boolean; // in the home page "Promo Videos" strip
+  homePromo?: boolean; // in the home page "Songs" strip
   about?: string; // background text (e.g. the film's Wikipedia introduction), paragraphs separated by a blank line
   aboutTitle?: string;
   aboutUrl?: string;

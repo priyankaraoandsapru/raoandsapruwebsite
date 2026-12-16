@@ -46,7 +46,7 @@ export const contentTypes = {
       video,
       { key: "gallery", label: "Shots (gallery images)", type: "images" },
       { key: "featured", label: "Show on home page", type: "boolean" },
-      { key: "homePromo", label: "Show in the home page “Promo Videos” strip", type: "boolean", help: "When none is ticked, the strip shows the Promos category." },
+      { key: "homePromo", label: "Show in the home page “Songs” strip", type: "boolean", help: "When none is ticked, the strip shows the Promos category." },
       { key: "about", label: "Background (detail page, under the About text)", type: "textarea", help: "e.g. the film's Wikipedia introduction. Leave an empty line between paragraphs." },
       { key: "aboutTitle", label: "Background: name of the film it describes", type: "text" },
       { key: "aboutUrl", label: "Background: source link (credited on the page)", type: "url" },
@@ -314,7 +314,8 @@ export const contentTypes = {
         { key: "label", label: "Label, e.g. General enquiries", type: "text", required: true },
         { key: "address", label: "Email", type: "text", required: true },
       ] },
-      { key: "address", label: "Office address", type: "textarea", max: 500 },
+      { key: "address", label: "Office address", type: "textarea", max: 500, help: "Shown under Reach us directly and as a map on the Contact page" },
+      { key: "mapUrl", label: "Google Maps link (optional)", type: "url", help: "Where a click on the address goes, e.g. the office's Share link from Google Maps. Empty: Google Maps searches the address." },
       { key: "aboutHeading", label: "About page: heading", type: "text", required: true },
       { key: "aboutBody", label: "About page: intro", type: "textarea", required: true },
       { key: "aboutMore", label: "About page: second paragraph", type: "textarea" },
@@ -338,6 +339,18 @@ export const contentTypes = {
         { key: "after", label: "Text after the logo", type: "text" },
         { key: "big", label: "Show larger (headline number)", type: "boolean" },
       ] },
+    ],
+  },
+  promoVideos: {
+    label: "Promo Videos",
+    help: "The home page “Promo Videos” slider, above Songs. Each one plays a YouTube video or a video you upload.",
+    titleField: "title",
+    needsOneOf: ["youtubeId", "video"],
+    fields: [
+      { key: "title", label: "Title", type: "text", required: true },
+      { key: "description", label: "Description", type: "textarea", max: 600, help: "One or two lines under the video" },
+      { key: "youtubeId", label: "YouTube video URL", type: "youtube" },
+      { key: "video", label: "Or upload a video", type: "video", help: "MP4, MOV or WebM, up to 200 MB. Used when there's no YouTube link." },
     ],
   },
   homeCards: {
@@ -371,7 +384,8 @@ export const sections = [
     items: [
       { id: "newRelease", label: "New Release Videos", type: "newRelease" },
       { id: "homeCards", label: "Films / Music / Artists Cards", type: "homeCards" },
-      { id: "promos", label: "Promo Videos", type: "projects", filter: { category: ["promo"] } },
+      { id: "promoVideos", label: "Promo Videos (slider)", type: "promoVideos" },
+      { id: "promos", label: "Promo Pages", type: "projects", filter: { category: ["promo"] } },
     ],
   },
   {
@@ -435,6 +449,9 @@ const isUrl = (v) => {
 };
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : typeof v === "number" ? String(v) : "");
 
+// only our own uploaded videos (/api/files/<id>)
+const cleanVideo = (v) => (v && typeof v === "object" && typeof v.src === "string" && /^\/api\/files\/[a-f0-9]{24}$/.test(v.src) ? { src: v.src } : undefined);
+
 function cleanImage(v) {
   if (!v || typeof v !== "object" || typeof v.src !== "string") return undefined;
   // only our own uploads (/api/files/<id>) or site-relative paths: never arbitrary external hosts
@@ -483,6 +500,9 @@ export function clean(typeName, input, depth = 0) {
       case "image":
         v = cleanImage(raw);
         break;
+      case "video":
+        v = cleanVideo(raw);
+        break;
       case "images":
         v = Array.isArray(raw) ? raw.slice(0, 40).map(cleanImage).filter(Boolean) : undefined;
         if (v && !v.length) v = undefined;
@@ -500,5 +520,7 @@ export function clean(typeName, input, depth = 0) {
     if (v === undefined && f.required && !errors[f.key]) errors[f.key] = "Required.";
     if (v !== undefined) data[f.key] = v;
   }
+  const oneOf = !Array.isArray(typeName) && contentTypes[typeName]?.needsOneOf;
+  if (oneOf && !oneOf.some((k) => data[k] !== undefined)) errors[oneOf[0]] = "Add a YouTube link or upload a video.";
   return { data, errors };
 }

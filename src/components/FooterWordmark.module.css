@@ -1,0 +1,33 @@
+.mark {
+  position: relative;
+  margin: 4rem 0 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: #fff;
+  -webkit-text-stroke: clamp(4px, 0.7vw, 9px) var(--gold);
+  paint-order: stroke fill;
+  perspective: 800px;
+}
+.ch {
+  display: inline-block;
+  transition: translate 0.5s var(--ease), color 0.5s; /* not transform: GSAP animates that */
+}
+.ch:hover {
+  translate: 0 -0.12em;
+  color: var(--gold);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ch {
+    animation: glow 5s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.18s + 1.5s);
+  }
+}
+/* a soft gold glow that ripples letter to letter */
+@keyframes glow {
+  0%, 30%, 100% { text-shadow: none; }
+  15% { text-shadow: 0 0 0.25em rgb(179 159 121 / 0.75); }
+}

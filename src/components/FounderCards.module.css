@@ -34,12 +34,9 @@
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--surface);
-  box-shadow: 0 50px 100px -50px rgb(0 0 0 / 0.9);
 }
 .portrait img {
-  object-fit: contain; /* whole picture, never cropped */
-  background: #0b0a09;
+  object-fit: contain; /* whole picture, never cropped; no frame or backing box around it */
   object-position: 50% 20%;
   filter: grayscale(1) contrast(1.05);
   transition: filter 0.9s var(--ease), transform 1.4s var(--ease);
@@ -47,14 +44,6 @@
 .row:hover .portrait img {
   filter: grayscale(0);
   transform: scale(1.04);
-}
-/* gold frame offset behind the portrait */
-.portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--gold-soft);
-  pointer-events: none;
 }
 .index {
   position: absolute;

@@ -34,7 +34,11 @@ export const requireAdmin = asyncRoute(async (req, res, next) => {
   next();
 });
 
-export const publicAdmin = (a) => ({ id: String(a._id), email: a.email, name: a.name ?? "", createdAt: a.createdAt, addedBy: a.addedBy ?? null });
+export const publicAdmin = (a) => ({ id: String(a._id), email: a.email, name: a.name ?? "", role: a.role ?? "admin", createdAt: a.createdAt, addedBy: a.addedBy ?? null });
+
+/** After requireAdmin: only full admins (not editors), for deleting and managing accounts. */
+export const requireFullAdmin = (req, res, next) =>
+  (req.admin.role ?? "admin") === "admin" ? next() : res.status(403).json({ error: "Only an admin can do this. Editors can add and edit but not delete." });
 
 export function checkPassword(password) {
   if (typeof password !== "string" || password.length < 8) return "Password must be at least 8 characters.";

@@ -333,6 +333,26 @@ textarea {
 .listItem .grow {
   display: grid;
 }
+/* drag to reorder */
+.listItem[draggable="true"] {
+  cursor: grab;
+}
+.dragHandle {
+  flex: none;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--muted);
+}
+.listItem:hover .dragHandle {
+  color: var(--gold);
+}
+.listItem.dragging {
+  opacity: 0.45;
+}
+.listItem.dropTarget {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold);
+}
 .thumb {
   width: 52px;
   height: 52px;
@@ -637,4 +657,15 @@ textarea {
 .eye:hover,
 .eye:focus-visible {
   opacity: 1;
+}
+/* role picker in the Admins list: only as wide as its text */
+.listItem select {
+  width: auto;
+  flex: none;
+}
+.videoPreview {
+  width: min(100%, 420px);
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: #000;
 }

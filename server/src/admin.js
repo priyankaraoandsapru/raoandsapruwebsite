@@ -3,9 +3,9 @@ import path from "node:path";
 import bcrypt from "bcryptjs";
 import { Router } from "express";
 import mongoose from "mongoose";
-import { checkPassword, publicAdmin, requireAdmin } from "./auth.js";
+import { checkPassword, publicAdmin, requireAdmin, requireFullAdmin } from "./auth.js";
 import { clean, contentTypes, sections } from "./contentTypes.js";
-import { uploadImage, uploadMiddleware } from "./files.js";
+import { uploadImage, uploadMiddleware, uploadVideo } from "./files.js";
 import { gaConfigured, gaSummary } from "./ga.js";
 import { Admin, Hit, Item, Lead } from "./models.js";
 import { asyncRoute, isEmail } from "./util.js";
@@ -80,6 +80,7 @@ adminRoutes.put(
 
 adminRoutes.delete(
   "/content/:type/:id",
+  requireFullAdmin,
   asyncRoute(async (req, res) => {
     if (!validId(req.params.id)) return res.status(404).json({ error: "Not found." });
     const r = await Item.deleteOne({ _id: req.params.id, type: req.params.type });
@@ -98,6 +99,7 @@ adminRoutes.patch(
 );
 
 adminRoutes.post("/upload", uploadMiddleware, uploadImage);
+adminRoutes.post("/upload-video", uploadVideo);
 
 /** Asks the website (WEBSITE_URL) to drop its cached content; returns its response and parsed body. */
 export async function revalidateSite() {
@@ -175,6 +177,7 @@ adminRoutes.patch(
 );
 adminRoutes.delete(
   "/leads/:id",
+  requireFullAdmin,
   asyncRoute(async (req, res) => {
     if (!validId(req.params.id)) return res.status(404).json({ error: "Not found." });
     await Lead.deleteOne({ _id: req.params.id });
@@ -222,25 +225,42 @@ adminRoutes.get(
   }),
 );
 
-// ---- admins ----
+// ---- admins (full admins only: an editor must not be able to make itself an admin) ----
+const ROLES = ["admin", "editor"];
 adminRoutes.get(
   "/admins",
+  requireFullAdmin,
   asyncRoute(async (req, res) => res.json({ admins: (await Admin.find().sort({ createdAt: 1 }).lean()).map(publicAdmin), me: String(req.admin._id) })),
 );
 adminRoutes.post(
   "/admins",
+  requireFullAdmin,
   asyncRoute(async (req, res) => {
-    const { email, password, name } = req.body ?? {};
+    const { email, password, name, role = "admin" } = req.body ?? {};
+    if (!ROLES.includes(role)) return res.status(400).json({ error: "Choose Admin or Editor access." });
     if (!isEmail(email)) return res.status(400).json({ error: "Enter a valid email address." });
     const bad = checkPassword(password);
     if (bad) return res.status(400).json({ error: bad });
     if (await Admin.exists({ email: email.toLowerCase() })) return res.status(409).json({ error: "An admin with this email already exists." });
-    const a = await Admin.create({ email, name: typeof name === "string" ? name.slice(0, 100) : undefined, passwordHash: await bcrypt.hash(password, 12), addedBy: req.admin.email });
+    const a = await Admin.create({ email, name: typeof name === "string" ? name.slice(0, 100) : undefined, passwordHash: await bcrypt.hash(password, 12), addedBy: req.admin.email, role });
     res.status(201).json({ admin: publicAdmin(a) });
+  }),
+);
+adminRoutes.patch(
+  "/admins/:id",
+  requireFullAdmin,
+  asyncRoute(async (req, res) => {
+    if (req.params.id === String(req.admin._id)) return res.status(400).json({ error: "You can't change your own access." });
+    if (!validId(req.params.id)) return res.status(404).json({ error: "Not found." });
+    if (!ROLES.includes(req.body?.role)) return res.status(400).json({ error: "Choose Admin or Editor access." });
+    const a = await Admin.findByIdAndUpdate(req.params.id, { role: req.body.role }, { new: true }).lean();
+    if (!a) return res.status(404).json({ error: "Not found." });
+    res.json({ admin: publicAdmin(a) });
   }),
 );
 adminRoutes.delete(
   "/admins/:id",
+  requireFullAdmin,
   asyncRoute(async (req, res) => {
     if (req.params.id === String(req.admin._id)) return res.status(400).json({ error: "You can't remove your own account." });
     if (!validId(req.params.id)) return res.status(404).json({ error: "Not found." });

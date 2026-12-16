@@ -1,27 +1,35 @@
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router";
-import { api, imgUrl, uploadImage } from "../api.js";
+import { api, imgUrl, uploadImage, uploadVideo } from "../api.js";
 
 const slugify = (s = "") => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 
 // /content/:id — one sidebar item: a content type, optionally narrowed by a filter (e.g. Love Songs).
-export function ContentPage({ meta }) {
+export function ContentPage({ meta, canDelete }) {
   const { id } = useParams();
   const sec = meta.sections.find((s) => s.items.some((i) => i.id === id));
   const item = sec?.items.find((i) => i.id === id);
   const type = item && meta.types[item.type];
   if (!type) return <p>Unknown section.</p>;
-  return <TypeManager key={id} typeName={item.type} type={type} view={item.filter ? { ...item, section: sec.title } : { label: item.label, section: sec.title }} siteUrl={meta.siteUrl} />;
+  return <TypeManager key={id} typeName={item.type} type={type} view={item.filter ? { ...item, section: sec.title } : { label: item.label, section: sec.title }} siteUrl={meta.siteUrl} canDelete={canDelete} />;
 }
 
 // does an item belong in this filtered view (every filter key must match one of its values)
 const inView = (view, data) => !view?.filter || Object.entries(view.filter).every(([k, vals]) => vals.includes(data[k]));
 // new items start with the first value of each filter (e.g. category Music video, song type Love)
 const viewDefaults = (view) => Object.fromEntries(Object.entries(view?.filter ?? {}).map(([k, vals]) => [k, vals[0]]));
+// a copy of an item to fill in as a new one: same fields, title marked "(copy)", unique slugs suffixed so it saves
+const duplicate = (type, data) => {
+  const d = structuredClone(data);
+  if (typeof d[type.titleField] === "string") d[type.titleField] += " (copy)";
+  for (const f of type.fields) if (f.unique && typeof d[f.key] === "string") d[f.key] = `${d[f.key]}-copy`.slice(0, 80);
+  return d;
+};
 
-function TypeManager({ typeName, type, view, siteUrl }) {
+function TypeManager({ typeName, type, view, siteUrl, canDelete }) {
   const [items, setItems] = useState(null);
-  const [editing, setEditing] = useState(null); // { id?, data }
+  const [editing, setEditing] = useState(null); // { id?, data, copyOf? }
+  const [drag, setDrag] = useState(null); // { id, over } while dragging a row
   const [error, setError] = useState("");
 
   const load = useCallback(() => api(`/admin/content/${typeName}`).then((d) => setItems(d.items), (e) => setError(e.message)), [typeName]);
@@ -52,7 +60,8 @@ function TypeManager({ typeName, type, view, siteUrl }) {
         <button type="button" className="link" onClick={() => setEditing(null)}>
           ← Back to {title}
         </button>
-        <h1>{editing.id ? `Edit: ${editing.data[type.titleField] ?? ""}` : `Add to ${title}`}</h1>
+        <h1>{editing.id ? `Edit: ${editing.data[type.titleField] ?? ""}` : editing.copyOf ? `Duplicate of “${editing.copyOf}”` : `Add to ${title}`}</h1>
+        {editing.copyOf && <p className="muted">A new item, pre-filled from the original. Change what's different, then Save.</p>}
         <Editor
           typeName={typeName}
           type={type}
@@ -69,13 +78,29 @@ function TypeManager({ typeName, type, view, siteUrl }) {
     );
   }
 
-  const move = async (index, dir) => {
-    const ids = items.map((i) => i.id);
-    const a = ids.indexOf(shown[index].id);
-    const b = ids.indexOf(shown[index + dir].id);
-    [ids[a], ids[b]] = [ids[b], ids[a]];
+  // new top-to-bottom order of the rows shown here; items outside this view keep their places
+  const reorder = async (shownIds) => {
+    const slots = items.map((i) => (shownIds.includes(i.id) ? null : i.id));
+    let k = 0;
+    const ids = slots.map((id) => id ?? shownIds[k++]);
     setItems(ids.map((id) => items.find((i) => i.id === id)));
-    await api(`/admin/content/${typeName}/order`, { method: "PATCH", body: { ids } });
+    try {
+      await api(`/admin/content/${typeName}/order`, { method: "PATCH", body: { ids } });
+    } catch (e) {
+      alert(e.message);
+      load();
+    }
+  };
+  const move = (index, dir) => {
+    const ids = shown.map((i) => i.id);
+    [ids[index], ids[index + dir]] = [ids[index + dir], ids[index]];
+    reorder(ids);
+  };
+  const dropOn = (targetId) => {
+    const ids = shown.map((i) => i.id).filter((id) => id !== drag.id);
+    ids.splice(ids.indexOf(targetId) + (shown.findIndex((i) => i.id === drag.id) < shown.findIndex((i) => i.id === targetId) ? 1 : 0), 0, drag.id);
+    setDrag(null);
+    reorder(ids);
   };
   const remove = async (item) => {
     if (!confirm(`Delete “${item.data[type.titleField]}”? This can't be undone.`)) return;
@@ -91,6 +116,7 @@ function TypeManager({ typeName, type, view, siteUrl }) {
           <p className="crumb">{view?.section}</p>
           <h1>{title}</h1>
           {type.help && <p className="muted">{type.help}</p>}
+          {shown.length > 1 && <p className="muted small">Drag a row by ⠿ (or use ↑ ↓) to change the order on the website.</p>}
         </div>
         <button type="button" className="btn gold" onClick={() => setEditing({ data: viewDefaults(view) })}>
           + Add new
@@ -103,7 +129,30 @@ function TypeManager({ typeName, type, view, siteUrl }) {
           {shown.map((item, i) => {
             const thumb = thumbField && item.data[thumbField.key];
             return (
-              <li key={item.id} className="listItem">
+              <li
+                key={item.id}
+                className={`listItem${drag?.id === item.id ? " dragging" : ""}${drag?.over === item.id && drag.id !== item.id ? " dropTarget" : ""}`}
+                draggable={shown.length > 1}
+                onDragStart={(e) => {
+                  e.dataTransfer.effectAllowed = "move";
+                  setDrag({ id: item.id });
+                }}
+                onDragOver={(e) => {
+                  if (!drag) return;
+                  e.preventDefault();
+                  if (drag.over !== item.id) setDrag({ ...drag, over: item.id });
+                }}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  if (drag && drag.id !== item.id) dropOn(item.id);
+                }}
+                onDragEnd={() => setDrag(null)}
+              >
+                {shown.length > 1 && (
+                  <span className="dragHandle" aria-hidden="true" title="Drag to reorder">
+                    ⠿
+                  </span>
+                )}
                 <span className="thumb">{thumb ? <img src={imgUrl(thumb.src, siteUrl)} alt="" /> : null}</span>
                 <span className="grow">
                   <strong>{item.data[type.titleField] || "(untitled)"}</strong>
@@ -119,9 +168,14 @@ function TypeManager({ typeName, type, view, siteUrl }) {
                   <button type="button" className="btn small" onClick={() => setEditing(item)}>
                     Edit
                   </button>
-                  <button type="button" className="btn small danger" onClick={() => remove(item)}>
-                    Delete
+                  <button type="button" className="btn small" onClick={() => setEditing({ data: duplicate(type, item.data), copyOf: item.data[type.titleField] || "untitled" })}>
+                    Duplicate
                   </button>
+                  {canDelete && (
+                    <button type="button" className="btn small danger" onClick={() => remove(item)}>
+                      Delete
+                    </button>
+                  )}
                 </span>
               </li>
             );
@@ -253,6 +307,14 @@ function Field({ f, value, onChange, error, siteUrl, suggestSlug }) {
           {help}
         </div>
       );
+    case "video":
+      return (
+        <div className="field">
+          {label}
+          <VideoInput value={value} onChange={onChange} siteUrl={siteUrl} />
+          {help}
+        </div>
+      );
     case "images":
       return (
         <div className="field">
@@ -319,6 +381,51 @@ function Field({ f, value, onChange, error, siteUrl, suggestSlug }) {
       );
     }
   }
+}
+
+// The uploaded video with a player, or an upload button with progress.
+function VideoInput({ value, onChange, siteUrl }) {
+  const [pct, setPct] = useState(null);
+  const [error, setError] = useState("");
+  const pick = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    setError("");
+    setPct(0);
+    try {
+      onChange(await uploadVideo(file, setPct));
+    } catch (err) {
+      setError(`${file.name}: ${err.message}`);
+    } finally {
+      setPct(null);
+    }
+  };
+  if (value?.src) {
+    return (
+      <div className="imgBox">
+        <video src={imgUrl(value.src, siteUrl)} controls preload="metadata" className="videoPreview" />
+        <button type="button" className="btn small danger" onClick={() => onChange(undefined)}>
+          Remove
+        </button>
+      </div>
+    );
+  }
+  return (
+    <div className="imgBox empty">
+      <label className="btn small">
+        {pct != null ? `Uploading… ${pct}%` : "Upload video"}
+        <input type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" hidden onChange={pick} disabled={pct != null} />
+      </label>
+      {pct != null && (
+        <span className="progress" role="progressbar" aria-label="Uploading video" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+          <span style={{ width: `${pct}%` }} />
+        </span>
+      )}
+      <span className="hint">MP4, MOV or WebM, up to 200 MB. Keep this page open until it finishes.</span>
+      {error && <span className="err small">{error}</span>}
+    </div>
+  );
 }
 
 // Shows the current image with alt text, or an upload button. With `multiple`, onChange gets an array of uploads.

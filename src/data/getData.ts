@@ -32,6 +32,7 @@ export const getData = cache(async () => {
     services: (cms.services ?? []).map((s) => ({ ...s, deliverables: lines(s.deliverables) })),
     stories: storiesFrom(cms.journey ?? []),
     classics: cms.classics ?? [],
+    promoVideos: cms.promoVideos ?? [],
     credit: cms.credit?.name ? cms.credit : { name: "Gautam Prasad", url: "https://portfolio-one-theta-ir9w19ku3v.vercel.app/" },
     contact: {
       approved: !!info?.showContacts,
@@ -39,12 +40,22 @@ export const getData = cache(async () => {
       emails: info?.emails ?? [],
       email: info?.emails?.[0]?.address ?? "", // general enquiries
       address: info?.address ?? "",
+      ...mapLinks(info?.address, info?.mapUrl),
     },
     intro: { heading: info?.aboutHeading ?? "", body: info?.aboutBody ?? "", more: info?.aboutMore },
     journeyIntro: info?.journeyIntro ?? "",
     talentIntro: info?.talentIntro ?? "",
   };
 });
+
+// Google Maps without an API key: the admin's own link (or an address search) to open, and an embeddable map.
+function mapLinks(address = "", mapUrl = "") {
+  const q = encodeURIComponent(address.replace(/\s+/g, " ").trim());
+  return {
+    mapUrl: /^https:\/\//.test(mapUrl) ? mapUrl : q ? `https://www.google.com/maps/search/?api=1&query=${q}` : "",
+    mapEmbed: q ? `https://www.google.com/maps?q=${q}&output=embed` : "",
+  };
+}
 
 export type SiteData = Awaited<ReturnType<typeof getData>>;
 

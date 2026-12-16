@@ -76,16 +76,16 @@
   color: var(--gold);
 }
 
-/* "Our New Releases" (larger) | "Our Greatest Hits" (a little smaller); stacked on phones and tablets */
+/* "Our New Releases" takes 3/4 of the row, "Our Greatest Hits" 1/4; stacked on phones and tablets */
 .stage {
   width: min(94vw, 1600px);
   display: grid;
   gap: clamp(1.5rem, 3vw, 3rem);
-  align-items: start;
+  align-items: center; /* Greatest Hits sits level with the middle of the New Releases video */
 }
 @media (min-width: 1000px) {
   .stage {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
   }
 }
 .col {
@@ -105,9 +105,9 @@
     0 40px 120px -30px rgb(179 159 121 / 0.35),
     0 0 0 1px rgb(0 0 0 / 0.6);
 }
-/* never taller than about half the screen, so the headings and credits stay in view */
+/* capped by screen height, so the headings and credits stay in view */
 .col:first-child .screen {
-  width: min(100%, 52svh * 16 / 9);
+  width: min(100%, 64svh * 16 / 9);
 }
 .col:last-child .screen {
   width: min(100%, 40svh * 16 / 9);

@@ -10,6 +10,8 @@ export const Admin = model(
       name: { type: String, trim: true },
       passwordHash: { type: String, required: true },
       addedBy: { type: String },
+      // editor: can add and edit content but not delete anything or manage accounts
+      role: { type: String, enum: ["admin", "editor"], default: "admin" },
     },
     { timestamps: true },
   ),
