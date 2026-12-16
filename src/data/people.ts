@@ -35,6 +35,7 @@ export type Person = {
   role?: string; // superstars: actor, actress, singer, composer or choreographer
   introduced?: boolean; // superstars introduced by Radhika Rao & Vinay Sapru
   knownFor?: string; // superstars: their songs / films with Rao & Sapru
+  rsfNote?: string; // superstars: our own words about working with Rao & Sapru (shown above the Wikipedia bio)
   videos: { title: string; id: string }[]; // shot with Rao & Sapru
   work: Project[]; // Rao & Sapru projects they appear in
 };
@@ -92,6 +93,7 @@ export function buildPeople(projects: Project[], talent: Talent[], cms: Cms) {
       role: e.role,
       introduced: e.introduced,
       knownFor: e.knownFor,
+      rsfNote: e.rsfNote,
       photo: e.photo && { src: e.photo.src, alt: `Portrait of ${e.name}`, width: e.photo.width, height: e.photo.height, source: e.photoSource },
       bio: e.bio,
       bioSource: e.wikipedia,

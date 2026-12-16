@@ -172,7 +172,18 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
             </h2>
           </div>
           <div>
-            {p.bio ? <p className={s.bio}>{p.bio}</p> : <p className="pending">Approved description needed</p>}
+            {p.rsfNote && (
+              <p className={s.bio} style={{ whiteSpace: "pre-line" }}>
+                {p.rsfNote}
+              </p>
+            )}
+            {p.bio ? (
+              <p className={s.bio} style={{ whiteSpace: "pre-line" }}>
+                {p.bio}
+              </p>
+            ) : (
+              !p.rsfNote && <p className="pending">Approved description needed</p>
+            )}
             {p.bio && p.bioSource && (
               <p className={s.source}>
                 Text from{" "}

@@ -23,7 +23,7 @@ export type Cms = Partial<{
   classics?: { title: string; kind: "pop" | "ghazal" | "remix" | "bhajan"; artists?: string; youtubeId?: string; about?: string }[];
   credit?: { name: string; url?: string }; // the footer's "Designed by", set at /websitelinks
   promoVideos?: { title: string; description?: string; youtubeId?: string; video?: { src: string } }[]; // home page slider
-  superstars?: { name: string; role: string; introduced?: boolean; knownFor?: string; photo?: Image; photoSource?: string; bio?: string; wikipedia?: string; instagram?: string; videos?: { title: string; url: string }[] }[];
+  superstars?: { name: string; role: string; introduced?: boolean; knownFor?: string; rsfNote?: string; photo?: Image; photoSource?: string; bio?: string; wikipedia?: string; instagram?: string; videos?: { title: string; url: string }[] }[];
   journey: { title: string; slug: string; showOn: "both" | "films" | "music"; image: Img; body: string }[];
   companyInfo: {
     showContacts?: boolean;

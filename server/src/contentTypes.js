@@ -280,6 +280,7 @@ export const contentTypes = {
       ] },
       { key: "introduced", label: "Introduced by Radhika Rao & Vinay Sapru", type: "boolean" },
       { key: "knownFor", label: "With Rao & Sapru (songs / films)", type: "text" },
+      { key: "rsfNote", label: "With Radhika Rao & Vinay Sapru (our own words, shown above the Wikipedia bio)", type: "textarea", max: 1500 },
       { key: "photo", label: "Photo", type: "image" },
       { key: "photoSource", label: "Photo credit link (if required by its licence)", type: "url" },
       { key: "bio", label: "Description", type: "textarea" },

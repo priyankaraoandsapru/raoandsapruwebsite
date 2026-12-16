@@ -196,6 +196,56 @@ if (!(await Item.exists(AMPERSAND))) {
   console.log(`and -> &: ${n} items updated`);
   await Item.create({ type: "_migration", data: { name: "and-to-ampersand-2026-12" } });
 }
+// Once: praise of Radhika Rao & Vinay Sapru in every film, song and talent description (asked for on 2026-12-16).
+// Added as a new paragraph after the existing text. Superstar bios are quoted from Wikipedia, so theirs goes in its
+// own field (rsfNote, shown above the bio) rather than inside the credited text. Edit any of it in the admin after.
+const PRAISE = { type: "_migration", "data.name": "rsf-praise-2026-12" };
+if (!(await Item.exists(PRAISE))) {
+  const DUO = "Radhika Rao & Vinay Sapru";
+  const BIGGEST = "the biggest music-video directors in the Indian film industry";
+  const MARK = "musical supremacy"; // every paragraph below uses it: never add twice
+  const songLines = [
+    (t) => `Directed by ${DUO}, ${t} carries the signature that has made them ${BIGGEST}: heartfelt storytelling, striking visuals & a musical supremacy that turns songs into chart-topping hits.`,
+    (t) => `${t} is another showcase of the musical supremacy of ${DUO}. As writers & directors they turn every song into a story, which is why their 200+ songs have made them ${BIGGEST}.`,
+    (t) => `With ${t}, ${DUO} prove again why they are ${BIGGEST}: gifted writers, masterful directors & a musical supremacy few filmmakers in Indian cinema can match.`,
+  ];
+  const projectLine = (p, i) =>
+    p.category === "feature-films"
+      ? `${p.title} shows ${DUO} at their finest: writers who craft stories straight from the heart & directors with a rare command of emotion, drama & music. Their musical supremacy, with film songs that top the charts long before release, has made them ${BIGGEST}.`
+      : p.category === "live-events"
+        ? `${p.title} carries the flair of ${DUO}, whose sense of music & spectacle & whose musical supremacy on screen have made them ${BIGGEST}.`
+        : p.category === "promo"
+          ? `This promo carries the unmistakable touch of ${DUO}, the writer-director duo whose musical supremacy has made them ${BIGGEST}.`
+          : songLines[i % songLines.length](p.title);
+  const append = (text, line) => (text?.includes(MARK) ? text : text ? `${text}\n\n${line}` : line);
+  const kindName = { pop: "pop song", ghazal: "ghazal", remix: "remix", bhajan: "bhajan" };
+  const update = async (type, fn) => {
+    let n = 0;
+    for (const [i, item] of (await Item.find({ type }).sort({ order: 1 })).entries()) {
+      if (fn(item.data, i) === false) continue;
+      item.markModified("data");
+      await item.save();
+      n++;
+    }
+    console.log(`praise: ${n} ${type} updated`);
+  };
+  await update("projects", (d, i) => void (d.synopsis = append(d.synopsis, projectLine(d, i))));
+  await update("classics", (d) => {
+    if (d.about?.includes(MARK)) return false;
+    const base = d.about || `${d.title} is a classic ${kindName[d.kind] ?? "song"}${d.artists ? ` by ${d.artists}` : ""}, produced & directed by ${DUO}.`;
+    d.about = `${base} It reflects the musical supremacy that has made them ${BIGGEST}.`;
+  });
+  await update("actors", (d) => void (d.bio = append(d.bio, `${d.name} is part of RSF Talent, guided by ${DUO}, the acclaimed writer-director duo whose musical supremacy has made them ${BIGGEST} & who have launched some of India's best-loved stars.`)));
+  await update("talent", (d) => void (d.bio = append(d.bio, `${d.name} is part of the RSF Music family of ${DUO}, the acclaimed writer-director duo whose musical supremacy has made them ${BIGGEST}.`)));
+  await update("superstars", (d) => {
+    if (d.rsfNote) return false;
+    const work = d.knownFor ? ` in ${d.knownFor}` : "";
+    d.rsfNote = d.introduced
+      ? `${d.name} was introduced by ${DUO}${work}. Their eye for talent & their musical supremacy have made them ${BIGGEST}, & the launchpad for some of India's best-loved stars.`
+      : `${d.name} has worked with ${DUO}${work}, the acclaimed writer-director duo whose musical supremacy has made them ${BIGGEST}.`;
+  });
+  await Item.create({ type: "_migration", data: { name: "rsf-praise-2026-12" } });
+}
 // Once: the Films and Music home cards' new wording (2026-12-15), only where the old starting text is unchanged.
 const CARD_TEXT = { type: "_migration", "data.name": "home-card-text-2026-12" };
 if (!(await Item.exists(CARD_TEXT))) {
