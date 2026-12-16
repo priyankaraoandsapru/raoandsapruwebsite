@@ -8,7 +8,7 @@ import { getData } from "@/data/getData";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The story of Rao & Sapru Films, the production house co-founded by directors Radhika Rao and Vinay Sapru.",
+    "The story of Rao & Sapru Films, the production house co-founded by directors Radhika Rao & Vinay Sapru.",
   alternates: { canonical: "/about" },
 };
 

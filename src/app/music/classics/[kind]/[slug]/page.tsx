@@ -26,7 +26,7 @@ const find = async (params: PageProps<"/music/classics/[kind]/[slug]">["params"]
 
 // a classic song without its own text: one line from what the admin has
 const aboutOf = (c: { title: string; artists?: string; about?: string }, type: string) =>
-  c.about || `${c.title} is a classic ${type}${c.artists ? ` by ${c.artists}` : ""}, produced and directed by Radhika Rao & Vinay Sapru.`;
+  c.about || `${c.title} is a classic ${type}${c.artists ? ` by ${c.artists}` : ""}, produced & directed by Radhika Rao & Vinay Sapru.`;
 
 export async function generateMetadata({ params }: PageProps<"/music/classics/[kind]/[slug]">): Promise<Metadata> {
   const { k, song } = await find(params);

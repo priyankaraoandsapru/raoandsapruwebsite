@@ -6,7 +6,7 @@ import s from "./CtaBand.module.css";
 export function CtaBand({
   eyebrow = "Let's make something",
   title = "Have a story to tell?",
-  body = "Feature film, music video, commercial or live event: tell us what you're planning and we'll take it from there.",
+  body = "Feature film, music video, commercial or live event: tell us what you're planning & we'll take it from there.",
   image = "/samples/cinematographer.jpg",
 }: {
   eyebrow?: string;

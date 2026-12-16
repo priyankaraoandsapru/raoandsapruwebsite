@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Our Journey: Stories Behind the Songs",
     description:
-      "Behind-the-scenes stories from Radhika Rao & Vinay Sapru: Kinna Sohna, Kaanta Laga, Yaad Piya Ki Aane Lagi, Vaaste, Lut Gaye, the Dabangg songs and more than 200 hit music videos.",
+      "Behind-the-scenes stories from Radhika Rao & Vinay Sapru: Kinna Sohna, Kaanta Laga, Yaad Piya Ki Aane Lagi, Vaaste, Lut Gaye, the Dabangg songs & more than 200 hit music videos.",
     alternates: { canonical: "/journey" },
     openGraph: { url: "/journey", images: stories[0] ? [stories[0].image.src] : undefined },
   };

@@ -8,7 +8,7 @@ import s from "@/components/Division.module.css";
 
 export const metadata: Metadata = {
   title: "Classic Songs · RSF Music",
-  description: "Our classics: pop songs, ghazals, remixes and bhajans produced and directed by Radhika Rao & Vinay Sapru.",
+  description: "Our classics: pop songs, ghazals, remixes & bhajans produced & directed by Radhika Rao & Vinay Sapru.",
   alternates: { canonical: "/music/classics" },
 };
 
@@ -20,7 +20,7 @@ export default async function ClassicsPage() {
       <div className="container page-top section">
         <p className="eyebrow">RSF Music · Our classics</p>
         <h1 className="display">Classic Songs</h1>
-        <p className="lead">Pop songs, ghazals, remixes and bhajans produced and directed by Radhika Rao &amp; Vinay Sapru.</p>
+        <p className="lead">Pop songs, ghazals, remixes & bhajans produced & directed by Radhika Rao &amp; Vinay Sapru.</p>
         <ul className={s.chips} aria-label="Classic songs by type">
           {classicKinds.map((k) => (
             <li key={k.id}>

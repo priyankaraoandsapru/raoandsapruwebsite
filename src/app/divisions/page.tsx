@@ -7,7 +7,7 @@ import { getData } from "@/data/getData";
 
 export const metadata: Metadata = {
   title: "Divisions",
-  description: "Production, distribution, studios, post, marketing, licensing, digital, talent, live events and more at Rao & Sapru Films.",
+  description: "Production, distribution, studios, post, marketing, licensing, digital, talent, live events & more at Rao & Sapru Films.",
   alternates: { canonical: "/divisions" },
 };
 

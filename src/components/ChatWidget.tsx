@@ -62,7 +62,7 @@ export function ChatWidget() {
               <h2 id="rsf-chat-title" className={s.title}>
                 Rao &amp; Sapru AI
               </h2>
-              <p className={s.sub}>Ask about our films, music and how to work with us.</p>
+              <p className={s.sub}>Ask about our films, music & how to work with us.</p>
             </div>
             <button type="button" className={s.close} onClick={close} aria-label="Close chat">
               ×

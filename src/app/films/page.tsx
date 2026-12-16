@@ -12,7 +12,7 @@ import s from "@/components/Division.module.css";
 export const metadata: Metadata = {
   title: "Films",
   description:
-    "Feature films written and directed by Radhika Rao & Vinay Sapru: Yaariyan 2, Sanam Teri Kasam, I Love NY and Lucky: No Time for Love.",
+    "Feature films written & directed by Radhika Rao & Vinay Sapru: Yaariyan 2, Sanam Teri Kasam, I Love NY & Lucky: No Time for Love.",
   alternates: { canonical: "/films" },
 };
 
@@ -30,7 +30,7 @@ export default async function FilmsPage() {
           <div>
             <p className="eyebrow">Rao &amp; Sapru Films</p>
             <h1 className="display">Films</h1>
-            <p className="lead">Feature films written and directed by Radhika Rao &amp; Vinay Sapru, from first frame to final cut.</p>
+            <p className="lead">Feature films written & directed by Radhika Rao &amp; Vinay Sapru, from first frame to final cut.</p>
           </div>
           <dl className={s.facts}>
             <div>

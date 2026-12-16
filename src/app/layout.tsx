@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     // default share picture; detail pages override it with their own key art
-    images: [{ url: "/work/posters-collage.webp", width: 1000, height: 772, alt: "Posters of films and songs directed by Radhika Rao & Vinay Sapru" }],
+    images: [{ url: "/work/posters-collage.webp", width: 1000, height: 772, alt: "Posters of films & songs directed by Radhika Rao & Vinay Sapru" }],
   },
   twitter: { card: "summary_large_image", images: ["/work/posters-collage.webp"] },
 };
@@ -91,7 +91,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <ChakraProvider>
           {/* Suspense around everything that reads the URL: pages added after the build (a new singer, division…) are
-              rendered from a shell where the URL isn't known yet, and Publish rebuilds those shells */}
+              rendered from a shell where the URL isn't known yet, & Publish rebuilds those shells */}
           <Suspense>
             <Header divisionLinks={data.divisions.map((d) => ({ href: `/divisions/${d.slug}`, label: d.title }))} />
           </Suspense>

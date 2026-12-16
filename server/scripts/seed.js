@@ -168,6 +168,34 @@ if (!(await Item.exists(PROMO_VIDEOS))) {
   }
   await Item.create({ type: "_migration", data: { name: "home-promo-videos-2026-12" } });
 }
+// Once: "&" instead of "and" in the short admin texts (titles, one-line summaries, labels; asked for on 2026-12-16)
+// and in the Promo Videos descriptions. Long paragraphs (bios, synopses, quoted Wikipedia text) are left as written.
+const AMPERSAND = { type: "_migration", "data.name": "and-to-ampersand-2026-12" };
+if (!(await Item.exists(AMPERSAND))) {
+  const amp = (s) => s.replace(/\b[Aa]nd\b/g, "&");
+  const fix = (fields, data) => {
+    let changed = false;
+    for (const f of fields) {
+      const v = data?.[f.key];
+      if (f.type === "list" && Array.isArray(v)) v.forEach((row) => (changed = fix(f.fields, row) || changed));
+      else if (typeof v === "string" && (f.type === "text" || (f.key === "description" && fields === contentTypes.promoVideos.fields)) && amp(v) !== v) {
+        data[f.key] = amp(v);
+        changed = true;
+      }
+    }
+    return changed;
+  };
+  let n = 0;
+  for (const item of await Item.find({ type: { $in: Object.keys(contentTypes) } })) {
+    if (fix(contentTypes[item.type].fields, item.data)) {
+      item.markModified("data");
+      await item.save();
+      n++;
+    }
+  }
+  console.log(`and -> &: ${n} items updated`);
+  await Item.create({ type: "_migration", data: { name: "and-to-ampersand-2026-12" } });
+}
 // Once: the Films and Music home cards' new wording (2026-12-15), only where the old starting text is unchanged.
 const CARD_TEXT = { type: "_migration", "data.name": "home-card-text-2026-12" };
 if (!(await Item.exists(CARD_TEXT))) {

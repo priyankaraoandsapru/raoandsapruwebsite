@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/music/classics/[k
   if (!k) return {};
   return {
     title: `${k.label} · Classic Songs · RSF Music`,
-    description: `Classic ${k.label.toLowerCase()} produced and directed by Radhika Rao & Vinay Sapru.`,
+    description: `Classic ${k.label.toLowerCase()} produced & directed by Radhika Rao & Vinay Sapru.`,
     alternates: { canonical: `/music/classics/${k.slug}` },
   };
 }

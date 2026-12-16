@@ -4,7 +4,7 @@ import { site } from "@/config/site";
 import { getData } from "@/data/getData";
 import s from "./Faq.module.css";
 
-const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0]);
+const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} & ${xs.at(-1)}` : xs[0]);
 export async function Faq() {
   const { projects, awards, founders, singers, services } = await getData();
   const films = projects.filter((p) => p.category === "feature-films").sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
@@ -17,15 +17,15 @@ export async function Faq() {
   const faqs = [
     {
       q: `Who founded ${site.name}?`,
-      a: `${site.name} was founded by directors ${list(founders.map((f) => f.name))}, who write, direct and produce together.`,
+      a: `${site.name} was founded by directors ${list(founders.map((f) => f.name))}, who write, direct & produce together.`,
     },
     {
-      q: "Which feature films have Radhika Rao and Vinay Sapru directed?",
+      q: "Which feature films have Radhika Rao & Vinay Sapru directed?",
       a: `${list(films.map((f) => `${f.title} (${f.year})`))}.`,
     },
     {
       q: "Which famous music videos have they directed?",
-      a: "Over 200 songs, including Kinna Sohna with Nusrat Fateh Ali Khan, Kaanta Laga, Yaad Piya Ki Aane Lagi, Maine Payal Hai Chhankai, Vaaste (1.8 billion YouTube views), Lut Gaye and Teri Aankhon Mein.",
+      a: "Over 200 songs, including Kinna Sohna with Nusrat Fateh Ali Khan, Kaanta Laga, Yaad Piya Ki Aane Lagi, Maine Payal Hai Chhankai, Vaaste (1.8 billion YouTube views), Lut Gaye & Teri Aankhon Mein.",
     },
     {
       q: "Which Salman Khan songs did Rao & Sapru direct?",
@@ -37,7 +37,7 @@ export async function Faq() {
     },
     {
       q: "What is RSF Music?",
-      a: `RSF Music is the music side of ${site.name}: music videos, feature-film songs, live events and promos, and a roster of singers including ${list(singers.slice(0, 4).map((x) => x.name))}.`,
+      a: `RSF Music is the music side of ${site.name}: music videos, feature-film songs, live events & promos, & a roster of singers including ${list(singers.slice(0, 4).map((x) => x.name))}.`,
     },
     {
       q: `How can I work with ${site.name}?`,

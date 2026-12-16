@@ -6,7 +6,7 @@ import { kinds, type Kind } from "@/data/people";
 
 export const metadata: Metadata = {
   title: "RSF Artists: Actors, Actresses, Singers & Superstars",
-  description: "RSF Artists by Rao & Sapru Films: the actors, actresses, singers and superstars behind their films and music.",
+  description: "RSF Artists by Rao & Sapru Films: the actors, actresses, singers & superstars behind their films & music.",
   alternates: { canonical: "/artists" },
 };
 

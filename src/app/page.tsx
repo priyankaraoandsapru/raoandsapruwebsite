@@ -64,7 +64,7 @@ export default async function Home() {
             {picked.length ? "All RSF Music" : "All promos"}
           </Link>
         </div>
-        <ProjectMarquee projects={promos} label="Songs" />
+        <ProjectMarquee projects={promos} label="Songs" caption="Written & Directed by Radhika Rao & Vinay Sapru" />
       </section>
 
       {/* Dark → ivory hand-off: fly through the "I" of MUSIC into the ivory tabs section below. */}

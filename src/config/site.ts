@@ -5,7 +5,7 @@ export const site = {
   legalName: "Rao & Sapru Films Pvt. Ltd.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.raoandsapru.com",
   description:
-    "Rao & Sapru Films is a production house co-founded by directors Radhika Rao and Vinay Sapru, creating feature films, music videos, TV commercials and live events.",
+    "Rao & Sapru Films is a production house co-founded by directors Radhika Rao & Vinay Sapru, creating feature films, music videos, TV commercials & live events.",
   logo: {
     src: "/brand/logo.png",
     // the division pages use the other artwork the company supplied

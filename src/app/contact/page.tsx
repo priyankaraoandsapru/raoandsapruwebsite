@@ -5,7 +5,7 @@ import s from "./contact.module.css";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Start a project with Rao & Sapru Films: production, music video, commercial, talent and general enquiries.",
+  description: "Start a project with Rao & Sapru Films: production, music video, commercial, talent & general enquiries.",
   alternates: { canonical: "/contact" },
 };
 

@@ -68,7 +68,7 @@ export function EnquiryDialog({ email }: { email?: string }) {
               <Dialog.Title as="h2" fontFamily="heading" fontWeight="400" fontSize={{ base: "4xl", md: "5xl" }} lineHeight="1">
                 Tell us your story.
               </Dialog.Title>
-              <Dialog.Description color="ivoryMuted">Share a few details and the team will get back to you.</Dialog.Description>
+              <Dialog.Description color="ivoryMuted">Share a few details & the team will get back to you.</Dialog.Description>
             </Dialog.Header>
             <Dialog.Body px={{ base: 5, md: 10 }} pb="10">
               <EnquiryForm key={key} email={email} />

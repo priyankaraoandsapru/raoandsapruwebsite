@@ -7,9 +7,11 @@ import { Tilt } from "./Tilt";
 export function ProjectCard({
   project,
   headingLevel = "h3",
+  caption,
 }: {
   project: Project;
   headingLevel?: "h2" | "h3";
+  caption?: string; // replaces the category line, e.g. "Written & Directed by …"
 }) {
   const H = headingLevel;
   return (
@@ -26,7 +28,7 @@ export function ProjectCard({
         {/* Title and category always visible; hover only adds polish. */}
         <div className={s.meta}>
           <p className={s.cat}>
-            {categoryLabel(project.category)}
+            {caption ?? categoryLabel(project.category)}
             {project.year && <span> · {project.year}</span>}
           </p>
           <H className={s.title}>{project.title}</H>

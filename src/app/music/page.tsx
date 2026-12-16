@@ -12,7 +12,7 @@ import s from "@/components/Division.module.css";
 export const metadata: Metadata = {
   title: "RSF Music",
   description:
-    "RSF Music by Rao & Sapru Films: music videos, feature-film songs, live events and promos, including Lut Gaye, Vaaste, Teri Aankhon Mein and the Dabangg songs.",
+    "RSF Music by Rao & Sapru Films: music videos, feature-film songs, live events & promos, including Lut Gaye, Vaaste, Teri Aankhon Mein & the Dabangg songs.",
   alternates: { canonical: "/music" },
 };
 
@@ -38,7 +38,7 @@ export default async function MusicPage() {
             <p className="eyebrow">Rao &amp; Sapru Films</p>
             <h1 className="display">RSF Music</h1>
             <p className="lead">
-              Over 200 songs &amp; videos written, directed and produced by
+              Over 200 songs &amp; videos written, directed & produced by
               Radhika Rao &amp; Vinay Sapru.
             </p>
           </div>

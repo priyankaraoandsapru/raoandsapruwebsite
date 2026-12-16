@@ -8,9 +8,9 @@ import { classicUrl, genreProjects, genres } from "@/data/projects";
 import s from "@/components/Division.module.css";
 
 const intro: Record<string, string> = {
-  "love-dance": "Love songs, dance numbers and party anthems directed by Radhika Rao & Vinay Sapru, “who shoot love the best”.",
+  "love-dance": "Love songs, dance numbers & party anthems directed by Radhika Rao & Vinay Sapru, “who shoot love the best”.",
   devotional: "Devotional songs from RSF Music.",
-  "punjabi-shabad": "Punjabi shabad and gurbani from RSF Music.",
+  "punjabi-shabad": "Punjabi shabad & gurbani from RSF Music.",
 };
 
 export function generateStaticParams() {

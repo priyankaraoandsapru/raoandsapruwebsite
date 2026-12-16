@@ -11,18 +11,20 @@ export function ProjectMarquee({
   label,
   reverse = false,
   minForMarquee = 1,
+  caption,
 }: {
   projects: Project[];
   label: string;
   reverse?: boolean;
   minForMarquee?: number;
+  caption?: string; // shown on every card instead of its category
 }) {
   if (projects.length < minForMarquee)
     return (
       <Flex as="ul" className="container" aria-label={label} listStyleType="none" my="0" gap="8" wrap="wrap">
         {projects.map((p) => (
           <Box as="li" key={p.slug} w={{ base: "full", sm: "300px" }}>
-            <ProjectCard project={p} />
+            <ProjectCard project={p} caption={caption} />
           </Box>
         ))}
       </Flex>
@@ -35,7 +37,7 @@ export function ProjectMarquee({
           {projects.map((p) => (
             <Marquee.Item key={p.slug}>
               <Box w={{ base: "240px", md: "300px" }} py="2">
-                <ProjectCard project={p} />
+                <ProjectCard project={p} caption={caption} />
               </Box>
             </Marquee.Item>
           ))}

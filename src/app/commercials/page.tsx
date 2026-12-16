@@ -10,7 +10,7 @@ import s from "@/components/Division.module.css";
 
 export const metadata: Metadata = {
   title: "Commercials",
-  description: "TV commercials, ad films, corporate and promo films by Rao & Sapru Films, directed by Radhika Rao & Vinay Sapru.",
+  description: "TV commercials, ad films, corporate & promo films by Rao & Sapru Films, directed by Radhika Rao & Vinay Sapru.",
   alternates: { canonical: "/commercials" },
 };
 
@@ -24,7 +24,7 @@ export default async function CommercialsPage() {
       <section className="container page-top section">
         <p className="eyebrow">For brands</p>
         <h1 className="display">Commercials</h1>
-        <p className="lead">TV commercials, ad films and corporate films with the craft of cinema and the clarity a brand needs.</p>
+        <p className="lead">TV commercials, ad films & corporate films with the craft of cinema & the clarity a brand needs.</p>
         <hr className="rule" />
 
         <ol className={s.films}>
@@ -58,7 +58,7 @@ export default async function CommercialsPage() {
         <h2 id="reel-title" className="h2">
           Commercial work
         </h2>
-        {work.length ? <MarqueeGrid projects={work} /> : <p className="pending">Approved commercials and ad films needed</p>}
+        {work.length ? <MarqueeGrid projects={work} /> : <p className="pending">Approved commercials & ad films needed</p>}
       </section>
 
       {/* Dark → ivory: fly through the "I" of BRIEF. */}

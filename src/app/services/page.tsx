@@ -11,7 +11,7 @@ import { getData } from "@/data/getData";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Film production, music videos, TV commercials and ad films, corporate and promo films, and live events with multi-camera production.",
+    "Film production, music videos, TV commercials & ad films, corporate & promo films, & live events with multi-camera production.",
   alternates: { canonical: "/services" },
 };
 

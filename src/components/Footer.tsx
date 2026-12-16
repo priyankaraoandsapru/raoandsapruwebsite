@@ -186,7 +186,7 @@ export async function Footer() {
         position="relative"
         mt="6"
         pt="6"
-        pb="24" // room for the floating chat and social buttons, so they never cover this line
+        pb="24" // room for the floating chat & social buttons, so they never cover this line
         borderTop="1px solid"
         borderColor="border"
         templateColumns={{ base: "1fr", md: "1fr auto 1fr" }}

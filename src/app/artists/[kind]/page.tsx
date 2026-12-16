@@ -6,9 +6,9 @@ import { getData } from "@/data/getData";
 import { kindByPath, kinds } from "@/data/people";
 
 const intro = {
-  actor: "The faces of our films and videos: actors and actresses who have worked with Radhika Rao & Vinay Sapru.",
+  actor: "The faces of our films & videos: actors & actresses who have worked with Radhika Rao & Vinay Sapru.",
   singer: "",
-  superstar: "Superstars who have worked with Radhika Rao & Vinay Sapru, and the stars they introduced in their songs and films.",
+  superstar: "Superstars who have worked with Radhika Rao & Vinay Sapru, & the stars they introduced in their songs & films.",
 };
 
 export function generateStaticParams() {
@@ -33,7 +33,7 @@ export default async function KindPage({ params }: PageProps<"/artists/[kind]">)
       <p className="eyebrow">RSF Artists</p>
       <h1 className="display">{kinds[k].title}</h1>
       <p className="lead prose">{k === "singer" ? (await getData()).talentIntro : intro[k]}</p>
-      {k === "singer" && <p className="pending">Roster and representation to be confirmed by the company</p>}
+      {k === "singer" && <p className="pending">Roster & representation to be confirmed by the company</p>}
       <hr className="rule" />
       {k === "superstar" ? (
         // only what the cards show crosses to the client filter
