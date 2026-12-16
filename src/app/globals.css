@@ -331,8 +331,12 @@ html.reel-cursor :is(input, textarea, select, [contenteditable]) {
   }
 }
 
-/* Title Case (every word capitalised) for headings, labels, menus, buttons, captions and taglines; long paragraphs
-   (.prose) stay in normal sentences */
-:is(h1, h2, h3, h4, h5, h6, .eyebrow, .btn, .lead, nav a, button, label, legend, figcaption, dt, th, summary):not(.prose) {
+/* Every word starts with a capital, everywhere on the site (asked for on 2026-12-16), whatever case the admin text
+   was typed in. Display only: the stored text, search snippets and form values stay as typed. Not in form fields
+   (what visitors type stays as typed) or email addresses. */
+body {
   text-transform: capitalize;
+}
+:is(input, textarea, select, a[href^="mailto:"]) {
+  text-transform: none;
 }
