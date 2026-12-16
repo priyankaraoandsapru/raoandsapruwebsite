@@ -28,7 +28,7 @@ export default async function Home() {
         <section className="section" aria-labelledby="promo-videos-title">
           <div className={`container ${s.sectionHead}`}>
             <Reveal>
-              <p className="eyebrow">Watch now</p>
+              <p className="eyebrow">Produced & Directed by Us</p>
               <h2 id="promo-videos-title" className="h2">
                 Promo Videos
               </h2>

@@ -93,7 +93,7 @@ export function Header({ divisionLinks }: { divisionLinks: NavLink[] }) {
               <Image src={site.logo.src} alt="" fill sizes="48px" style={{ objectFit: "contain" }} preload />
             </Box>
             <Text as="span" fontFamily="heading" fontSize={{ base: "md", sm: "lg", xl: "xl" }} letterSpacing={{ base: "0.1em", sm: "0.18em" }} whiteSpace="nowrap" color="ivory">
-              {division === "music" ? "RSF MUSIC" : division === "talents" ? "RSF ARTISTS" : "RAO & SAPRU FILMS"}
+              {division === "music" ? "RSF MUSIC" : division === "talents" ? "RSF ARTISTS" : division === "films" ? "RAO & SAPRU FILMS" : "RAO & SAPRU"}
             </Text>
           </NextLink>
         </Flex>
