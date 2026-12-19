@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
 import { api, imgUrl, uploadImage, uploadVideo } from "../api.js";
 
-const slugify = (s = "") => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+const slugify = (s = "") => s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 
 // /content/:id — one sidebar item: a content type, optionally narrowed by a filter (e.g. Love Songs).
-export function ContentPage({ meta, canDelete }) {
+export function ContentPage({ meta, canDelete, onPublish }) {
   const { id } = useParams();
   const sec = meta.sections.find((s) => s.items.some((i) => i.id === id));
   const item = sec?.items.find((i) => i.id === id);
   const type = item && meta.types[item.type];
   if (!type) return <p>Unknown section.</p>;
-  return <TypeManager key={id} typeName={item.type} type={type} view={item.filter ? { ...item, section: sec.title } : { label: item.label, section: sec.title }} siteUrl={meta.siteUrl} canDelete={canDelete} />;
+  return <TypeManager key={id} typeName={item.type} type={type} view={item.filter ? { ...item, section: sec.title } : { label: item.label, section: sec.title }} siteUrl={meta.siteUrl} canDelete={canDelete} onPublish={onPublish} />;
 }
 
 // does an item belong in this filtered view (every filter key must match one of its values)
@@ -26,9 +26,11 @@ const duplicate = (type, data) => {
   return d;
 };
 
-function TypeManager({ typeName, type, view, siteUrl, canDelete }) {
+function TypeManager({ typeName, type, view, siteUrl, canDelete, onPublish }) {
+  const [params, setParams] = useSearchParams();
   const [items, setItems] = useState(null);
-  const [editing, setEditing] = useState(null); // { id?, data, copyOf? }
+  const [editing, setEditing] = useState(() => (params.has("new") ? { data: viewDefaults(view) } : null)); // { id?, data, copyOf? }
+  const [find, setFind] = useState("");
   const [drag, setDrag] = useState(null); // { id, over } while dragging a row
   const [error, setError] = useState("");
 
@@ -37,7 +39,13 @@ function TypeManager({ typeName, type, view, siteUrl, canDelete }) {
     load();
   }, [load]);
 
-  const shown = items?.filter((i) => inView(view, i.data)) ?? [];
+  const all = items?.filter((i) => inView(view, i.data)) ?? [];
+  const q = find.trim().toLowerCase();
+  const shown = q ? all.filter((i) => String(i.data[type.titleField] ?? "").toLowerCase().includes(q)) : all;
+  const close = () => {
+    setEditing(null);
+    if (params.has("new")) setParams({}, { replace: true });
+  };
   const title = view?.label ?? type.label;
 
   if (!items) return <p className="muted">{error || "Loading…"}</p>;
@@ -49,7 +57,7 @@ function TypeManager({ typeName, type, view, siteUrl, canDelete }) {
         <p className="crumb">{view?.section}</p>
         <h1>{title}</h1>
         {type.help && <p className="muted">{type.help}</p>}
-        <Editor key={items[0]?.id ?? "new"} typeName={typeName} type={type} initial={items[0] ?? { data: {} }} siteUrl={siteUrl} onSaved={load} />
+        <Editor key={items[0]?.id ?? "new"} typeName={typeName} type={type} initial={items[0] ?? { data: {} }} siteUrl={siteUrl} onSaved={load} onPublish={onPublish} />
       </section>
     );
   }
@@ -57,7 +65,7 @@ function TypeManager({ typeName, type, view, siteUrl, canDelete }) {
   if (editing) {
     return (
       <section>
-        <button type="button" className="link" onClick={() => setEditing(null)}>
+        <button type="button" className="link" data-leave onClick={close}>
           ← Back to {title}
         </button>
         <h1>{editing.id ? `Edit: ${editing.data[type.titleField] ?? ""}` : editing.copyOf ? `Duplicate of “${editing.copyOf}”` : `Add to ${title}`}</h1>
@@ -69,10 +77,11 @@ function TypeManager({ typeName, type, view, siteUrl, canDelete }) {
           initial={editing}
           siteUrl={siteUrl}
           onSaved={() => {
-            setEditing(null);
+            close();
             load();
           }}
-          onCancel={() => setEditing(null)}
+          onPublish={onPublish}
+          onCancel={close}
         />
       </section>
     );
@@ -116,14 +125,17 @@ function TypeManager({ typeName, type, view, siteUrl, canDelete }) {
           <p className="crumb">{view?.section}</p>
           <h1>{title}</h1>
           {type.help && <p className="muted">{type.help}</p>}
-          {shown.length > 1 && <p className="muted small">Drag a row by ⠿ (or use ↑ ↓) to change the order on the website.</p>}
+          {!q && shown.length > 1 && <p className="muted small">Drag a row by ⠿ (or use ↑ ↓) to change the order on the website.</p>}
         </div>
         <button type="button" className="btn gold" onClick={() => setEditing({ data: viewDefaults(view) })}>
           + Add new
         </button>
       </div>
+      {all.length > 6 && (
+        <input type="search" className="find" placeholder={`Search ${all.length} items`} aria-label={`Search ${title}`} value={find} onChange={(e) => setFind(e.target.value)} />
+      )}
       {shown.length === 0 ? (
-        <p className="muted">Nothing here yet.</p>
+        <p className="muted card center">{q ? "Nothing found." : "Nothing here yet. Press “Add new”."}</p>
       ) : (
         <ul className="list">
           {shown.map((item, i) => {
@@ -132,7 +144,7 @@ function TypeManager({ typeName, type, view, siteUrl, canDelete }) {
               <li
                 key={item.id}
                 className={`listItem${drag?.id === item.id ? " dragging" : ""}${drag?.over === item.id && drag.id !== item.id ? " dropTarget" : ""}`}
-                draggable={shown.length > 1}
+                draggable={!q && shown.length > 1}
                 onDragStart={(e) => {
                   e.dataTransfer.effectAllowed = "move";
                   setDrag({ id: item.id });
@@ -148,31 +160,33 @@ function TypeManager({ typeName, type, view, siteUrl, canDelete }) {
                 }}
                 onDragEnd={() => setDrag(null)}
               >
-                {shown.length > 1 && (
+                {!q && shown.length > 1 && (
                   <span className="dragHandle" aria-hidden="true" title="Drag to reorder">
                     ⠿
                   </span>
                 )}
                 <span className="thumb">{thumb ? <img src={imgUrl(thumb.src, siteUrl)} alt="" /> : null}</span>
                 <span className="grow">
-                  <strong>{item.data[type.titleField] || "(untitled)"}</strong>
+                  <button type="button" className="rowName" onClick={() => setEditing(item)}>
+                    {item.data[type.titleField] || "(untitled)"}
+                  </button>
                   <span className="muted small">{summary(type, item.data)}</span>
                 </span>
                 <span className="actions">
-                  <button type="button" className="icon" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)}>
+                  <button type="button" className="icon" aria-label="Move up" disabled={!!q || i === 0} onClick={() => move(i, -1)}>
                     ↑
                   </button>
-                  <button type="button" className="icon" aria-label="Move down" disabled={i === shown.length - 1} onClick={() => move(i, 1)}>
+                  <button type="button" className="icon" aria-label="Move down" disabled={!!q || i === shown.length - 1} onClick={() => move(i, 1)}>
                     ↓
                   </button>
                   <button type="button" className="btn small" onClick={() => setEditing(item)}>
                     Edit
                   </button>
-                  <button type="button" className="btn small" onClick={() => setEditing({ data: duplicate(type, item.data), copyOf: item.data[type.titleField] || "untitled" })}>
+                  <button type="button" className="btn small quiet" onClick={() => setEditing({ data: duplicate(type, item.data), copyOf: item.data[type.titleField] || "untitled" })}>
                     Duplicate
                   </button>
                   {canDelete && (
-                    <button type="button" className="btn small danger" onClick={() => remove(item)}>
+                    <button type="button" className="btn small quiet danger" onClick={() => remove(item)}>
                       Delete
                     </button>
                   )}
@@ -192,23 +206,64 @@ const summary = (type, d) =>
     .map((f) => (f.type === "select" ? f.options.find((o) => o.value === d[f.key])?.label : d[f.key]))
     .join(" · ");
 
-function Editor({ typeName, type, view, initial, siteUrl, onSaved, onCancel }) {
+// The form's parts: the fields before the first `group` are always open, the others fold.
+const partsOf = (fields) => {
+  const parts = [{ fields: [] }];
+  for (const f of fields) {
+    if (f.group) parts.push({ title: f.group, fields: [] });
+    const { title } = parts.at(-1);
+    // "Films card: title" inside the part "Films card" is just "Title"
+    const short = title && f.label.startsWith(`${title}: `) ? f.label.slice(title.length + 2) : f.label;
+    parts.at(-1).fields.push({ ...f, label: short[0].toUpperCase() + short.slice(1) });
+  }
+  return parts.filter((p) => p.fields.length);
+};
+const filled = (v) => v !== undefined && v !== "" && v !== false && !(Array.isArray(v) && !v.length);
+
+function Editor({ typeName, type, view, initial, siteUrl, onSaved, onCancel, onPublish }) {
   const [data, setData] = useState(initial.data ?? {});
   const [errors, setErrors] = useState({});
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
-  const set = (k, v) => setData((d) => ({ ...d, [k]: v }));
+  const [dirty, setDirty] = useState(false);
+  const set = (k, v) => {
+    setData((d) => ({ ...d, [k]: v }));
+    setDirty(true);
+    setMsg(null);
+  };
+  // leaving with unsaved changes asks first
+  useEffect(() => {
+    if (!dirty) return;
+    const unload = (e) => e.preventDefault();
+    const click = (e) => {
+      if (!e.target.closest?.("a[href]:not([target]), [data-leave]") || confirm("You have changes that are not saved. Leave without saving?")) return;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    window.addEventListener("beforeunload", unload);
+    document.addEventListener("click", click, true);
+    return () => {
+      window.removeEventListener("beforeunload", unload);
+      document.removeEventListener("click", click, true);
+    };
+  }, [dirty]);
 
   const save = async (e) => {
     e.preventDefault();
+    const publish = e.nativeEvent.submitter?.value === "publish";
     setBusy(true);
     setMsg(null);
+    // an empty page address is made from the title
+    const body = { ...data };
+    for (const f of type.fields) if (f.type === "slug" && !body[f.key]) body[f.key] = slugify(data[type.titleField]);
     try {
       const path = initial.id && !type.singleton ? `/admin/content/${typeName}/${initial.id}` : `/admin/content/${typeName}`;
-      await api(path, { method: initial.id && !type.singleton ? "PUT" : "POST", body: { data } });
+      await api(path, { method: initial.id && !type.singleton ? "PUT" : "POST", body: { data: body } });
       setErrors({});
-      setMsg({ ok: "Saved. Publish to show it on the website." });
+      setDirty(false);
+      setMsg({ ok: publish ? "Saved." : "Saved. Press Publish to show it on the website." });
       onSaved?.();
+      if (publish) onPublish();
     } catch (err) {
       setErrors(err.errors ?? {});
       setMsg({ error: err.message });
@@ -217,28 +272,62 @@ function Editor({ typeName, type, view, initial, siteUrl, onSaved, onCancel }) {
     }
   };
 
+  const field = (f) => (
+    <Field
+      key={f.key}
+      f={view?.filter?.[f.key] && f.type === "select" ? { ...f, options: f.options.filter((o) => view.filter[f.key].includes(o.value)) } : f}
+      value={data[f.key]}
+      onChange={(v) => set(f.key, v)}
+      error={errors[f.key]}
+      siteUrl={siteUrl}
+      suggestSlug={f.type === "slug" ? () => set(f.key, slugify(data[type.titleField])) : undefined}
+    />
+  );
+  const parts = partsOf(type.fields);
+  const pagePath = type.page?.replace(/:(\w+)/, (_, k) => initial.data?.[k] ?? "");
+
   return (
-    <form className="card form" onSubmit={save} noValidate>
-      {type.fields.map((f) => (
-        <Field
-          key={f.key}
-          f={view?.filter?.[f.key] && f.type === "select" ? { ...f, options: f.options.filter((o) => view.filter[f.key].includes(o.value)) } : f}
-          value={data[f.key]}
-          onChange={(v) => set(f.key, v)}
-          error={errors[f.key]}
-          siteUrl={siteUrl}
-          suggestSlug={f.type === "slug" ? () => set(f.key, slugify(data[type.titleField])) : undefined}
-        />
-      ))}
+    <form className="form" onSubmit={save} noValidate>
+      {parts.map((p, i) => {
+        const bad = p.fields.some((f) => errors[f.key]);
+        if (!p.title) {
+          return (
+            <div key="main" className="card part">
+              {p.fields.map(field)}
+            </div>
+          );
+        }
+        return (
+          // reopened when the save finds a mistake inside
+          <details key={p.title + bad} className="card part" open={bad || i === 0}>
+            <summary>
+              {p.title}
+              <span className={bad ? "err small" : "muted small"}>
+                {bad ? "Please check" : `${p.fields.filter((f) => filled(data[f.key])).length} of ${p.fields.length} filled`}
+              </span>
+            </summary>
+            {p.fields.map(field)}
+          </details>
+        );
+      })}
       <div className="row formActions">
-        <button className="btn gold" disabled={busy}>
-          {busy ? "Saving…" : "Save"}
+        <button className="btn gold" disabled={busy} value="publish">
+          {busy ? "Saving…" : "Save & publish"}
+        </button>
+        <button className="btn" disabled={busy} value="save">
+          Save only
         </button>
         {onCancel && (
-          <button type="button" className="btn" onClick={onCancel}>
+          <button type="button" className="btn" data-leave onClick={onCancel}>
             Cancel
           </button>
         )}
+        {pagePath && (initial.id || type.singleton) && (
+          <a href={`${siteUrl}${pagePath}`} target="_blank" rel="noopener noreferrer" className="small">
+            See this page on the website ↗
+          </a>
+        )}
+        {dirty && !msg && <span className="waiting small">Not saved yet</span>}
         {msg?.ok && <span className="ok small">{msg.ok}</span>}
         {msg?.error && (
           <span className="err small" role="alert">
@@ -329,31 +418,7 @@ function Field({ f, value, onChange, error, siteUrl, suggestSlug }) {
         </div>
       );
     case "list":
-      return (
-        <fieldset className="field listField">
-          <legend>{label}</legend>
-          {(value ?? []).map((row, i) => (
-            <div key={i} className="listRow">
-              {f.fields.map((sf) => (
-                <Field
-                  key={sf.key}
-                  f={{ ...sf, key: `${f.key}-${i}-${sf.key}` }}
-                  value={row[sf.key]}
-                  siteUrl={siteUrl}
-                  onChange={(v) => onChange(value.map((r, j) => (j === i ? { ...r, [sf.key]: v } : r)))}
-                />
-              ))}
-              <button type="button" className="icon" aria-label="Remove row" onClick={() => onChange(value.filter((_, j) => j !== i))}>
-                ×
-              </button>
-            </div>
-          ))}
-          <button type="button" className="btn small" onClick={() => onChange([...(value ?? []), {}])}>
-            + Add row
-          </button>
-          {help}
-        </fieldset>
-      );
+      return <ListField f={f} value={value ?? []} onChange={onChange} siteUrl={siteUrl} label={label} help={help} />;
     default: {
       // text, slug, url, youtube
       const shown = f.type === "youtube" && value && /^[\w-]{11}$/.test(value) ? `https://youtu.be/${value}` : (value ?? "");
@@ -381,6 +446,84 @@ function Field({ f, value, onChange, error, siteUrl, suggestSlug }) {
       );
     }
   }
+}
+
+// A list inside a form. Rows with a picture or several fields fold to one line; short ones stay open.
+function ListField({ f, value, onChange, siteUrl, label, help }) {
+  const [open, setOpen] = useState(null);
+  const folds = f.fields.length > 2;
+  const imageKey = f.fields.find((x) => x.type === "image")?.key;
+  const texts = f.fields.filter((x) => x.type === "text").map((x) => x.key);
+  const swap = (i, j) => {
+    const next = [...value];
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange(next);
+    if (open === i) setOpen(j);
+    else if (open === j) setOpen(i);
+  };
+  const remove = (i) => {
+    if (Object.values(value[i]).some(filled) && !confirm(`Remove “${value[i][texts[0]] || "this row"}”?`)) return;
+    onChange(value.filter((_, j) => j !== i));
+    setOpen(null);
+  };
+  const fields = (row, i) =>
+    f.fields.map((sf) => (
+      <Field
+        key={sf.key}
+        f={{ ...sf, key: `${f.key}-${i}-${sf.key}` }}
+        value={row[sf.key]}
+        siteUrl={siteUrl}
+        onChange={(v) => onChange(value.map((r, j) => (j === i ? { ...r, [sf.key]: v } : r)))}
+      />
+    ));
+  return (
+    <fieldset className="field listField">
+      <legend>{label}</legend>
+      {help}
+      {value.map((row, i) => {
+        const name = row[texts[0]] || `Row ${i + 1}`;
+        return (
+          <div key={i} className={folds ? "listRow folds" : "listRow"}>
+            <div className="rowHead">
+              {folds && (
+                <button type="button" className="rowToggle" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>
+                  {imageKey && <span className="thumb">{row[imageKey] && <img src={imgUrl(row[imageKey].src, siteUrl)} alt="" />}</span>}
+                  <span className="grow">
+                    <strong>{name}</strong>
+                    <span className="muted small">{row[texts[1]]}</span>
+                  </span>
+                  <span className="small gold">{open === i ? "Close" : "Edit"}</span>
+                </button>
+              )}
+              {!folds && fields(row, i)}
+              <span className="actions">
+                <button type="button" className="icon" aria-label={`Move ${name} up`} disabled={i === 0} onClick={() => swap(i, i - 1)}>
+                  ↑
+                </button>
+                <button type="button" className="icon" aria-label={`Move ${name} down`} disabled={i === value.length - 1} onClick={() => swap(i, i + 1)}>
+                  ↓
+                </button>
+                <button type="button" className="icon" aria-label={`Remove ${name}`} onClick={() => remove(i)}>
+                  ×
+                </button>
+              </span>
+            </div>
+            {folds && open === i && <div className="rowBody">{fields(row, i)}</div>}
+          </div>
+        );
+      })}
+      <button
+        type="button"
+        className="btn small add"
+        onClick={() => {
+          onChange([...value, {}]);
+          setOpen(value.length);
+        }}
+      >
+        + Add another
+      </button>
+    </fieldset>
+  );
 }
 
 // The uploaded video with a player, or an upload button with progress.
@@ -451,23 +594,31 @@ function ImageInput({ value, onChange, siteUrl, multiple }) {
     if (added.length) onChange(multiple ? added : added[0]);
   };
 
+  const upload = (text) => (
+    <label className="btn small">
+      {busy ? "Uploading…" : text}
+      <input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple={multiple} hidden onChange={pick} disabled={busy} />
+    </label>
+  );
+
   if (value?.src) {
     return (
       <div className="imgBox">
         <img src={imgUrl(value.src, siteUrl)} alt="" />
         <input aria-label="Image description (alt text)" placeholder="Describe the image (for screen readers & SEO)" value={value.alt ?? ""} onChange={(e) => onChange({ ...value, alt: e.target.value })} />
-        <button type="button" className="btn small danger" onClick={() => onChange(undefined)}>
-          Remove
-        </button>
+        <div className="row">
+          {upload("Change picture")}
+          <button type="button" className="btn small danger" onClick={() => onChange(undefined)}>
+            Remove
+          </button>
+        </div>
+        {error && <span className="err small">{error}</span>}
       </div>
     );
   }
   return (
     <div className="imgBox empty">
-      <label className="btn small">
-        {busy ? "Uploading…" : multiple ? "+ Upload images" : "Upload image"}
-        <input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple={multiple} hidden onChange={pick} disabled={busy} />
-      </label>
+      {upload(multiple ? "+ Upload images" : "Upload image")}
       <span className="hint">JPG, PNG, WebP, AVIF or GIF, up to 8 MB.</span>
       {error && <span className="err small">{error}</span>}
     </div>

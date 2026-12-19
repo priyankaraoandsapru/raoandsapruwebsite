@@ -38,7 +38,7 @@ export function Leads({ canDelete }) {
 
   return (
     <section>
-      <h1>Leads</h1>
+      <h1>Enquiries</h1>
       <p className="muted">Enquiries sent through the website&rsquo;s contact form.</p>
       <div className="tabs" role="tablist" aria-label="Enquiry type">
         {["all", ...TYPES].map((t) => (

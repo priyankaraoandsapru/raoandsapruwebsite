@@ -3,13 +3,31 @@
 // cms.json (pulled before each build, scripts/pull-content.mjs) is only the fallback when the API can't be reached.
 // All content comes from here: the website has no built-in copy (the admin's starting data is server/seed/content.json).
 import { cacheLife, cacheTag } from "next/cache";
+import seed from "../../server/seed/content.json";
 import raw from "./cms.json";
 import type { Img, Project } from "./projects";
 import type { Talent } from "./talent";
 
 export type Image = Partial<Img> & { src: string };
 
-export type Cms = Partial<{
+// Titles, subtitles and lists of the pages. The keys are those of the admin's starting data; any can be emptied.
+export type PersonRow = { name: string; line?: string; photo?: Image; link?: string; source?: string };
+export type SongRow = { title: string; views: string; image?: Image; link?: string };
+export type RecordRow = { title: string; big?: string; line1?: string; line2?: string; image?: Image };
+export type FilmSong = { title: string; artists?: string; youtubeId?: string; slug?: string };
+type Texts<T, Lists extends object = object> = Partial<Omit<T, keyof Lists> & Lists>;
+export type PageTexts = {
+  homeHighlights: Texts<typeof seed.homeHighlights, { filmImage: Image; songs: SongRow[]; stars: PersonRow[]; singers: PersonRow[] }>;
+  filmsTexts: Texts<typeof seed.filmsTexts, { records: RecordRow[]; starCast: PersonRow[]; castPhotos: PersonRow[] }>;
+  musicTexts: Texts<typeof seed.musicTexts, { filmSongs: FilmSong[] }>;
+  artistsTexts: Texts<typeof seed.artistsTexts, { starCast: PersonRow[]; introduced: PersonRow[]; introducedSingers: PersonRow[] }>;
+  detailTexts: Texts<typeof seed.detailTexts>;
+};
+// the starting texts, until the admin has its own (an API from before they existed)
+export const startingTexts: PageTexts = seed;
+export const startingDemographics = seed.demographics as NonNullable<Cms["demographics"]>;
+
+export type Cms = Partial<{ [K in keyof PageTexts]: PageTexts[K] | null }> & Partial<{
   projects: Project[];
   talent: Talent[];
   actors: { name: string; gender?: string; photo?: Image; photoSource?: string; bio?: string; since?: number; instagram?: string; wikipedia?: string; rsfProjects?: number; videos?: { title: string; url: string }[] }[];
@@ -23,7 +41,6 @@ export type Cms = Partial<{
   classics?: { title: string; kind: "pop" | "ghazal" | "remix" | "bhajan"; artists?: string; youtubeId?: string; about?: string }[];
   credit?: { name: string; url?: string }; // the footer's "Designed by", set at /websitelinks
   promoVideos?: { title: string; description?: string; youtubeId?: string; video?: { src: string } }[]; // home page slider
-  superstars?: { name: string; role: string; introduced?: boolean; knownFor?: string; rsfNote?: string; photo?: Image; photoSource?: string; bio?: string; wikipedia?: string; instagram?: string; videos?: { title: string; url: string }[] }[];
   journey: { title: string; slug: string; showOn: "both" | "films" | "music"; image: Img; body: string }[];
   companyInfo: {
     showContacts?: boolean;

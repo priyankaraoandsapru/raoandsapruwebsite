@@ -17,7 +17,7 @@ export function Dashboard() {
   return (
     <section>
       <div className="row between">
-        <h1>Dashboard</h1>
+        <h1>Visitors</h1>
         <label className="row small">
           Period
           <select value={days} onChange={(e) => setDays(Number(e.target.value))}>

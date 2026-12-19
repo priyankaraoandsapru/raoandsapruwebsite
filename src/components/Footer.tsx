@@ -29,7 +29,7 @@ const linkStyle = {
 } as const;
 
 // brand marks shown inline in the Demographics lines
-const platformIcon = {
+export const platformIcon = {
   youtube: (
     <svg viewBox="0 0 28 20" width="1.4em" height="1em" role="img" aria-label="YouTube">
       <rect width="28" height="20" rx="5" fill="#FF0000" />

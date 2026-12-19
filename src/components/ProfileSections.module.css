@@ -1,0 +1,240 @@
+/* short sections one after another: tighter gaps than the rest of the site */
+.block {
+  --space-6: clamp(2.5rem, 1.75rem + 2.5vw, 4.5rem);
+}
+
+.tape {
+  width: max-content;
+  max-width: 100%;
+  margin: var(--space-3) 0 0;
+  padding: 0.5rem 1.2rem;
+  rotate: -2deg;
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+/* ===== Headline numbers ===== */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-block: 0 var(--space-5);
+}
+.numbers div {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: var(--space-3);
+  border: 1px solid var(--gold-soft);
+  border-radius: 10px;
+  background: radial-gradient(circle at 0 0, rgb(179 159 121 / 0.28), var(--surface) 70%);
+}
+.numbers dt {
+  line-height: 1.4;
+  color: var(--ivory);
+}
+.numbers svg {
+  display: inline-block;
+  vertical-align: -0.12em;
+}
+/* body font: the serif's old-style figures make 100 hard to read */
+.numbers dd,
+.songViews strong,
+.views,
+.recordBig {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: capitalize;
+  color: var(--gold);
+}
+.numbers dd {
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3rem);
+}
+.numbers div:nth-child(-n + 2) dd {
+  font-size: clamp(2.9rem, 1.4rem + 5.4vw, 6rem);
+}
+.songViews {
+  margin: var(--space-3) 0;
+  font-size: var(--step-1);
+}
+.songViews strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: clamp(2.9rem, 1.6rem + 4.6vw, 5.5rem);
+}
+
+/* ===== Cards ===== */
+.card {
+  display: grid;
+  gap: 0.35rem;
+  text-decoration: none;
+}
+.cardName {
+  margin-top: 0.5rem;
+  font: 400 var(--step-1) / 1.15 var(--font-display);
+}
+.card:hover .cardName,
+.card:focus-visible .cardName {
+  color: var(--gold);
+}
+.cardLine {
+  font-size: var(--step--1);
+  line-height: 1.45;
+  color: var(--ivory-muted);
+}
+.views {
+  font-size: var(--step-1);
+}
+.grid.billions {
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: var(--space-4);
+}
+.billions .views {
+  font-size: clamp(2rem, 1.3rem + 1.7vw, 2.7rem);
+}
+.block h2 {
+  scroll-margin-top: calc(var(--header-h) + 4rem); /* the menu's links clear the fixed header */
+}
+.credits {
+  margin-top: var(--space-3);
+  font-size: var(--step--1);
+  color: var(--ivory-muted);
+}
+.credits summary {
+  width: fit-content;
+  cursor: pointer;
+}
+.credits a {
+  display: inline-block;
+  margin: 0.4rem 1rem 0 0;
+}
+.introduced {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-2);
+  margin-block: 0;
+}
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-3);
+}
+
+/* ===== Records (on ivory) ===== */
+.records {
+  display: grid;
+  gap: var(--space-4) var(--space-3);
+  margin-top: var(--space-4);
+}
+.records h3 {
+  margin: var(--space-2) 0 0.4rem;
+}
+.recordBig {
+  margin-bottom: var(--space-2);
+  font-size: clamp(2.6rem, 1.6rem + 2.6vw, 4rem);
+  color: #6e5f43; /* darker gold keeps AA on ivory */
+}
+.records ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+/* ===== Our Classics dropdowns ===== */
+.dropdown {
+  border-bottom: 1px solid var(--line);
+}
+.dropdown summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem var(--space-3);
+  padding: var(--space-3) 2.5rem var(--space-3) 0;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+.dropdown summary::-webkit-details-marker {
+  display: none;
+}
+.dropdown summary::after {
+  content: "▾";
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--gold);
+  transition: rotate 0.3s var(--ease);
+}
+.dropdown[open] summary::after {
+  rotate: 180deg;
+}
+.dropdown summary:hover .dropTitle,
+.dropdown[open] .dropTitle {
+  color: var(--gold);
+}
+.dropTitle {
+  font: 400 var(--step-2) / 1.1 var(--font-display);
+}
+.dropType {
+  font-size: var(--step--1);
+  color: var(--ivory-muted);
+}
+.songs:not(:global(.container)) {
+  padding-inline: 0;
+}
+.songs {
+  list-style: none;
+  margin-block: 0;
+  padding-block: var(--space-2) var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+.ghazals {
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .songs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .numbers div {
+    grid-column: span 2;
+  }
+  .numbers div:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid.billions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .introduced {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .faces {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .records {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .event {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: center;
+  }
+}

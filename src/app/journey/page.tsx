@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/Headings";
 import { JsonLd } from "@/components/JsonLd";
 import { JourneyList } from "@/components/JourneyList";
 import { site } from "@/config/site";
@@ -21,11 +22,10 @@ const directors = [
 ];
 
 export default async function JourneyPage() {
-  const { stories, journeyIntro } = await getData();
+  const { stories, journeyIntro, detailTexts: t } = await getData();
   return (
     <div className="container page-top section">
-      <p className="eyebrow">Our journey</p>
-      <h1 className="display">Stories behind the songs</h1>
+      <PageHead sub={t.storiesSubtitle} title={t.storiesTitle} />
       <p className="lead prose">{journeyIntro}</p>
       <hr className="rule" />
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { EnquiryButton } from "@/components/Enquiry";
+import { PageHead, SectionHead } from "@/components/Headings";
 import { MarqueeGrid } from "@/components/MarqueeGrid";
 import { Reveal } from "@/components/Reveal";
 import { TextZoom } from "@/components/TextZoom";
@@ -15,16 +16,14 @@ export const metadata: Metadata = {
 };
 
 export default async function CommercialsPage() {
-  const { projects, services } = await getData();
+  const { projects, services, filmsTexts: t } = await getData();
   const offers = services.filter((sv) => sv.id === "commercials" || sv.id === "corporate");
   const work = projects.filter((p) => p.category === "commercials" || p.category === "corporate");
 
   return (
     <>
       <section className="container page-top section">
-        <p className="eyebrow">For brands</p>
-        <h1 className="display">Commercials</h1>
-        <p className="lead">TV commercials, ad films & corporate films with the craft of cinema & the clarity a brand needs.</p>
+        <PageHead sub={t.commercialsSubtitle} title={t.commercialsTitle} text={t.commercialsText} />
         <hr className="rule" />
 
         <ol className={s.films}>
@@ -55,18 +54,15 @@ export default async function CommercialsPage() {
       </section>
 
       <section className="container section" aria-labelledby="reel-title">
-        <h2 id="reel-title" className="h2">
-          Commercial work
-        </h2>
+        <SectionHead id="reel-title" title={t.reelTitle} />
         {work.length ? <MarqueeGrid projects={work} /> : <p className="pending">Approved commercials & ad films needed</p>}
       </section>
 
       {/* Dark → ivory: fly through the "I" of BRIEF. */}
-      <TextZoom lines={["Br[i]ef", "To", "Screen"]} color="#f5f1e9" />
+      <TextZoom words={t.commercialsZoom} color="#f5f1e9" />
       <section className="section section--ivory" style={{ textAlign: "center" }}>
         <div className="container">
-          <p className="eyebrow">Start a campaign</p>
-          <h2 className="h2">Tell us about your brand</h2>
+          <SectionHead id="brand-title" sub={t.brandSubtitle} title={t.brandTitle} />
           <EnquiryButton />
         </div>
       </section>

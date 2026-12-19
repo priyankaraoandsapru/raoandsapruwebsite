@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/Headings";
+import { People } from "@/components/ProfileSections";
 import { TalentGrid } from "@/components/TalentGrid";
 import { getData } from "@/data/getData";
 
@@ -9,14 +11,17 @@ export const metadata: Metadata = {
 };
 
 export default async function CastPage() {
-  const { actorsList } = await getData();
+  const { actorsList, filmsTexts: t } = await getData();
   return (
-    <div className="container page-top section">
-      <p className="eyebrow">Rao &amp; Sapru Films</p>
-      <h1 className="display">Cast</h1>
-      <p className="lead">The actors & actresses who brought our films & songs to life.</p>
+    <>
+    <div className="container page-top">
+      <PageHead sub={t.castSubtitle} title={t.castTitle} text={t.castText} />
       <hr className="rule" />
+    </div>
+    <People id="star-cast" sub={t.starCastSubtitle} title={t.starCastTitle} rows={t.starCast} />
+    <div className="container section">
       <TalentGrid people={actorsList} />
     </div>
+    </>
   );
 }

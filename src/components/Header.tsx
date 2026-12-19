@@ -31,13 +31,16 @@ function useDivision(pathname: string): Division | null {
   return fromRoute ?? stored;
 }
 
-export function Header({ divisionLinks }: { divisionLinks: NavLink[] }) {
+export function Header({ divisionLinks, musicNav, artistsNav }: { divisionLinks: NavLink[]; musicNav: NavItem[]; artistsNav: NavItem[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [pastLanding, setPastLanding] = useState(false);
   const division = useDivision(pathname);
-  const nav: NavItem[] = division ? divisionNav[division] : homeNav(divisionLinks);
+  // the RSF Music and RSF Artists menus are long: below 1280px they open from the menu button
+  const long = division === "music" || division === "talents";
+  const wide = long ? "xl" : "lg";
+  const nav: NavItem[] = division === "music" ? musicNav : division === "talents" ? artistsNav : division ? divisionNav[division] : homeNav(divisionLinks);
   // The home page opens as a full-screen landing with no header; it slides in once the visitor scrolls on.
   const hidden = pathname === "/" && !pastLanding;
 
@@ -98,7 +101,7 @@ export function Header({ divisionLinks }: { divisionLinks: NavLink[] }) {
           </NextLink>
         </Flex>
 
-        <HStack as="nav" aria-label="Main" gap="10" display={{ base: "none", lg: "flex" }}>
+        <HStack as="nav" aria-label="Main" gap={long ? "6" : "10"} whiteSpace={long ? "nowrap" : undefined} display={{ base: "none", [wide]: "flex" }}>
           <HStack as="ul" listStyleType="none" m="0" p="0" gap="6">
             {nav.map((item) => {
               const active = isActive(item.href);
@@ -110,7 +113,7 @@ export function Header({ divisionLinks }: { divisionLinks: NavLink[] }) {
                     display="inline-block"
                     py="3"
                     fontSize="xs"
-                    letterSpacing="0.16em"
+                    letterSpacing={long ? "0.06em" : "0.16em"}
                     textTransform="capitalize"
                     textDecoration="none"
                     color={active ? "gold" : "ivory"}
@@ -190,7 +193,7 @@ export function Header({ divisionLinks }: { divisionLinks: NavLink[] }) {
         {/* Mobile: Chakra Drawer gives focus trap, Escape, scroll lock and the slide-in for free */}
         <Drawer.Root open={open} onOpenChange={(e) => setOpen(e.open)} placement="end" size="full">
           <Drawer.Trigger asChild>
-            <IconButton aria-label="Open menu" variant="ghost" color="ivory" size="lg" display={{ base: "inline-flex", lg: "none" }} _hover={{ bg: "gold.subtle", color: "gold" }}>
+            <IconButton aria-label="Open menu" variant="ghost" color="ivory" size="lg" display={{ base: "inline-flex", [wide]: "none" }} _hover={{ bg: "gold.subtle", color: "gold" }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
                 <path d="M2 7h20M2 12h20M8 17h14" />
               </svg>

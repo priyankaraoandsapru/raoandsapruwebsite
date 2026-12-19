@@ -1,7 +1,7 @@
 // Everything the pages show, from the admin content (getCms: cached until the next Publish). The website has no
 // built-in copy of any content. Pages call `await getData()`; React's cache() builds it once per request.
 import { cache } from "react";
-import { getCms } from "./cmsContent";
+import { getCms, startingDemographics, startingTexts } from "./cmsContent";
 import { divisionsFrom } from "./divisions";
 import { storiesFrom } from "./journey";
 import { buildPeople } from "./people";
@@ -11,7 +11,10 @@ const lines = (t?: string) => (t ?? "").split("\n").map((x) => x.trim()).filter(
 
 export const getData = cache(async () => {
   const cms = await getCms();
-  const projects = cms.projects ?? [];
+  const highlights = cms.homeHighlights ?? startingTexts.homeHighlights;
+  // a song's views come from the one "Most viewed songs" list
+  const views = new Map(highlights.songs?.map((x) => [x.link, x.views]));
+  const projects = (cms.projects ?? []).map((p) => ({ ...p, views: views.get(`/work/${p.slug}`) }));
   const talent = cms.talent ?? [];
   const info = cms.companyInfo;
   return {
@@ -27,7 +30,12 @@ export const getData = cache(async () => {
       ? { ...cms.newRelease, pages: Object.fromEntries(projects.flatMap((p) => projectVideos(p).map((v) => [v.id, `/work/${p.slug}`])).reverse()) }
       : null,
     homeCards: cms.homeCards ?? null,
-    demographics: cms.demographics ?? null,
+    demographics: cms.demographics ?? startingDemographics,
+    highlights,
+    filmsTexts: cms.filmsTexts ?? startingTexts.filmsTexts,
+    musicTexts: cms.musicTexts ?? startingTexts.musicTexts,
+    artistsTexts: cms.artistsTexts ?? startingTexts.artistsTexts,
+    detailTexts: cms.detailTexts ?? startingTexts.detailTexts,
     divisions: divisionsFrom(cms.divisions ?? []),
     services: (cms.services ?? []).map((s) => ({ ...s, deliverables: lines(s.deliverables) })),
     stories: storiesFrom(cms.journey ?? []),

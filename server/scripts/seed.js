@@ -12,6 +12,7 @@ await mongoose.connect(process.env.MONGODB_URI);
 for (const [type, value] of Object.entries(seed)) {
   if (!contentTypes[type]) continue;
   if (await Item.exists({ type })) {
+    if (contentTypes[type].seedOnce) continue; // an emptied text means “hide this line”
     // already has content: only add fields that are missing (e.g. new song types), never overwrite edits
     const key = contentTypes[type].singleton ? null : contentTypes[type].fields.find((f) => f.unique)?.key;
     if (!contentTypes[type].singleton && !key) {
@@ -312,6 +313,19 @@ if (!(await Item.exists(CLASSIC_VIDEOS))) {
   }
   console.log(`classics: ${added} videos added`);
   await Item.create({ type: "_migration", data: { name: "classic-videos-2026-12" } });
+}
+// Once: the photo of every actor and singer who has none, from seed/content.json. Photos set in the admin stay.
+const PHOTOS = { type: "_migration", "data.name": "people-photos-2026-12" };
+if (!(await Item.exists(PHOTOS))) {
+  let added = 0;
+  for (const [type, key] of [["actors", "photo"], ["talent", "image"]]) {
+    for (const row of seed[type].filter((r) => r[key])) {
+      const res = await Item.updateMany({ type, "data.name": row.name, [`data.${key}`]: null }, { $set: { [`data.${key}`]: row[key] } });
+      added += res.modifiedCount;
+    }
+  }
+  console.log(`people: ${added} photos added`);
+  await Item.create({ type: "_migration", data: { name: "people-photos-2026-12" } });
 }
 // Once: the /websitelinks owner login ("websiteowner"), if there is none. Only the password's bcrypt hash is here;
 // change the password at /websitelinks after the first login.

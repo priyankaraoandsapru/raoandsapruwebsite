@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PageHead, SectionHead } from "@/components/Headings";
 import { MarqueeGrid } from "@/components/MarqueeGrid";
+import { BigNumbers, Records, Tape } from "@/components/ProfileSections";
 import { Reveal } from "@/components/Reveal";
 import { TextZoom } from "@/components/TextZoom";
 import { Tilt } from "@/components/Tilt";
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function FilmsPage() {
-  const { projects } = await getData();
+  const { projects, filmsTexts: t } = await getData();
   const all = divisionProjects(projects, "films");
   const features = all.filter((p) => p.category === "feature-films").sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
   const others = categories.filter((c) => c.id !== "feature-films" && (divisions.films as readonly string[]).includes(c.id));
@@ -28,9 +30,7 @@ export default async function FilmsPage() {
       <section className="container page-top section">
         <div className={s.intro}>
           <div>
-            <p className="eyebrow">Rao &amp; Sapru Films</p>
-            <h1 className="display">Films</h1>
-            <p className="lead">Feature films written & directed by Radhika Rao &amp; Vinay Sapru, from first frame to final cut.</p>
+            <PageHead sub={t.pageSubtitle} title={t.pageTitle} text={t.pageText} />
           </div>
           <dl className={s.facts}>
             <div>
@@ -47,8 +47,13 @@ export default async function FilmsPage() {
             )}
           </dl>
         </div>
-        <hr className="rule" />
+        <Tape text={t.tape} />
+      </section>
 
+      <BigNumbers films />
+      <Records />
+
+      <section className="container section" aria-label="Feature films">
         <ol className={s.films}>
           {features.map((p) => (
             <li key={p.slug} className={s.film}>
@@ -64,7 +69,7 @@ export default async function FilmsPage() {
                 <h2 className="h2">{p.title}</h2>
                 <p className="lead">{p.logline}</p>
                 <dl className={s.credits}>
-                  {p.credits.map((c) => (
+                  {p.credits.filter((c) => c.role === "Cast").map((c) => (
                     <div key={c.role} style={{ display: "contents" }}>
                       <dt>{c.role}</dt>
                       <dd>{c.name}</dd>
@@ -74,6 +79,14 @@ export default async function FilmsPage() {
                 <Link href={`/work/${p.slug}`} className="text-link">
                   About {p.title}
                 </Link>
+                {p.trailer && (
+                  <>
+                    {" · "}
+                    <Link href={`/work/${p.slug}#watch`} className="text-link">
+                      Trailer<span className="sr-only">: {p.title}</span>
+                    </Link>
+                  </>
+                )}
               </Reveal>
             </li>
           ))}
@@ -93,11 +106,10 @@ export default async function FilmsPage() {
       })}
 
       {/* Dark → ivory: fly through the "I" of BIG. */}
-      <TextZoom lines={["B[i]g", "Screen", "Stories"]} color="#f5f1e9" />
+      <TextZoom words={t.zoom} color="#f5f1e9" />
       <section className="section section--ivory" style={{ textAlign: "center" }}>
         <div className="container">
-          <p className="eyebrow">Also from the studio</p>
-          <h2 className="h2">Listen to RSF Music</h2>
+          <SectionHead id="more-title" sub={t.moreSubtitle} title={t.moreTitle} />
           <Link href="/music" className="btn btn--ghost" style={{ color: "var(--ink)" }}>
             Go to RSF Music
           </Link>

@@ -3,8 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CastGrid } from "@/components/CastGrid";
+import { SectionHead } from "@/components/Headings";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectMarquee } from "@/components/ProjectMarquee";
+import { Records, SongViews } from "@/components/ProfileSections";
 import { Reveal } from "@/components/Reveal";
 import { ShotsGallery, type Shot } from "@/components/ShotsGallery";
 import { TextZoom } from "@/components/TextZoom";
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 }
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
-  const { projects } = await getData();
+  const { projects, detailTexts: t } = await getData();
   const p = getProject(projects, (await params).slug);
   if (!p) notFound();
   const related = relatedProjects(projects, p);
@@ -81,6 +83,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               {p.year && ` · ${p.year}`}
             </p>
             <h1 className={"display display--detail"}>{p.title}</h1>
+            <SongViews slug={p.slug} />
             <p className="lead">{p.logline}</p>
             <dl className={s.facts}>
               {[
@@ -108,16 +111,18 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         </div>
       </header>
 
+      {p.slug === "sanam-teri-kasam" && <Records />}
+
       <section className={`container section ${s.about}`} aria-labelledby="about">
         <Reveal>
-          <p className="eyebrow">Synopsis</p>
+          {t.aboutSubtitle && <p className="eyebrow">{t.aboutSubtitle}</p>}
           <h2 id="about" className="h2">
-            {isFilm ? "About the film" : "About the music"}
+            {isFilm ? t.aboutFilmTitle : t.aboutMusicTitle}
           </h2>
           {p.synopsis ? <p className="lead prose" style={{ whiteSpace: "pre-line" }}>{p.synopsis}</p> : <p className="pending">Approved synopsis needed</p>}
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="h3">Credits</h2>
+          <h2 className="h3">{t.creditsTitle}</h2>
           <dl className={s.credits}>
             {crew.map((c) => (
               <div key={c.role + c.name}>
@@ -131,10 +136,11 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
       {videos.length > 0 && (
         <section id="watch" className="container section" aria-labelledby="watch-title">
-          <p className="eyebrow">{p.trailer ? "Official trailer" : "Watch"}</p>
-          <h2 id="watch-title" className="h2">
-            {p.trailer ? "Trailer" : videos.length > 1 ? "The songs" : "The video"}
-          </h2>
+          <SectionHead
+            id="watch-title"
+            sub={p.trailer ? t.trailerSubtitle : t.videoSubtitle}
+            title={p.trailer ? t.trailerTitle : videos.length > 1 ? t.videosTitle : t.videoTitle}
+          />
           <VideoReel videos={videos} />
         </section>
       )}
@@ -142,13 +148,10 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
       {shots.length > 0 && (
         <>
           {/* Dark → ivory: fly through the "I" of LIGHTS into the shots. */}
-          <TextZoom lines={["L[i]ghts", "Camera", "Action"]} color="#f5f1e9" />
+          <TextZoom words={t.zoom} color="#f5f1e9" />
           <section className="section section--ivory" aria-labelledby="shots">
             <div className="container">
-              <p className="eyebrow">Behind the lens</p>
-              <h2 id="shots" className="h2">
-                Shots
-              </h2>
+              <SectionHead id="shots" sub={t.shotsSubtitle} title={t.shotsTitle} />
               <ShotsGallery shots={shots} />
             </div>
           </section>
@@ -157,12 +160,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
       {cast.length > 0 && (
         <section className="container section" aria-labelledby="cast">
-          <Reveal>
-            <p className="eyebrow">In front of the camera</p>
-            <h2 id="cast" className="h2">
-              Starring
-            </h2>
-          </Reveal>
+          <SectionHead id="cast" sub={t.castSubtitle} title={t.castTitle} />
           <CastGrid names={cast} />
         </section>
       )}
@@ -170,12 +168,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
       {related.length > 0 && (
         <section className="section" aria-labelledby="related">
           <div className="container">
-            <Reveal>
-              <p className="eyebrow">More to watch</p>
-              <h2 id="related" className="h2">
-                Recommended {isFilm ? "films" : "for you"}
-              </h2>
-            </Reveal>
+            <SectionHead id="related" sub={t.relatedSubtitle} title={isFilm ? t.relatedFilmTitle : t.relatedMusicTitle} />
           </div>
           <ProjectMarquee projects={related} label="Recommended" />
         </section>

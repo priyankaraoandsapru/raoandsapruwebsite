@@ -15,6 +15,8 @@ export async function api(path, { method = "GET", body, form } = {}) {
     err.errors = data.errors;
     throw err;
   }
+  // a saved change waits for Publish: App shows the reminder
+  if (method !== "GET" && path.startsWith("/admin/content/")) window.dispatchEvent(new Event("content-saved"));
   return data;
 }
 

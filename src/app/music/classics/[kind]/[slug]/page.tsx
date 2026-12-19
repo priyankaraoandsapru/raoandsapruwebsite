@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { SongCard } from "@/components/SongCard";
 import { YouTubePlayer } from "@/components/YouTubePlayer";
 import { atLeastOne, getData } from "@/data/getData";
-import { classicKinds, classicSlug, classicUrl } from "@/data/projects";
+import { classicKinds, classicSlug, classicUrl, kindTitle } from "@/data/projects";
 import s from "@/components/Division.module.css";
 import p from "./song.module.css";
 
@@ -43,15 +43,16 @@ export async function generateMetadata({ params }: PageProps<"/music/classics/[k
 export default async function ClassicSongPage({ params }: PageProps<"/music/classics/[kind]/[slug]">) {
   const { k, song, others } = await find(params);
   if (!k || !song) notFound();
+  const { musicTexts: t } = await getData();
   return (
     <article className="container page-top section">
       <nav aria-label="Breadcrumb" className="eyebrow">
         <Link href="/music/classics" style={{ color: "inherit" }}>
-          Classic Songs
+          {t.kindSubtitle}
         </Link>{" "}
         <span aria-hidden="true">/</span>{" "}
         <Link href={`/music/classics/${k.slug}`} style={{ color: "inherit" }}>
-          {k.label}
+          {kindTitle(k, t)}
         </Link>
       </nav>
       <h1 className="display display--detail">{song.title}</h1>
@@ -92,7 +93,7 @@ export default async function ClassicSongPage({ params }: PageProps<"/music/clas
       {others.length > 0 && (
         <section className="section" aria-labelledby="more-title" style={{ paddingBottom: 0 }}>
           <h2 id="more-title" className="h2">
-            More {k.label}
+            {t.moreClassicsTitle}
           </h2>
           <ul className={s.songGrid}>
             {others.slice(0, 8).map((c, i) => (

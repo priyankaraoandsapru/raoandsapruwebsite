@@ -29,10 +29,42 @@ export const classicKinds = [
   { id: "remix", slug: "remixes", label: "Remixes" },
   { id: "bhajan", slug: "bhajans", label: "Bhajans" },
 ] as const;
+// a type's page title as edited in the admin
+export const kindTitle = (k: (typeof classicKinds)[number], t: Partial<Record<"popTitle" | "ghazalTitle" | "remixesTitle" | "bhajansTitle", string>>) =>
+  ({ pop: t.popTitle, ghazal: t.ghazalTitle, remix: t.remixesTitle, bhajan: t.bhajansTitle })[k.id] || k.label;
 export type ClassicKind = (typeof classicKinds)[number]["id"];
 export type Classic = { title: string; kind: ClassicKind; artists?: string; youtubeId?: string; about?: string };
 export const classicSlug = (c: Pick<Classic, "title">) => c.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const classicUrl = (c: Pick<Classic, "title" | "kind">) => `/music/classics/${classicKinds.find((k) => k.id === c.kind)?.slug}/${classicSlug(c)}`;
+
+// "Our Classics" grouped as in the company profile (PDF): with each legend, then everyone else. Names from the admin.
+type ClassicTexts = { legends?: { name: string }[] } & Partial<
+  Record<"legendsTitle" | "remixTitle" | "bhajanTitle" | "popLabel" | "ghazalLabel" | "remixLabel" | "bhajanLabel", string>
+>;
+export const classicGroups = (classics: Classic[], t: ClassicTexts) => {
+  const legends = (t.legends ?? []).map((l) => l.name);
+  const songs = classics.filter((c) => c.kind === "pop" || c.kind === "ghazal");
+  const sungBy = (c: Classic, name: string) => !!c.artists?.includes(name);
+  const { popLabel = "", ghazalLabel = "" } = t;
+  return [
+    ...legends.map((name) => {
+      const items = songs.filter((c) => sungBy(c, name));
+      return { title: `With ${name}`, type: items.some((c) => c.kind === "pop") ? popLabel : ghazalLabel, items };
+    }),
+    {
+      title: t.legendsTitle || "With All The Legends",
+      type: [ghazalLabel, popLabel].filter(Boolean).join(" & "),
+      items: songs.filter((c) => sungBy(c, "Lata Mangeshkar") || !legends.some((name) => sungBy(c, name))),
+    },
+    { title: t.remixTitle || "Remixes", type: t.remixLabel ?? "", items: classics.filter((c) => c.kind === "remix") },
+    { title: t.bhajanTitle || "Bhajans", type: t.bhajanLabel ?? "", items: classics.filter((c) => c.kind === "bhajan") },
+  ]
+    .filter((g) => g.items.length)
+    .map((g) => ({ ...g, id: classicSlug(g) }));
+};
+
+// "2.18 Billion" → 2180 (millions), to put the most viewed songs first
+export const viewsInMillions = (views = "") => (parseFloat(views) || 0) * (/b/i.test(views) ? 1000 : 1);
 
 export type Credit = { role: string; name: string };
 export type Img = { src: string; alt: string; width: number; height: number };
@@ -43,6 +75,7 @@ export type Project = {
   category: CategoryId;
   genre?: GenreId; // music only
   year?: number;
+  views?: string; // YouTube views, e.g. "2.18 Billion", from the admin's Most viewed songs; songs with it lead Love / Dance Songs on RSF Music
   logline: string; // one line for cards
   synopsis: string;
   role?: string; // the company's role on the project

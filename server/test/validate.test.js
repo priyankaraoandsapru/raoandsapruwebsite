@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { clean } from "../src/contentTypes.js";
+import { clean, contentTypes } from "../src/contentTypes.js";
 import { botName, sameSecret } from "../src/util.js";
 
 test("projects: required fields, slug format, YouTube id, unknown keys dropped", () => {
@@ -40,4 +41,22 @@ test("secrets compare", () => {
   assert.equal(sameSecret("abc", "abc"), true);
   assert.equal(sameSecret("abc", "abd"), false);
   assert.equal(sameSecret("", ""), false);
+});
+
+test("views are written as 2.18 Billion or 446 Million", () => {
+  const views = (v) => clean("homeHighlights", { songs: [{ title: "Vaaste", views: v }] }).errors.songs;
+  assert.equal(views("1.73 Billion"), undefined);
+  assert.equal(views("446 million"), undefined);
+  for (const bad of ["1,730,000,000", "lots", "0x Billion"]) assert.match(views(bad), /2\.18 Billion/);
+});
+
+test("page texts: the starting data fits the admin's fields, nothing dropped", () => {
+  const seed = JSON.parse(readFileSync(new URL("../seed/content.json", import.meta.url), "utf8"));
+  const types = Object.keys(contentTypes).filter((t) => contentTypes[t].seedOnce);
+  assert.equal(types.length, 5);
+  for (const type of types) {
+    const { data, errors } = clean(type, seed[type]);
+    assert.deepEqual(errors, {}, type);
+    assert.deepEqual(data, seed[type], type);
+  }
 });

@@ -14,8 +14,9 @@ import { ReelCursor } from "@/components/ReelCursor";
 import { SocialDock } from "@/components/SocialDock";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Splash } from "@/components/Splash";
-import { site } from "@/config/site";
+import { divisionNav, site } from "@/config/site";
 import { getData, type SiteData } from "@/data/getData";
+import { classicGroups, classicUrl } from "@/data/projects";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -93,7 +94,26 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {/* Suspense around everything that reads the URL: pages added after the build (a new singer, division…) are
               rendered from a shell where the URL isn't known yet, & Publish rebuilds those shells */}
           <Suspense>
-            <Header divisionLinks={data.divisions.map((d) => ({ href: `/divisions/${d.slug}`, label: d.title }))} />
+            <Header
+              divisionLinks={data.divisions.map((d) => ({ href: `/divisions/${d.slug}`, label: d.title }))}
+              musicNav={divisionNav.music.flatMap((i) =>
+                i.href !== "/music/classics"
+                  ? [i]
+                  : [
+                      { href: i.href, label: data.musicTexts.classicsTitle || i.label, children: classicGroups(data.classics, data.musicTexts).map((g) => ({ href: `/music/classics#${g.id}`, label: g.title })) },
+                      { href: "/music/classics/ghazals", label: data.musicTexts.ghazalsTitle || "Ghazals", children: data.classics.filter((c) => c.kind === "ghazal").map((c) => ({ href: classicUrl(c), label: c.title })) },
+                    ],
+              )}
+              artistsNav={[
+                ...divisionNav.talents,
+                // sections of the RSF Artists page, hidden with their list
+                ...[
+                  { href: "/artists#star-cast", label: data.artistsTexts.starCastTitle, rows: data.artistsTexts.starCast },
+                  { href: "/artists#introduced-artists", label: data.artistsTexts.introducedTitle, rows: data.artistsTexts.introduced },
+                  { href: "/artists#introduced-singers", label: data.artistsTexts.introducedSingersTitle, rows: data.artistsTexts.introducedSingers },
+                ].flatMap(({ href, label, rows }) => (label && rows?.length ? [{ href, label }] : [])),
+              ]}
+            />
           </Suspense>
           <main id="main">{children}</main>
           <Footer />

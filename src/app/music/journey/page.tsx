@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/Headings";
 import { JourneyList } from "@/components/JourneyList";
 import { getData } from "@/data/getData";
 import { storiesFor } from "@/data/journey";
@@ -10,12 +11,11 @@ export const metadata: Metadata = {
 };
 
 export default async function MusicJourneyPage() {
-  const list = storiesFor((await getData()).stories, "music");
+  const { stories, musicTexts: t } = await getData();
+  const list = storiesFor(stories, "music");
   return (
     <div className="container page-top section">
-      <p className="eyebrow">RSF Music · Our journey</p>
-      <h1 className="display">Stories behind the songs</h1>
-      <p className="lead">Behind the scenes of 200+ hit songs: Kinna Sohna, Kaanta Laga, Yaad Piya Ki Aane Lagi, Vaaste, Lut Gaye & more.</p>
+      <PageHead sub={t.journeySubtitle} title={t.journeyTitle} text={t.journeyText} />
       <hr className="rule" />
       <JourneyList stories={list} label="Music journey, story by story" />
     </div>

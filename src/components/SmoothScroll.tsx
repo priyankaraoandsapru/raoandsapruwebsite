@@ -53,8 +53,19 @@ export function SmoothScroll() {
       first.current = false;
       return;
     }
-    if (location.hash) return;
     ScrollTrigger.clearScrollMemory();
+    if (location.hash) {
+      // a link to a section of another page: measure the new page first, then go there
+      const id = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        const section = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (!section) return;
+        lenis.current?.resize();
+        lenis.current?.scrollTo(section, { immediate: true, force: true });
+        if (!lenis.current) section.scrollIntoView();
+      });
+      return () => cancelAnimationFrame(id);
+    }
     lenis.current?.scrollTo(0, { immediate: true, force: true });
     window.scrollTo(0, 0);
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());

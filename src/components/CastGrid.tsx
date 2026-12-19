@@ -14,15 +14,17 @@ const initials = (name: string) =>
     .join("");
 
 // The actors in a project, each with a portrait (or initials when no licensed photo exists), linking to their
-// profile: an Actor entry, else a Superstar entry; with neither, the card shows the name without a link.
+// profile. Without one, the photo comes from the admin's people lists and the card has no link.
 export async function CastGrid({ names }: { names: string[] }) {
-  const { peopleOf } = await getData();
+  const { peopleOf, filmsTexts, artistsTexts } = await getData();
+  const rows = [filmsTexts.castPhotos, filmsTexts.starCast, artistsTexts.starCast, artistsTexts.introduced].flatMap((l) => l ?? []);
   const key = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
   return (
     <ul className={s.grid}>
       {names.map((n, i) => {
-        const person = [...peopleOf.actor, ...peopleOf.superstar].find((a) => key(a.name) === key(n));
-        const photo = person?.photo;
+        const person = peopleOf.actor.find((a) => key(a.name) === key(n));
+        const row = rows.find((r) => r.photo && key(r.name) === key(n));
+        const photo = person?.photo ?? (row?.photo && { ...row.photo, source: row.source });
         const card = (
               <Tilt max={8}>
                 <figure className={s.card}>

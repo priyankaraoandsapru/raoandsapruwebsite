@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SectionHead } from "@/components/Headings";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectMarquee } from "@/components/ProjectMarquee";
 import { ShotsGallery } from "@/components/ShotsGallery";
@@ -41,7 +42,7 @@ const projectsIn = (projects: Project[], j: Story) => {
 const divisionLinks = { films: { href: "/films/journey", label: "Films journey" }, music: { href: "/music/journey", label: "Music journey" } };
 
 export default async function StoryPage({ params }: PageProps<"/journey/[slug]">) {
-  const { stories, projects } = await getData();
+  const { stories, projects, detailTexts: t } = await getData();
   const j = getStory(stories, (await params).slug);
   if (!j) notFound();
   const related = projectsIn(projects, j);
@@ -103,10 +104,7 @@ export default async function StoryPage({ params }: PageProps<"/journey/[slug]">
 
       {videos.length > 0 && (
         <section className="container section" aria-labelledby="watch">
-          <p className="eyebrow">From this story</p>
-          <h2 id="watch" className="h2">
-            Watch
-          </h2>
+          <SectionHead id="watch" sub={t.storyWatchSubtitle} title={t.storyWatchTitle} />
           <VideoReel videos={videos} />
         </section>
       )}
@@ -114,23 +112,17 @@ export default async function StoryPage({ params }: PageProps<"/journey/[slug]">
       {related.length > 0 && (
         <section className="section" aria-labelledby="work">
           <div className="container">
-            <p className="eyebrow">In this story</p>
-            <h2 id="work" className="h2">
-              The work
-            </h2>
+            <SectionHead id="work" sub={t.storyWorkSubtitle} title={t.storyWorkTitle} />
           </div>
           <ProjectMarquee projects={related} label="Projects in this story" minForMarquee={3} />
         </section>
       )}
 
       {/* Dark → ivory: fly through the "I" of BEHIND into the shots. */}
-      <TextZoom lines={["Beh[i]nd", "The", "Scenes"]} color="#f5f1e9" />
+      <TextZoom words={t.storyZoom} color="#f5f1e9" />
       <section className="section section--ivory" aria-labelledby="shots">
         <div className="container">
-          <p className="eyebrow">From the story</p>
-          <h2 id="shots" className="h2">
-            Shots
-          </h2>
+          <SectionHead id="shots" sub={t.storyShotsSubtitle} title={t.storyShotsTitle} />
           <ShotsGallery shots={shots} />
         </div>
       </section>
@@ -139,10 +131,7 @@ export default async function StoryPage({ params }: PageProps<"/journey/[slug]">
         <>
           <section className="section section--ivory" aria-labelledby="more" style={{ paddingTop: 0 }}>
             <div className="container">
-              <p className="eyebrow">Keep reading</p>
-              <h2 id="more" className="h2">
-                More stories
-              </h2>
+              <SectionHead id="more" sub={t.storyMoreSubtitle} title={t.storyMoreTitle} />
               <ul className={s.more}>
                 {more.map((x, i) => (
                   <li key={x.slug}>

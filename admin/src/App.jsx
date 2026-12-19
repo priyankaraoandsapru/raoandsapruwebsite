@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { NavLink, Navigate, Route, Routes, useLocation } from "react-router";
 import { api } from "./api.js";
+import { Icon } from "./Icon.jsx";
 import { Admins } from "./pages/Admins.jsx";
 import { Auth } from "./pages/Auth.jsx";
 import { ContentPage } from "./pages/Content.jsx";
 import { Dashboard } from "./pages/Dashboard.jsx";
+import { Home } from "./pages/Home.jsx";
 import { Leads } from "./pages/Leads.jsx";
 import { publishView, warmPages } from "./publishView.js";
 
@@ -27,6 +29,25 @@ export function App() {
     setAdmin(null);
   }, []);
 
+  // saved but not published yet (remembered on this computer)
+  const [pending, setPending] = useState(() => localStorage.getItem("unpublished") === "1");
+  const markPending = useCallback((on) => {
+    setPending(on);
+    localStorage.setItem("unpublished", on ? "1" : "");
+  }, []);
+  useEffect(() => {
+    const saved = () => {
+      markPending(true);
+      setPublish(null);
+    };
+    window.addEventListener("content-saved", saved);
+    return () => window.removeEventListener("content-saved", saved);
+  }, [markPending]);
+
+  const [find, setFind] = useState("");
+  const [menu, setMenu] = useState(false); // phones: the menu opens with a button
+  useEffect(() => setMenu(false), [pathname]);
+
   const [status, setStatus] = useState(null); // the server's publish state, when it tracks one (VPS)
   const refreshStatus = useCallback(() => api("/admin/publish").then(setStatus, () => {}), []);
   useEffect(() => {
@@ -44,6 +65,7 @@ export function App() {
     setPublish({ busy: true });
     try {
       const r = await api("/admin/publish", { method: "POST" });
+      markPending(false);
       if (!r.instant) {
         setPublish({ ok: r.message });
         return refreshStatus();
@@ -67,23 +89,39 @@ export function App() {
   if (admin === undefined) return <p className="center muted">Loading…</p>;
   if (!admin) return <Auth onDone={setAdmin} />;
   const isAdmin = admin.role !== "editor"; // editors add and edit; only admins delete and manage accounts
+  const q = find.trim().toLowerCase();
+  const sections = (meta?.sections ?? [])
+    .map((sec) => ({ ...sec, items: q ? sec.items.filter((it) => `${sec.title} ${it.label} ${meta.types[it.type]?.label}`.toLowerCase().includes(q)) : sec.items }))
+    .filter((sec) => sec.items.length);
 
   return (
     <div className="shell">
-      <aside className="side">
+      <aside className={menu ? "side open" : "side"}>
         <div className="brand">
           <img className="brandLogo" src={`${import.meta.env.BASE_URL}logo.png`} alt="" width="64" height="64" />
           RAO &amp; SAPRU <span>Admin</span>
         </div>
+        <button type="button" className="btn menuBtn" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+          {menu ? "Close menu" : "Menu"}
+        </button>
+        <input type="search" className="find" placeholder="Search, e.g. ghazals" aria-label="Search the menu" value={find} onChange={(e) => setFind(e.target.value)} />
         <nav aria-label="Admin">
           <NavLink to="/" end>
-            Dashboard
+            <Icon name="Home" /> Home
           </NavLink>
-          <NavLink to="/leads">Leads</NavLink>
+          <NavLink to="/leads">
+            <Icon name="Enquiries" /> Enquiries
+          </NavLink>
+          <NavLink to="/visitors">
+            <Icon name="Visitors" /> Visitors
+          </NavLink>
           {/* one group per part of the website: Home Page, Films, Music, Talents, About & General */}
-          {meta?.sections.map((sec) => (
-            <details key={sec.title} className="navGroup" open>
-              <summary className="navHead">{sec.title}</summary>
+          {/* only the part you are in is open; a search opens every match */}
+          {sections.map((sec) => (
+            <details key={sec.title} className="navGroup" open={!!q || sec.items.some((it) => pathname === `/content/${it.id}`)}>
+              <summary>
+                <Icon name={sec.title} /> {sec.title}
+              </summary>
               {sec.items.map((it) => (
                 <NavLink key={it.id} to={`/content/${it.id}`}>
                   {it.label}
@@ -91,10 +129,13 @@ export function App() {
               ))}
             </details>
           ))}
+          {q && !sections.length && <p className="muted small none">Nothing found.</p>}
           {isAdmin && (
             <>
               <p className="navHead">Settings</p>
-              <NavLink to="/admins">Admins</NavLink>
+              <NavLink to="/admins">
+                <Icon name="Admins" /> Admins
+              </NavLink>
             </>
           )}
         </nav>
@@ -103,7 +144,7 @@ export function App() {
             {admin.name || admin.email}
             {!isAdmin && <span className="pill">Editor</span>}
           </span>
-          <button type="button" className="link" onClick={logout}>
+          <button type="button" className="btn small" onClick={logout}>
             Log out
           </button>
         </div>
@@ -111,7 +152,9 @@ export function App() {
 
       <div className="main">
         <header className="top">
-          <p className="muted small">Content changes go live on the website after you publish.</p>
+          <p className="small">
+            {pending ? <span className="waiting pill">Saved, but not on the website yet. Press Publish.</span> : <span className="muted">Save your change, then press Publish to show it on the website.</span>}
+          </p>
           <div className="publish">
             <span role="status" className="small">
               {shown?.pct != null && (
@@ -124,6 +167,11 @@ export function App() {
               {shown?.ok && <span className="ok">{shown.ok}</span>}
               {shown?.error && <span className="err">{shown.error}</span>}
             </span>
+            {meta?.siteUrl && (
+              <a className="btn" href={meta.siteUrl} target="_blank" rel="noopener noreferrer">
+                Open website ↗
+              </a>
+            )}
             <button type="button" className="btn gold" onClick={doPublish} disabled={publish?.busy || view?.busy}>
               {publish?.busy || view?.busy ? "Publishing…" : "Publish to website"}
             </button>
@@ -131,9 +179,10 @@ export function App() {
         </header>
         <main className="page">
           <Routes>
-            <Route path="/" element={<Dashboard />} />
+            <Route path="/" element={<Home meta={meta} name={admin.name} />} />
+            <Route path="/visitors" element={<Dashboard />} />
             <Route path="/leads" element={<Leads canDelete={isAdmin} />} />
-            <Route path="/content/:id" element={meta ? <ContentPage meta={meta} canDelete={isAdmin} /> : <p className="muted">Loading…</p>} />
+            <Route path="/content/:id" element={meta ? <ContentPage meta={meta} canDelete={isAdmin} onPublish={doPublish} /> : <p className="muted">Loading…</p>} />
             {isAdmin && <Route path="/admins" element={<Admins />} />}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

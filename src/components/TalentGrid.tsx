@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { personUrl, starRoles, type Person } from "@/data/people";
+import { personUrl, type Person } from "@/data/people";
 import { Reveal } from "./Reveal";
 import { Tilt } from "./Tilt";
 import s from "./TalentGrid.module.css";
@@ -16,11 +16,9 @@ const initials = (name: string) =>
 const count = (p: Person) => p.rsfProjects || p.work.length;
 
 const label = (p: Person) =>
-  p.kind === "superstar"
-    ? `${starRoles[p.role ?? ""]?.one ?? "Superstar"}${p.introduced ? " · Introduced by us" : ""}`
-    : p.kind === "singer"
-      ? "Singer"
-      : `${p.gender === "female" ? "Actress" : "Actor"} · ${count(p)} ${count(p) === 1 ? "project" : "projects"} with us`;
+  p.kind === "singer"
+    ? "Singer"
+    : `${p.gender === "female" ? "Actress" : "Actor"} · ${count(p)} ${count(p) === 1 ? "project" : "projects"} with us`;
 
 // Portrait cards linking to each artist's page; the name sits below the photo, never on it.
 export function TalentGrid({ people }: { people: Person[] }) {

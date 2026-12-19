@@ -159,3 +159,10 @@
   gap: var(--space-3);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
 }
+/* Our Classics: one block per legend, reached from the header dropdown */
+.classicGroup {
+  scroll-margin-top: calc(var(--header-h) + var(--space-3));
+}
+.classicGroup + .classicGroup {
+  margin-top: var(--space-5);
+}

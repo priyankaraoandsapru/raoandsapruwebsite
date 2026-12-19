@@ -3,6 +3,7 @@ import { AutoSlider } from "@/components/AutoSlider";
 import { ContactPanel } from "@/components/ContactPanel";
 import { DivisionDoors } from "@/components/DivisionDoors";
 import { FounderCards } from "@/components/FounderCards";
+import { Highlights } from "@/components/Highlights";
 import { ProjectMarquee } from "@/components/ProjectMarquee";
 import { ReleaseHero } from "@/components/ReleaseHero";
 import { Reveal } from "@/components/Reveal";
@@ -13,7 +14,7 @@ import { getData } from "@/data/getData";
 import { divisionProjects } from "@/data/projects";
 import s from "./home.module.css";
 
-// Landing page: new release → Films / Music doors → promos → zoom into Films & Music tabs → team → contact.
+// Landing page: new release → Films / Music doors → highlights → promos → zoom into Films & Music tabs → team → contact.
 export default async function Home() {
   const { projects, newRelease, promoVideos } = await getData();
   // the projects ticked for the strip in the admin, else the Promos category
@@ -23,6 +24,7 @@ export default async function Home() {
     <>
       {newRelease && <ReleaseHero release={newRelease} />}
       <DivisionDoors />
+      <Highlights />
 
       {promoVideos.length > 0 && (
         <section className="section" aria-labelledby="promo-videos-title">

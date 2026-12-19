@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SongCard } from "@/components/SongCard";
 import { getData } from "@/data/getData";
-import { classicKinds, classicUrl } from "@/data/projects";
+import { classicKinds, classicUrl, kindTitle } from "@/data/projects";
 import s from "@/components/Division.module.css";
 
 export function generateStaticParams() {
@@ -29,22 +29,23 @@ export async function generateMetadata({ params }: PageProps<"/music/classics/[k
 export default async function ClassicKindPage({ params }: PageProps<"/music/classics/[kind]">) {
   const k = await kindOf(params);
   if (!k) notFound();
-  const items = (await getData()).classics.filter((c) => c.kind === k.id);
+  const { classics, musicTexts: t } = await getData();
+  const items = classics.filter((c) => c.kind === k.id);
   return (
     <div className="container page-top section">
       <p className="eyebrow">
         <Link href="/music/classics" style={{ color: "inherit" }}>
-          Classic Songs
+          {t.kindSubtitle}
         </Link>
       </p>
-      <h1 className="display">{k.label}</h1>
+      <h1 className="display">{kindTitle(k, t)}</h1>
       <ul className={s.chips} aria-label="Other classic song types">
         {classicKinds
           .filter((o) => o.id !== k.id)
           .map((o) => (
             <li key={o.id}>
               <Link href={`/music/classics/${o.slug}`} className="btn btn--ghost">
-                {o.label}
+                {kindTitle(o, t)}
               </Link>
             </li>
           ))}

@@ -10,6 +10,8 @@ const legacy: [string, string][] = [
   ["/talents/composers/:path*", "/artists"],
   ["/artists/lyricists/:path*", "/artists"],
   ["/artists/composers/:path*", "/artists"],
+  // the Superstars section was removed
+  ["/artists/superstars/:path*", "/artists"],
   ["/talents/:path*", "/artists/:path*"],
   ["/divisions/talent", "/divisions/artists"],
   ["/bio", "/about"],

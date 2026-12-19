@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/config/site";
 import { JsonLd } from "./JsonLd";
-import { kinds, starRoles, type Person } from "@/data/people";
+import { kinds, type Person } from "@/data/people";
 import { ProjectMarquee } from "./ProjectMarquee";
 import { Reveal } from "./Reveal";
 import { TalentGrid } from "./TalentGrid";
@@ -16,7 +16,6 @@ const YEAR = new Date().getFullYear();
 // One talent page, for an RSF Music singer or an actor from the films and videos.
 export function TalentDetail({ person: p, others }: { person: Person; others: Person[] }) {
   const isSinger = p.kind === "singer";
-  const isStar = p.kind === "superstar";
   const k = kinds[p.kind];
   const base = `/artists/${k.path}`;
   const handle = p.instagram?.match(/instagram\.com\/([^/?]+)/)?.[1];
@@ -58,39 +57,12 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
               <Link href="/artists">RSF Artists</Link> <span aria-hidden="true">/</span> <Link href={base}>{k.title}</Link>
             </nav>
             <p className="eyebrow">
-              {isStar
-                ? `${starRoles[p.role ?? ""]?.one ?? "Superstar"} · ${p.introduced ? "Introduced by Rao & Sapru" : "Superstar"}`
-                : isSinger
-                  ? "Singer · RSF Music"
+              {isSinger
+                ? "Singer · RSF Music"
                   : `${p.gender === "female" ? "Actress" : k.one} · In our films & music`}
             </p>
             <h1 className={"display display--detail"}>{p.name}</h1>
 
-            {isStar ? (
-              <dl className={s.facts}>
-                <div>
-                  <dt>Role</dt>
-                  <dd>{starRoles[p.role ?? ""]?.one ?? "Superstar"}</dd>
-                </div>
-                {p.knownFor && (
-                  <div>
-                    <dt>With Rao &amp; Sapru</dt>
-                    <dd>{p.knownFor}</dd>
-                  </div>
-                )}
-                {handle && (
-                  <div>
-                    <dt>Instagram</dt>
-                    <dd>
-                      <a className={s.ig} href={p.instagram} target="_blank" rel="noopener noreferrer">
-                        @{handle}
-                        <span className="sr-only"> on Instagram (opens in a new tab)</span>
-                      </a>
-                    </dd>
-                  </div>
-                )}
-              </dl>
-            ) : (
               <dl className={s.facts}>
                 <div>
                   <dt>Experience</dt>
@@ -143,7 +115,6 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
                   </dd>
                 </div>
               </dl>
-            )}
 
             <div className={s.actions}>
               {p.videos.length > 0 && (
@@ -172,17 +143,12 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
             </h2>
           </div>
           <div>
-            {p.rsfNote && (
-              <p className={s.bio} style={{ whiteSpace: "pre-line" }}>
-                {p.rsfNote}
-              </p>
-            )}
             {p.bio ? (
               <p className={s.bio} style={{ whiteSpace: "pre-line" }}>
                 {p.bio}
               </p>
             ) : (
-              !p.rsfNote && <p className="pending">Approved description needed</p>
+              <p className="pending">Approved description needed</p>
             )}
             {p.bio && p.bioSource && (
               <p className={s.source}>
@@ -197,15 +163,13 @@ export function TalentDetail({ person: p, others }: { person: Person; others: Pe
         </div>
       </section>
 
-      {(!isStar || p.videos.length > 0) && (
-        <section id="videos" className="container section" aria-labelledby="videos-title">
+      <section id="videos" className="container section" aria-labelledby="videos-title">
           <p className="eyebrow">Shot with Rao &amp; Sapru</p>
           <h2 id="videos-title" className="h2">
             Videos
           </h2>
           {p.videos.length ? <VideoReel videos={p.videos} /> : <p className="pending">YouTube videos shot with Rao &amp; Sapru to be added</p>}
         </section>
-      )}
 
       {p.work.length > 0 && (
         <section className="section" aria-labelledby="work-title">
